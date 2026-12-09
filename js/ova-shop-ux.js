@@ -45,7 +45,7 @@
   (document.head || document.documentElement).appendChild(style);
 
   /* ---------- cart badge helpers ---------- */
-  var BADGE_SELECTOR = "#cartCountBadge, #bottomCartCountBadge, #osnBadge";
+  var BADGE_SELECTOR = "#cartCountBadge, #bottomCartCountBadge, #osnBadge, #v2Badge";
   var holding = false;
 
   function readCount() {
@@ -94,6 +94,7 @@
 
   function cartTarget() {
     var list = [
+      document.querySelector("#v2Header .v2-cart"),
       document.querySelector("#bottomNavbar.is-visible .cart-btn"),
       document.querySelector("#ovaShopNav .osn-cart"),
       document.querySelector("#navbar .cart-btn"),
