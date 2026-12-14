@@ -891,19 +891,20 @@ function ring() {
   const c = audio(); if (!c || siren) return;
   const gain = c.createGain(); gain.gain.value = 1; gain.connect(c.destination);
   let on = true;
+  // a soft two-note chime, then two seconds of quiet, again and again until dismissed
   const beep = () => {
     if (!on) return;
     const t = c.currentTime;
-    [0, .22, .44].forEach((d, i) => {
+    [[784, 0], [1047, .28]].forEach(([f, d]) => {
       const o = c.createOscillator(), g = c.createGain();
-      o.type = "square"; o.frequency.setValueAtTime(i === 2 ? 1320 : 988, t + d);
-      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.9, t + d + .01); g.gain.setValueAtTime(.9, t + d + .17); g.gain.linearRampToValueAtTime(0, t + d + .2);
-      o.connect(g); g.connect(gain); o.start(t + d); o.stop(t + d + .21);
+      o.type = "sine"; o.frequency.setValueAtTime(f, t + d);
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.35, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .9);
+      o.connect(g); g.connect(gain); o.start(t + d); o.stop(t + d + .95);
     });
-    setTimeout(beep, 1100);
+    setTimeout(beep, 1250 + 2000);
   };
   beep();
-  navigator.vibrate?.([600, 200, 600, 200, 600]);
+  navigator.vibrate?.([300, 150, 300]);
   siren = () => { on = false; gain.disconnect(); siren = null; };
 }
 function alarm(o) {
