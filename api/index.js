@@ -156,7 +156,7 @@ const routes = {
     if (proof) await q("insert into proofs (order_id, mime, data) values ($1, $2, $3)", [id, proof.slice(5, proof.indexOf(";")), proof]);
     if (priced.coupon) await q("update coupons set uses = uses + 1 where code = $1", [priced.coupon]);
     if (b.sid) await q("update leads set converted = true, updated = now() where sid = $1", [clean(b.sid, 60)]);
-    await notify({ id, title: `New order · ${priced.totals.total.toLocaleString("en-US")} EGP`, body: `${customer.name} · ${customer.city || ""} · ${priced.lines.reduce((t, l) => t + l.qty, 0)} items`, url: `/dashboard/#orders` }).catch(() => {});
+    await notify({ id, ntfy: `Order ${id} · ${priced.lines.reduce((t, l) => t + l.qty, 0)} items`, title: `New order · ${priced.totals.total.toLocaleString("en-US")} EGP`, body: `${customer.name} · ${customer.city || ""} · ${priced.lines.reduce((t, l) => t + l.qty, 0)} items`, url: `/dashboard/#orders` }).catch(() => {});
     send(res, 200, { id, items: priced.lines, totals: priced.totals });
   },
 
@@ -222,17 +222,37 @@ const routes = {
 
 // ---------- new-order alerts (web push to every device the owner switched alerts on) ----------
 const VAPID_PUBLIC = "BK3xkLDqId25CK2NrOTiUIdGuChegHPBJtyneV2jWo23HkzQQ2yxAmVYk2uSg_d5tbTZdUnUl23YQsgIlNg6FXM";
+// two roads, so an order is never missed: browser push to every device that turned alerts on,
+// and the ntfy app (a loud, urgent alert on any phone, even with the browser closed)
+async function alertTopic() {
+  const [row] = await q("select value from settings where key = 'alerts'");
+  if (row?.value?.topic) return row.value.topic;
+  const topic = `ova-orders-${randomBytes(9).toString("hex")}`;
+  await q("insert into settings (key, value) values ('alerts', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ topic })]);
+  return topic;
+}
 async function notify(payload) {
-  if (!process.env.VAPID_PRIVATE) return;
-  webpush.setVapidDetails("https://ovaperfume.com", VAPID_PUBLIC, process.env.VAPID_PRIVATE);
-  const subs = await q("select endpoint, sub from push_subs");
-  const data = JSON.stringify(payload);
-  await Promise.race([
-    Promise.allSettled(subs.map((s) => webpush.sendNotification(s.sub, data, { TTL: 86400, urgency: "high" }).catch((e) => {
-      if (e.statusCode === 404 || e.statusCode === 410) return q("delete from push_subs where endpoint = $1", [s.endpoint]);
-    }))),
-    new Promise((ok) => setTimeout(ok, 4000)),
-  ]);
+  const result = { sent: 0, failed: [], ntfy: false };
+  const jobs = [];
+  if (process.env.VAPID_PRIVATE) {
+    webpush.setVapidDetails("https://ovaperfume.com", VAPID_PUBLIC, process.env.VAPID_PRIVATE);
+    const subs = await q("select endpoint, sub, device from push_subs");
+    const data = JSON.stringify(payload);
+    for (const s of subs) jobs.push(webpush.sendNotification(s.sub, data, { TTL: 86400, urgency: "high" })
+      .then(() => { result.sent++; return q("update push_subs set last_ok = now(), last_error = null where endpoint = $1", [s.endpoint]); })
+      .catch((e) => {
+        result.failed.push(`${s.device || "device"}: ${e.statusCode || ""} ${String(e.body || e.message).slice(0, 80)}`);
+        if (e.statusCode === 404 || e.statusCode === 410) return q("delete from push_subs where endpoint = $1", [s.endpoint]);
+        return q("update push_subs set last_error = $2 where endpoint = $1", [s.endpoint, String(e.statusCode || e.message).slice(0, 120)]);
+      }));
+  }
+  const topic = await alertTopic();
+  // only the amount and the order number go to ntfy: no customer names or phones leave the store
+  jobs.push(fetch(`https://ntfy.sh/${topic}`, { method: "POST", body: payload.body ? `${payload.title}\n${payload.ntfy || ""}` : payload.title,
+    headers: { Title: "New order · OVA", Priority: "urgent", Tags: "rotating_light,shopping_bags", Click: "https://ovaperfume.com/dashboard/#orders" } })
+    .then((r) => { result.ntfy = r.ok; }).catch(() => {}));
+  await Promise.race([Promise.allSettled(jobs), new Promise((ok) => setTimeout(ok, 5000))]);
+  return result;
 }
 
 // ---------- sample data, so the owner can see the dashboard full; all of it is marked and removable ----------
@@ -281,9 +301,10 @@ const admin = {
   "GET demo": async (req, res) => { const [r] = await q("select count(*)::int as n from orders where id like 'DEMO-%'"); send(res, 200, { on: r.n > 0 }); },
   "POST demo": async (req, res) => { const b = await body(req); await clearDemo(); if (b.on) await seedDemo(); send(res, 200, { ok: true }); },
   "GET latest": async (req, res) => { const [r] = await q("select id, created, customer->>'name' as name, (totals->>'total')::int as total from orders where id not like 'DEMO-%' order by created desc limit 1"); send(res, 200, r || {}); },
-  "POST push-sub": async (req, res) => { const b = await body(req); const sub = b.sub; if (!sub?.endpoint) throw fail(400, "No subscription"); await q("insert into push_subs (endpoint, sub) values ($1, $2) on conflict (endpoint) do update set sub = excluded.sub", [clean(sub.endpoint, 600), JSON.stringify(sub)]); send(res, 200, { ok: true }); },
+  "POST push-sub": async (req, res) => { const b = await body(req); const sub = b.sub; if (!sub?.endpoint) throw fail(400, "No subscription"); await q("insert into push_subs (endpoint, sub, device) values ($1, $2, $3) on conflict (endpoint) do update set sub = excluded.sub, device = excluded.device", [clean(sub.endpoint, 600), JSON.stringify(sub), clean(b.device, 60) || null]); send(res, 200, { ok: true }); },
   "POST push-off": async (req, res) => { const b = await body(req); await q("delete from push_subs where endpoint = $1", [clean(b.endpoint, 600)]); send(res, 200, { ok: true }); },
-  "POST push-test": async (req, res) => { await notify({ id: "TEST", title: "New order · OVA", body: "This is how a new order alert looks", url: "/dashboard/#orders" }); send(res, 200, { ok: true }); },
+  "POST push-test": async (req, res) => send(res, 200, await notify({ id: "TEST", title: "Test · 1,280 EGP", ntfy: "This is how a new order alert looks", body: "This is how a new order alert looks", url: "/dashboard/#orders" })),
+  "GET alerts": async (req, res) => send(res, 200, { topic: await alertTopic(), devices: await q("select device, created, last_ok, last_error from push_subs order by created desc") }),
   "GET overview": async (req, res, url) => {
     const days = Math.max(1, Math.min(365, int(url.searchParams.get("days"), 30)));
     const since = `now() - interval '${days} days'`;

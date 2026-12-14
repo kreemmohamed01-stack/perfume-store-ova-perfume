@@ -54,6 +54,9 @@ alter table products add column if not exists box boolean not null default false
 alter table products add column if not exists box_price int not null default 0;
 create table if not exists cat_items (cat text not null, product_id int not null, primary key (cat, product_id));
 create table if not exists push_subs (endpoint text primary key, sub jsonb not null, created timestamptz not null default now());
+alter table push_subs add column if not exists device text;
+alter table push_subs add column if not exists last_ok timestamptz;
+alter table push_subs add column if not exists last_error text;
 create index if not exists orders_created on orders (created desc);
 create index if not exists visits_day on visits (day);
 `;

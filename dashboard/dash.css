@@ -360,3 +360,5 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .nudge__why { display: block; margin-top: 4px; color: #ffd7df; }
 .nudge__x { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: #f3e9dc; font-size: 20px; cursor: pointer; opacity: .7; }
 .nudge { position: fixed; }
+.steps { margin: 0; padding-left: 20px; display: flex !important; flex-direction: column; grid-template-columns: none !important; gap: 8px; font-size: 14px; line-height: 1.5; }
+.topic { display: inline-block; padding: 8px 12px; border-radius: 10px; background: #f3ece4; color: #360a1b; font: 600 14px ui-monospace, monospace; word-break: break-all; }

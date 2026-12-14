@@ -137,6 +137,7 @@ function start(name) {
 }
 let watching = false;
 // a bar that keeps asking until this device rings for new orders
+const deviceName = () => { const u = navigator.userAgent; const os = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "Windows" : "Device"; const br = /EdgA?\//.test(u) ? "Edge" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /CriOS|Chrome/.test(u) ? "Chrome" : /Firefox|FxiOS/.test(u) ? "Firefox" : "Safari"; return `${os} · ${br}`; };
 // what this phone or laptop needs before it can ring, in plain steps
 function alertBlocker() {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -836,7 +837,13 @@ VIEWS.settings = async () => {
   const enable = h("button", { class: "btn" }, h("span", {}, on ? "Alerts are on on this device ✓" : "Turn on alerts on this device"));
   enable.addEventListener("click", () => busy(enable, async () => { await alertsOn(); enable.firstChild.textContent = "Alerts are on on this device ✓"; toast("Alerts are on. Every new order will ring here."); }));
   const test = h("button", { class: "btn btn--ghost" }, h("span", {}, "Send a test alert"));
-  test.addEventListener("click", () => busy(test, async () => { audio(); await api("admin/push-test", {}); toast("Test sent"); }));
+  test.addEventListener("click", () => busy(test, async () => { audio(); const r = await api("admin/push-test", {}); toast(`Test sent: ${r.sent} device${r.sent === 1 ? "" : "s"}${r.ntfy ? " + ntfy app" : ""}${r.failed.length ? `, failed: ${r.failed.join("; ")}` : ""}`, !!r.failed.length); paintDevices(); }));
+  const al = await api("admin/alerts");
+  const devList = h("ul", { class: "list" });
+  const paintDevices = async () => { const d = (await api("admin/alerts")).devices; devList.replaceChildren(...(d.length ? d.map((x) => h("li", {}, h("b", {}, x.device || "Device"), h("small", { style: "color:var(--muted)" }, ` · on since ${when(x.created)}`), h("span", { class: "r" }, x.last_error ? h("span", { class: "pill s-cancelled" }, "Not reaching") : x.last_ok ? h("span", { class: "pill s-delivered" }, `Rang ${ago(x.last_ok)}`) : h("span", { class: "pill s-new" }, "Waiting for first order")))) : [h("li", {}, h("span", { style: "color:var(--muted)" }, "No device has alerts on yet."))])); };
+  paintDevices();
+  const ntfyLink = `https://ntfy.sh/${al.topic}`;
+  const copy = h("button", { class: "btn btn--ghost", type: "button", onclick: () => { navigator.clipboard?.writeText(al.topic); toast("Copied"); } }, h("span", {}, "Copy code"));
   const ringNow = h("button", { class: "btn btn--ghost" }, h("span", {}, "Hear the sound"));
   ringNow.addEventListener("click", () => alarm({ id: "TEST", title: "12,450 EGP", body: "Test · Cairo · 3 items" }));
   const demo = (await api("admin/demo")).on;
@@ -846,6 +853,15 @@ VIEWS.settings = async () => {
     h("div", { class: "card form", style: "max-width:720px;margin-bottom:18px" }, h("h2", {}, "New order alerts"),
       h("p", { class: "note" }, "Turn this on once on your phone and once on your laptop. Every new order then shows as a notification that stays on screen until you tap it, even when the dashboard is closed. With the dashboard open it fills the screen and rings loudly until you dismiss it. On iPhone, first add the dashboard to the Home Screen (Share → Add to Home Screen) and open it from there."),
       h("div", { class: "head__tools", style: "flex-wrap:wrap" }, enable, test, ringNow)),
+    h("div", { class: "card form", style: "max-width:720px;margin-bottom:18px" }, h("h2", {}, "Devices that get alerts"), devList),
+    h("div", { class: "card form", style: "max-width:720px;margin-bottom:18px" }, h("h2", {}, "Loudest alert on any phone: the ntfy app"),
+      h("p", { class: "note" }, "Works on every iPhone and Android, even when the browser is closed, and can ring through silent mode. Set it up once on the owner's phone:"),
+      h("ol", { class: "steps" },
+        h("li", {}, "Install the free app ", h("b", {}, "ntfy"), " (App Store or Google Play)."),
+        h("li", {}, "Open it, tap ", h("b", {}, "+"), ", and paste this code as the topic, keep the server as ntfy.sh, then Subscribe:", h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px" }, h("code", { class: "topic" }, al.topic), copy)),
+        h("li", {}, "In the app, open the topic → Settings → turn on ", h("b", {}, "Instant delivery"), " and set the ", h("b", {}, "Notification sound"), " you like. On Android also allow it to ", h("b", {}, "override Do Not Disturb"), "."),
+        h("li", {}, "Tap ", h("b", {}, "Send a test alert"), " above: the phone should ring.")),
+      h("p", { class: "note" }, "Only the order amount and number are sent through ntfy, never customer names or phone numbers. Keep this code private.")),
     h("div", { class: "card form", style: "max-width:720px;margin-bottom:18px" }, h("h2", {}, "Sample data"),
       h("p", { class: "note" }, demo ? "The dashboard is showing sample orders, visitors, abandoned checkouts and subscribers (orders start with DEMO-). Products and stock are untouched. Remove them before going live." : "Fill the dashboard with sample orders, visitors, abandoned checkouts and subscribers to see how it looks. Products and stock are not touched, and it all comes off with one tap."),
       h("div", {}, demoBtn)),
@@ -919,7 +935,7 @@ async function alertsOn() {
   const reg = await navigator.serviceWorker.register("sw.js", { scope: "./" });
   await navigator.serviceWorker.ready;
   const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
-  await api("admin/push-sub", { sub: sub.toJSON() });
+  await api("admin/push-sub", { sub: sub.toJSON(), device: deviceName() });
   audio();
 }
 async function alertsState() {
