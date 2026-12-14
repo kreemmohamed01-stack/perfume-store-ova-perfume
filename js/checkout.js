@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING } from "./shop.js?v=77";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING } from "./shop.js?v=78";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";

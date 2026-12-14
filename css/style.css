@@ -1811,3 +1811,6 @@ body { font-family: var(--sans); font-weight: 400; }
 .ml-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
 .ml-chips span { font: 600 10.5px/1 Jost, sans-serif; letter-spacing: .06em; padding: 4px 7px; border: 1px solid #360a1b; color: #360a1b; border-radius: 4px; background: #fff; }
 .pdp .ml-chips { margin: 8px 0 4px; }
+
+/* "Check out" reads as two words */
+.cart__btn { word-spacing: .35em; }

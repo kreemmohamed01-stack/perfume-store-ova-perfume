@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=77";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=78";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
