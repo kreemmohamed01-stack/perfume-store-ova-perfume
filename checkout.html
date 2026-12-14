@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap"></noscript>
-  <link rel="preload" href="assets/catalog.json" as="fetch" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=73">
+  <link rel="preload" href="/api/store" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=74">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");try { if (sessionStorage.getItem("ova-intro")) document.documentElement.classList.add("seen"); sessionStorage.setItem("ova-intro", "1"); } catch (e) {}</script>
 </head>
 <body class="page-cat page-co">
@@ -121,9 +121,11 @@
           <div class="co-empty" id="empty" hidden><p>Your cart is empty.</p><a href="category.html?c=all" class="place place--sm"><span>Continue shopping</span></a></div>
           <div class="co-offer"><strong>Buy 2, get 1 free</strong><span id="offerLine"></span><div class="cart__progress"><i></i></div></div>
           <dl class="who" id="who"></dl>
+          <div class="co-coupon"><label for="couponCode">Discount code</label><div><input id="couponCode" placeholder="Enter your code" autocomplete="off"><button type="button" class="co-coupon__btn" id="couponApply">Apply</button></div><p id="couponMsg" class="co-coupon__msg" role="status"></p></div>
           <dl class="totals">
             <div><dt>Subtotal (<span id="itemCount">0</span> items)</dt><dd id="subtotal"></dd></div>
             <div id="discountRow" hidden><dt>Buy 2 get 1 gift</dt><dd id="discountVal"></dd></div>
+            <div id="couponRow" hidden><dt>Discount code</dt><dd id="couponVal"></dd></div>
             <div><dt>Shipping</dt><dd>Confirmed with your order</dd></div>
             <div class="totals__total"><dt>Total</dt><dd class="js-total"></dd></div>
           </dl>
@@ -164,6 +166,6 @@
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script type="module" src="js/checkout.js?v=73"></script>
+  <script type="module" src="js/checkout.js?v=74"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, mlOf } from "./shop.js?v=73";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice } from "./shop.js?v=74";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -12,12 +12,25 @@ for (const a of [$(".pdp__brand"), $(".pdp__crumb-brand")]) { a.href = `category
 $(".pdp__crumbs b").textContent = product.name;
 $(".pdp__name").textContent = product.name;
 $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who}`;
-Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp?v=9 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
-$(".pdp__price").textContent = money(product.price);
-// bottle sizes: the bottle's own size is open, the rest wait until the dashboard switches them on (product.sizes)
-const ml = mlOf(product);
-const open = new Set(product.sizes || [ml]);
+Object.assign($("#photo"), { srcset: product.image ? "" : `assets/thumbs/${product.id}.webp?v=9 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
+// bottle sizes: the ones the dashboard switched on can be chosen, the rest wait
+const ml = sizeOf(product).ml;
+const open = new Set((product.sizes || []).map((z) => z.ml));
 let chosen = ml;
+// price, sale and stock follow the chosen size
+function paintSize() {
+  const pr = priceOf(product, chosen), left = stockOf(product, chosen), out = left !== null && left <= 0;
+  $(".pdp__price").replaceChildren(...(pr.was ? [el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) }), el("em", { className: "pdp__off", textContent: `−${pr.pct}%` })] : [money(pr.now)]));
+  $(".pdp__price").classList.toggle("is-sale", !!pr.was);
+  const st = $(".pdp__stock");
+  st.className = `pdp__stock${out ? " is-out" : left !== null && left <= 3 ? " is-low" : ""}`;
+  st.replaceChildren(el("i"), out ? "Out of stock" : left !== null && left <= 3 ? `Only ${left} left` : "In stock");
+  for (const b of [$("#add"), $("#buy")]) { b.disabled = out; b.classList.toggle("is-out", out); }
+  $("#add span").textContent = out ? "Out of stock" : "Add to cart";
+  $("#buy").hidden = out;
+  qty.max = left ?? 20;
+  if (left !== null && Number(qty.value) > left) qty.value = Math.max(1, left);
+}
 const sizeBox = $(".sizes");
 for (const s of [30, 40, 50, 100, 150, 200]) {
   const on = open.has(s);
@@ -28,11 +41,31 @@ for (const s of [30, 40, 50, 100, 150, 200]) {
     chosen = s;
     for (const x of sizeBox.children) { const me = x === b; x.classList.toggle("is-on", me); x.setAttribute("aria-checked", String(me)); }
     b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+    $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who} · ${s} ml`;
+    paintSize();
   });
   sizeBox.append(b);
 }
 $(".pdp__kind").textContent += ` · ${ml} ml`;
 $(".pdp__badge").hidden = !product.isNew;
+const qty = $(".pdp__qty input");
+paintSize();
+
+// extra photos and films from the dashboard, under the main photo
+if (product.media?.length) {
+  const yt = (u) => /(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(u)?.[1];
+  const strip = el("div", { className: "pdp__gallery" }, ...product.media.map((m) => {
+    if (m.type === "video") {
+      const id = yt(m.url);
+      return id ? el("iframe", { src: `https://www.youtube-nocookie.com/embed/${id}`, loading: "lazy", allow: "encrypted-media; picture-in-picture", allowFullscreen: true, title: product.name })
+        : el("video", { src: m.url, controls: true, playsInline: true, preload: "none", muted: true });
+    }
+    const img = el("img", { src: m.url, alt: product.name, loading: "lazy", decoding: "async" });
+    img.addEventListener("click", () => { const main = $("#photo"); [main.src, img.src] = [img.src, main.src]; main.removeAttribute("srcset"); });
+    return img;
+  }));
+  $(".pdp__media").after(strip);
+}
 
 // words built only from what the catalog records about this bottle
 $(".pdp__lead").textContent = all.length
@@ -43,6 +76,8 @@ $(".pdp__story").textContent = py.all
   : all.length
     ? `${product.name} by ${house.title} opens with ${list(py.top)}. Its heart brings ${list(py.middle)}, and it settles on ${list(py.base)}.`
     : `${product.name} is part of the ${house.title} collection at OVA.`;
+
+if (product.description) $(".pdp__lead").textContent = product.description;
 
 const layers = py.all ? [["Notes", py.all]] : [["Top notes", py.top], ["Heart notes", py.middle], ["Base notes", py.base]].filter(([, n]) => n?.length);
 // the same notes as plain text, for screen readers and if 3D is unavailable
@@ -96,11 +131,15 @@ $(".pdp__facts").append(...facts.map(([d, k, v]) => el("div", {}, icon(d), el("d
 }
 
 // quantity, cart, buy now, wishlist
-const qty = $(".pdp__qty input");
-for (const b of $$(".pdp__qty .qty__btn")) b.addEventListener("click", () => { qty.value = Math.min(20, Math.max(1, Number(qty.value) + Number(b.dataset.step))); });
-const addAll = (from) => { const n = Math.max(1, Math.min(20, Number(qty.value) || 1)); for (let i = 0; i < n; i++) cart.add(product.id, i === 0 ? from : null, chosen); };
+for (const b of $$(".pdp__qty .qty__btn")) b.addEventListener("click", () => {
+  const max = stockOf(product, chosen) ?? 20, want = Number(qty.value) + Number(b.dataset.step);
+  if (want > max) notice(max <= 0 ? "This size is out of stock" : `Only ${max} left of this size`);
+  qty.value = Math.min(max, 20, Math.max(1, want));
+});
+qty.addEventListener("change", () => { const max = stockOf(product, chosen) ?? 20; if (Number(qty.value) > max) { notice(`Only ${max} left of this size`); qty.value = Math.max(1, max); } });
+const addAll = (from) => { const n = Math.max(1, Math.min(20, Number(qty.value) || 1)); for (let i = 0; i < n; i++) if (cart.add(product.id, i === 0 ? from : null, chosen) === false) return false; return true; };
 $("#add").addEventListener("click", () => addAll($("#photo")));
-$("#buy").addEventListener("click", () => addAll(null));
+$("#buy").addEventListener("click", () => { if (addAll(null) !== false) setTimeout(() => { location.href = "checkout.html"; }, 300); });
 const fav = $(".pdp__fav");
 let saved = [];
 try { saved = JSON.parse(localStorage.getItem("ova-wish")) || []; } catch { /* storage blocked */ }
@@ -123,23 +162,23 @@ for (const b of $$(".pdp__arrows button")) b.addEventListener("click", () => $("
 const paintOffer = () => {
   const n = cart.totals().count;
   $(".pdp__offer-line").replaceChildren(...offerLine(n, cart.totals().free));
-  $(".pdp__offer .cart__progress i").style.width = `${Math.min(1, (n % 3 === 0 && n ? 3 : n % 3) / 2) * 100}%`;
+  $(".pdp__offer .cart__progress i").style.width = `${offerProgress(n) * 100}%`;
 };
 paintOffer();
 for (const b of [$("#add"), $("#buy")]) b.addEventListener("click", () => setTimeout(paintOffer, 50));
-$("#buy").addEventListener("click", () => setTimeout(() => { location.href = "checkout.html"; }, 300));
+
 
 chrome({ isStuck: () => true });
 const kit = motionKit();
 if (kit) {
   const { gsap, cards } = kit;
-  const chars = $$(".pdp__brand, .pdp__name, .pdp__price").flatMap((node) => kit.letters(node));
+  const chars = $$(".pdp__brand, .pdp__name").flatMap((node) => kit.letters(node));
   gsap.timeline({ defaults: { ease: "expo.out" } })
     .from("#photo", { yPercent: 30, scale: .7, opacity: 0, rotate: -8, duration: 1.6 })
     .from(".pdp__shadow", { scale: .2, opacity: 0, duration: 1.4 }, "<.2")
     .from(chars, { yPercent: 120, opacity: 0, duration: .7, stagger: .012 }, "<")
     .from([".pdp__crumbs", ".pdp__kind", ".pdp__lead", ".pdp__stock", ".pdp__offer", ".pdp__label"], { y: 18, opacity: 0, stagger: .05, duration: .8, clearProps: "transform,opacity" }, "<.2")
-    .from([".pdp__qty", "#add", "#buy", ".pay__row"], { y: 26, opacity: 0, stagger: .08, duration: .9, clearProps: "transform,opacity" }, "-=.6");
+    .from([".pdp__qty", "#add", "#buy", ".pay__row", ".pdp__price"], { y: 26, opacity: 0, stagger: .08, duration: .9, clearProps: "transform,opacity" }, "-=.6");
   // the bottle leans toward the pointer
   addEventListener("pointermove", (e) => {
     gsap.to("#photo", { rotateY: (e.clientX / innerWidth - .5) * 18, rotateX: (.5 - e.clientY / innerHeight) * 10, duration: 1, ease: "power3.out" });

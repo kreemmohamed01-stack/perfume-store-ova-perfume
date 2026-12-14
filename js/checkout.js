@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine } from "./shop.js?v=73";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice } from "./shop.js?v=74";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";
@@ -33,14 +33,18 @@ for (const input of $$(".upload input")) input.addEventListener("change", async 
   box.classList.remove("is-invalid");
 });
 
+// a coupon, checked by the server against the bag
+let coupon = { code: "", off: 0 };
+const grand = () => Math.max(0, cart.totals().total - coupon.off);
 function paint() {
   const lines = cart.lines(), t = cart.totals();
-  const row = (l) => el("li", {},
+  const warn = (l) => (l.stock !== null && l.qty > l.stock ? el("em", { className: "co-warn", textContent: l.stock <= 0 ? "Out of stock: remove it from your bag" : `Only ${l.stock} left: lower the quantity` }) : null);
+  const row = (l) => el("li", { className: l.stock !== null && l.qty > l.stock ? "is-out" : "" },
     el("img", { src: photo(l.product), alt: "" }),
-    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${l.ml} ml · Qty ${l.qty} × ${money(l.product.price)}` })),
-    el("span", { className: "price", textContent: money(l.product.price * l.qty) }));
+    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${l.ml} ml · Qty ${l.qty} × ${money(l.price)}` }), l.was ? el("s", { className: "co-was", textContent: money(l.was) }) : null, warn(l)),
+    el("span", { className: "price", textContent: money(l.price * l.qty) }));
   $("#items").replaceChildren(...lines.map(row));
-  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${l.ml} ml × ${l.qty}`), el("span", { textContent: money(l.product.price * l.qty) }))));
+  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${l.ml} ml × ${l.qty}`), el("span", { textContent: money(l.price * l.qty) }))));
   $("#empty").hidden = lines.length > 0;
   $("#items").hidden = !lines.length;
   $("#itemCount").textContent = t.count;
@@ -48,10 +52,11 @@ function paint() {
   $("#sideSub").textContent = money(t.gross);
   $("#discountRow").hidden = $("#sideDiscRow").hidden = !t.free;
   $("#discountVal").textContent = $("#sideDisc").textContent = `- ${money(t.free)}`;
-  for (const n of $$(".js-total")) n.textContent = money(t.total);
+  for (const n of $$(".js-total")) n.textContent = money(grand());
+  paintCoupon();
   $("#offerLine").replaceChildren(...offerLine(t.count, t.free));
-  $(".co-offer .cart__progress i").style.width = `${Math.min(1, (t.count % 3 === 0 && t.count ? 3 : t.count % 3) / 2) * 100}%`;
-  $("#placeOrder").disabled = !lines.length;
+  $(".co-offer .cart__progress i").style.width = `${offerProgress(t.count) * 100}%`;
+  $("#placeOrder").disabled = !lines.length || cart.blocked();
   paintWho();
 }
 
@@ -103,7 +108,7 @@ form.addEventListener("submit", (e) => {
     const digits = (s) => s.replace(/\D/g, "");
     const checks = {
       [`${p}From`]: /^0?1[0125]\d{8}$/.test(digits(field(`${p}From`).value)) || /@/.test(field(`${p}From`).value),
-      [`${p}Amount`]: Number(digits(field(`${p}Amount`).value)) === Math.round(cart.totals().total),
+      [`${p}Amount`]: Number(digits(field(`${p}Amount`).value)) === Math.round(grand()),
       [`${p}Proof`]: !!proofs[`${p}Proof`],
     };
     for (const [n, good] of Object.entries(checks)) { field(n).closest(".field").classList.toggle("is-invalid", !good); ok &&= good; }
@@ -116,52 +121,108 @@ form.addEventListener("submit", (e) => {
   place();
 });
 
-function place() {
-  const lines = cart.lines(), t = cart.totals(), extras = cart.extras();
+async function place() {
+  const lines = cart.lines(), extras = cart.extras();
   const v = (n) => field(n).value.trim();
-  const id = `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  const pay = form.elements.pay.value, pre = PREFIX[pay];
+  const button = $("#placeOrder");
+  if (cart.blocked()) { $("#formError").hidden = false; $("#formError").textContent = "Some bottles in your bag are out of stock. Remove them or lower the quantity."; return; }
+  const payload = {
+    sid: visitId(),
+    customer: { name: v("name"), phone: v("phone"), address: v("address"), area: v("area"), city: v("city"), notes: v("notes") },
+    items: lines.map((l) => ({ id: l.id, ml: l.ml, qty: l.qty })),
+    payment: { method: pay, ...(pre ? { from: v(`${pre}From`), amount: v(`${pre}Amount`), screenshot: proofs[`${pre}Proof`] } : {}) },
+    extras: { gift: extras.gift, note: extras.note, code: coupon.code || extras.code },
+  };
+  button.disabled = true; button.classList.add("is-busy");
+  let result;
+  try {
+    if (!live) {
+      // no database yet: the order is kept on this device and sent on WhatsApp, as before
+      const t = cart.totals();
+      result = { id: `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`, items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.price })), totals: { gross: t.gross, gift: t.free, coupon: 0, total: t.total } };
+    } else {
+    const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    result = await r.json();
+    if (r.status === 409) { await cart.sync(); paint(); throw new Error(`${(result.problems || []).map((x) => x.name).join(", ") || "Some bottles"} ${result.problems?.length === 1 ? "is" : "are"} no longer available in that quantity. Your bag has been updated.`); }
+    if (!r.ok) throw new Error(result.error || "The order could not be placed");
+    }
+  } catch (e) {
+    button.disabled = false; button.classList.remove("is-busy");
+    $("#formError").textContent = e.message; $("#formError").hidden = false;
+    $("#formError").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const id = result.id, t = result.totals;
   const text = [
     `*OVA · New order ${id}*`,
     new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }),
     "",
     "*Items*",
-    ...lines.map((l) => `• ${l.product.name} (${l.ml} ml) × ${l.qty} = ${money(l.product.price * l.qty)}`),
+    ...result.items.map((l) => `• ${l.name} (${l.ml} ml) × ${l.qty} = ${money(l.price * l.qty)}`),
     "",
     `Subtotal: ${money(t.gross)}`,
-    t.free ? `Buy 2 get 1 gift: -${money(t.free)}` : null,
+    t.gift ? `${offerName()} gift: -${money(t.gift)}` : null,
+    t.coupon ? `Coupon ${payload.extras.code}: -${money(t.coupon)}` : null,
     `*Total: ${money(t.total)}*`,
     "",
     "*Delivery*",
-    "",
     `Name: ${v("name")}`,
     `Phone: +20 ${v("phone")}`,
     `Address: ${v("address")}, ${v("area")}, ${v("city")}`,
     v("notes") ? `Notes: ${v("notes")}` : null,
-    `Payment: ${PAY[form.elements.pay.value]}`,
-    ...(PREFIX[form.elements.pay.value] ? [
-      `Sent from: ${v(`${PREFIX[form.elements.pay.value]}From`)}`,
-      `Amount sent: ${v(`${PREFIX[form.elements.pay.value]}Amount`)} EGP`,
-      "Transfer screenshot: attached in this chat",
-    ] : []),
+    `Payment: ${PAY[pay]}`,
+    ...(pre ? [`Sent from: ${v(`${pre}From`)}`, `Amount sent: ${v(`${pre}Amount`)} EGP`, live ? "Transfer screenshot: received with the order" : "Transfer screenshot: attached in this chat"] : []),
     extras.gift ? "Gift wrap: yes" : null,
     extras.note ? `Order note: ${extras.note}` : null,
-    extras.code ? `Discount code: ${extras.code}` : null,
   ].filter((x) => x !== null).join("\n");
-  // a copy stays on this device, so nothing is lost if WhatsApp is not opened
-  const pay = form.elements.pay.value, pre = PREFIX[pay];
+  // a copy stays on this device for the receipt page (the screenshot itself is kept on the server)
   const order = {
     id, at: new Date().toISOString(), status: "new", text,
-    customer: { name: v("name"), phone: v("phone"), address: v("address"), area: v("area"), city: v("city"), notes: v("notes") },
-    items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.product.price })),
-    totals: { gross: t.gross, gift: t.free, total: t.total },
-    payment: { method: PAY[pay], ...(pre ? { from: v(`${pre}From`), amount: v(`${pre}Amount`), screenshot: proofs[`${pre}Proof`] } : {}) },
-    extras,
+    customer: payload.customer, items: result.items, totals: t,
+    payment: { method: PAY[pay], ...(pre ? { from: v(`${pre}From`), amount: v(`${pre}Amount`) } : {}) }, extras,
   };
-  try { localStorage.setItem("ova-orders", JSON.stringify([...(JSON.parse(localStorage.getItem("ova-orders")) || []), order])); } catch { /* storage full or blocked */ }
-  // the receipt page takes over: thank-you, full receipt, and the WhatsApp step
+  try { localStorage.setItem("ova-orders", JSON.stringify([...(JSON.parse(localStorage.getItem("ova-orders")) || []).slice(-9), order])); } catch { /* storage full or blocked */ }
   location.href = `order.html?id=${encodeURIComponent(id)}`;
 }
 
+// the coupon box on the checkout
+function paintCoupon() {
+  const row = $("#couponRow");
+  if (!row) return;
+  row.hidden = !coupon.off;
+  $("#couponVal").textContent = `- ${money(coupon.off)}`;
+}
+async function applyCoupon(code) {
+  const msg = $("#couponMsg");
+  coupon = { code: "", off: 0 };
+  if (!code) { paint(); return; }
+  try {
+    const r = await fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, items: cart.lines().map((l) => ({ id: l.id, ml: l.ml, qty: l.qty })) }) }).then((x) => x.json());
+    if (r.ok) { coupon = { code: r.code, off: r.totals.coupon }; msg.textContent = `${r.code} applied: you save ${money(r.totals.coupon)}`; msg.className = "co-coupon__msg is-ok"; }
+    else { msg.textContent = "This code is not valid for your bag"; msg.className = "co-coupon__msg is-bad"; }
+  } catch { msg.textContent = "Could not check the code, try again"; msg.className = "co-coupon__msg is-bad"; }
+  paint();
+}
+$("#couponApply").addEventListener("click", () => applyCoupon($("#couponCode").value.trim()));
+$("#couponCode").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(e.target.value.trim()); } });
+if (cart.extras().code) { $("#couponCode").value = cart.extras().code; applyCoupon(cart.extras().code); }
+
+// someone who fills in the checkout and leaves: kept for the owner's follow-up
+let leadT;
+form.addEventListener("input", () => {
+  if (!live) return;
+  clearTimeout(leadT);
+  leadT = setTimeout(() => {
+    const v = (n) => field(n).value.trim();
+    if (v("phone").replace(/\D/g, "").length < 10 && v("name").length < 3) return;
+    const body = JSON.stringify({ sid: visitId(), name: v("name"), phone: v("phone"), city: v("city"), address: [v("address"), v("area")].filter(Boolean).join(", "),
+      cart: cart.lines().map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty })), total: grand() });
+    navigator.sendBeacon("/api/lead", new Blob([body], { type: "application/json" }));
+  }, 1500);
+});
+
+cart.sync().then(paint);
 paint();
 chrome({ isStuck: () => true });
 const kit = motionKit();

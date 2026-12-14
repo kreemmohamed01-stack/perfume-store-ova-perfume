@@ -1,6 +1,6 @@
 // The page a customer lands on once the order is placed: a thank-you, the full receipt,
 // where the order stands, and the WhatsApp step that confirms it with the shop.
-import { $, el, money, cart, chrome, motionKit } from "./shop.js?v=73";
+import { $, el, money, cart, chrome, motionKit, offerName } from "./shop.js?v=74";
 
 const SHOP_WHATSAPP = "201099136720";
 const id = new URLSearchParams(location.search).get("id");
@@ -34,7 +34,8 @@ if (!order) {
   const row = (k, v, cls = "") => el("div", { className: cls }, el("dt", { textContent: k }), el("dd", { textContent: v }));
   $("#rcSum").append(
     row(`Subtotal (${order.items.reduce((n, i) => n + i.qty, 0)} items)`, money(order.totals.gross)),
-    order.totals.gift ? row("Buy 2 get 1 gift", `− ${money(order.totals.gift)}`, "is-gift") : "",
+    order.totals.gift ? row(`${offerName()} gift`, `− ${money(order.totals.gift)}`, "is-gift") : "",
+    order.totals.coupon ? row("Discount code", `− ${money(order.totals.coupon)}`, "is-gift") : "",
     row("Shipping", "Confirmed on WhatsApp"),
     row("Total", money(order.totals.total), "is-total"));
 

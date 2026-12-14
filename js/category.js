@@ -1,4 +1,4 @@
-import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit } from "./shop.js?v=73";
+import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, ordered } from "./shop.js?v=74";
 
 // ?c=men | women | designer | east | all     or     ?b=<brand key>
 const query = new URLSearchParams(location.search);
@@ -13,7 +13,7 @@ const SETS = {
 const set = house
   ? { title: house.title, line: `${house.count} ${house.count === 1 ? "fragrance" : "fragrances"} from the house`, test: (p) => p.brand === house.key }
   : SETS[query.get("c")] ?? SETS.all;
-const list = products.filter(set.test);
+const list = ordered(products.filter(set.test), house ? `brand:${house.key}` : `cat:${SETS[query.get("c")] ? query.get("c") : "all"}`);
 
 document.title = `${set.title} | OVA`;
 $(".cat-title h1").textContent = set.title;

@@ -9,11 +9,52 @@ export const el = (tag, props = {}, ...kids) => {
 export const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const phone = matchMedia("(max-width: 700px)").matches;
 export const money = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
-export const photo = (p) => `assets/products/${p.id}.webp?v=9`;
-export const thumb = (p) => `assets/thumbs/${p.id}.webp?v=9`;
+export const photo = (p) => p.image || `assets/products/${p.id}.webp?v=9`;
+export const thumb = (p) => p.image || `assets/thumbs/${p.id}.webp?v=9`;
+import { salePct, finalPrice, offerTotals } from "./pricing.js?v=1";
 
-const data = await fetch("assets/catalog.json").then((r) => r.json());
+// the live catalog from the dashboard (cached at the edge for a minute); the static copy if the server is unreachable
+async function loadStore() {
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch("/api/store", { signal: ctl.signal });
+    clearTimeout(t);
+    if (r.ok) return { ...(await r.json()), live: true };
+  } catch { /* offline or no database yet */ }
+  const d = await fetch("assets/catalog.json").then((r) => r.json());
+  for (const p of d.products) p.sizes = [{ ml: Number(/(\d+)\s*ml/i.exec(p.name)?.[1]) || 100, price: p.price, stock: null, sale: 0 }];
+  return { ...d, placements: {}, settings: {}, live: false };
+}
+const data = await loadStore();
 export const { brands, products } = data;
+export const live = data.live;
+export const settings = { offer: { on: true, buy: 2, get: 1 }, sale: { on: false, pct: 0 }, ...Object.fromEntries(Object.entries(data.settings || {}).filter(([, v]) => v)) };
+export const offer = settings.offer;
+export const offerOn = offer.on !== false;
+export const group = (Number(offer.buy) || 2) + (Number(offer.get) || 1);
+// "Buy 2 get 1": the words of the offer, wherever they appear
+export const offerName = (comma = "") => `Buy ${offer.buy}${comma} get ${offer.get}`;
+
+// a size of a product, its price after any sale, and how many are left (null: not known)
+export const sizeOf = (p, ml) => p.sizes?.find((z) => z.ml === ml) || p.sizes?.[0] || { ml: 100, price: p.price, stock: null, sale: 0 };
+export function priceOf(p, ml) {
+  const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale);
+  return { now: finalPrice(z.price, pct), was: pct ? z.price : null, pct, ml: z.ml, stock: z.stock };
+}
+export const stockOf = (p, ml) => sizeOf(p, ml).stock;
+export const soldOut = (p, ml) => { const s = ml == null ? p.sizes?.reduce((n, z) => (z.stock == null || n == null ? null : n + z.stock), 0) : stockOf(p, ml); return s !== null && s !== undefined && s <= 0; };
+// a price as shown: the sale price in red with the old one crossed out
+export function priceTag(p, ml, className = "price") {
+  const pr = priceOf(p, ml);
+  return pr.was ? el("span", { className: `${className} is-sale` }, el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) })) : el("span", { className, textContent: money(pr.now) });
+}
+// the order the owner arranged in the dashboard, then the rest as they come
+export function ordered(list, key) {
+  const pos = data.placements?.[key];
+  if (!pos?.length) return list;
+  const at = new Map(pos.map((id, i) => [id, i]));
+  return [...list].sort((a, b) => (at.get(a.id) ?? 1e6 + list.indexOf(a)) - (at.get(b.id) ?? 1e6 + list.indexOf(b)));
+}
 export const brandOf = Object.fromEntries(brands.map((b) => [b.key, b]));
 const byId = Object.fromEntries(products.map((p) => [p.id, p]));
 
@@ -36,14 +77,16 @@ export function card(p) {
   const body = el("div", { className: "card__body" },
     el("span", { className: "card__fill" }),
     el("span", { className: "card__arch" }, el("img", { src: thumb(p), alt: p.name, loading: "lazy", decoding: "async", draggable: false, width: 380, height: 380 })),
-    el("span", { className: "ribbon", textContent: "Buy 2 get 1" }),
+    offerOn ? el("span", { className: "ribbon", textContent: offerName() }) : null,
+    priceOf(p).pct ? el("span", { className: "card__sale", textContent: `−${priceOf(p).pct}%` }) : null,
     p.isNew ? el("span", { className: "card__tag", textContent: "New" }) : null,
     notes,
     el("span", { className: "card__glare" }));
-  const add = el("button", { className: "add", type: "button", textContent: "Add to bag", ariaLabel: `Add ${p.name} to bag` });
+  const out = soldOut(p, sizeOf(p).ml);
+  const add = el("button", { className: "add" + (out ? " is-out" : ""), type: "button", textContent: out ? "Out of stock" : "Add to bag", ariaLabel: out ? `${p.name} is out of stock` : `Add ${p.name} to bag`, disabled: out });
   add.addEventListener("click", () => cart.add(p.id, $("img", body)));
   const item = el("li", { className: "card", id: `p-${p.id}` }, body, el("div", { className: "card__info" },
-    el("div", {}, el("small", { className: "card__brand", textContent: brandOf[p.brand].title }), el("h3", {}, el("a", { href: `product.html?id=${p.id}`, textContent: p.name })), el("p", { textContent: money(p.price) })), add));
+    el("div", {}, el("small", { className: "card__brand", textContent: brandOf[p.brand].title }), el("h3", {}, el("a", { href: `product.html?id=${p.id}`, textContent: p.name })), el("p", {}, priceTag(p))), add));
   // the picture opens the product, unless a row was being dragged
   body.addEventListener("click", () => { if (!body.closest(".is-dragging")) location.href = `product.html?id=${p.id}`; });
   wire(item);
@@ -111,11 +154,15 @@ export function rail(list) {
 
 // the wording of the offer wherever a running count is shown
 export function offerLine(n, free) {
-  if (free && n % 3 === 0) return ["Your gift is unlocked: ", el("strong", { textContent: money(free) }), " off"];
-  if (n % 3 === 2) return ["You reached 2 perfumes. ", el("strong", { textContent: "Add a 3rd" }), ", it is our gift"];
-  const need = 2 - (n % 3);
-  return ["Add ", el("strong", { textContent: `${need} ${need === 1 ? "perfume" : "perfumes"}` }), " to get a gift perfume"];
+  if (!offerOn) return [];
+  const buy = Number(offer.buy), get = Number(offer.get), at = n % group;
+  if (free && at === 0) return ["Your gift is unlocked: ", el("strong", { textContent: money(free) }), " off"];
+  if (at >= buy) { const more = group - at; return [`You reached ${buy} perfumes. `, el("strong", { textContent: `Add ${more} more` }), more === 1 ? ", it is our gift" : ", they are our gift"]; }
+  const need = buy - at;
+  return ["Add ", el("strong", { textContent: `${need} ${need === 1 ? "perfume" : "perfumes"}` }), ` to get ${get === 1 ? "a gift perfume" : `${get} gift perfumes`}`];
 }
+// how far along the current group of the offer the bag is, 0 to 1
+export const offerProgress = (n) => (n && n % group === 0 ? 1 : Math.min(1, (n % group) / Number(offer.buy)));
 
 // ---------- cart, built like oud-shop's drawer ----------
 const ICON = {
@@ -137,17 +184,13 @@ export const cart = (() => {
   let state = { lines: [], note: "", gift: false, code: "" };
   try { state = { ...state, ...JSON.parse(localStorage.getItem("ova-cart")) }; } catch { /* first visit or storage blocked */ }
   state.lines = state.lines.filter((l) => byId[l.id]);
+  for (const l of state.lines) l.ml ||= sizeOf(byId[l.id]).ml;
+  const keyOf = (l) => `${l.id}:${l.ml}`;
+  const left = (l) => stockOf(byId[l.id], l.ml); // null when not known
   const save = () => { try { localStorage.setItem("ova-cart", JSON.stringify(state)); } catch { /* storage blocked */ } };
   const units = () => state.lines.reduce((n, l) => n + l.qty, 0);
-  // buy 2 get 1: in every three bottles, the cheapest is free
-  const totals = () => {
-    const units = state.lines.flatMap((l) => Array(l.qty).fill(l.id)).sort((a, b) => byId[b].price - byId[a].price);
-    const freeBy = {};
-    units.forEach((id, i) => { if (i % 3 === 2) freeBy[id] = (freeBy[id] || 0) + 1; });
-    const gross = units.reduce((s, id) => s + byId[id].price, 0);
-    const free = Object.entries(freeBy).reduce((s, [id, n]) => s + byId[id].price * n, 0);
-    return { gross, free, total: gross - free, count: units.length, freeBy };
-  };
+  // the offer: in every group of buy + get bottles, the cheapest are free (the same rules the order server uses)
+  const totals = () => offerTotals(state.lines.flatMap((l) => Array(l.qty).fill({ key: keyOf(l), price: priceOf(byId[l.id], l.ml).now })), offer);
 
   const drawer = el("dialog", { className: "cart", ariaLabel: "Your cart" });
   drawer.setAttribute("data-lenis-prevent", "");
@@ -158,7 +201,7 @@ export const cart = (() => {
     el("a", { className: "cart__btn cart__btn--accent", href: "category.html?c=all", textContent: "Return to shop" }));
   const tools = el("div", { className: "cart__tools" });
   const recs = el("div", { className: "cart__recs" }, el("h4", { textContent: "You may also like" }), el("ul"));
-  const freeLine = el("div", { className: "cart__row cart__row--free" }, el("span", { textContent: "Buy 2 get 1 free" }), el("span"));
+  const freeLine = el("div", { className: "cart__row cart__row--free" }, el("span", { textContent: `${offerName()} free` }), el("span"));
   const subtotal = el("div", { className: "cart__row cart__row--total" }, el("h3", { textContent: "Subtotal" }), el("span"));
   const toast = el("p", { className: "cart__toast", role: "status" });
   const checkout = el("button", { className: "cart__btn cart__btn--accent", type: "button", textContent: "Check out" });
@@ -193,48 +236,58 @@ export const cart = (() => {
     paint();
   }
 
-  function say(text) { toast.textContent = text; toast.classList.add("is-on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("is-on"), 2600); }
-  for (const b of [checkout, view]) b.addEventListener("click", () => { location.href = "checkout.html"; });
+  function say(text, bad) { toast.textContent = text; toast.classList.toggle("is-bad", !!bad); toast.classList.add("is-on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("is-on"), 2600); }
+  for (const b of [checkout, view]) b.addEventListener("click", () => {
+    if (b === checkout && api.blocked()) return say("Some bottles are out of stock or over what is left. Fix them to check out.", true);
+    location.href = "checkout.html";
+  });
 
-  function setQty(id, qty) {
-    const line = state.lines.find((l) => l.id === id);
+  // never more than what is on the shelf: a red note says so
+  function setQty(line, qty) {
     if (!line) return;
+    const max = left(line);
     if (qty <= 0) state.lines = state.lines.filter((l) => l !== line);
+    else if (max !== null && qty > max) { line.qty = Math.max(1, max); say(max <= 0 ? "This size is out of stock" : `Only ${max} left of this size`, true); }
     else line.qty = Math.min(20, qty);
     save();
     paint();
   }
 
   function row(line, freeUnits = 0) {
-    const p = byId[line.id];
-    const input = el("input", { className: "qty__input", type: "number", min: 1, max: 20, value: line.qty, ariaLabel: `Quantity for ${p.name}` });
-    input.addEventListener("change", () => setQty(p.id, Number(input.value) || 1));
+    const p = byId[line.id], max = left(line), out = max !== null && max <= 0, over = max !== null && line.qty > max;
+    const input = el("input", { className: "qty__input", type: "number", min: 1, max: max ?? 20, value: line.qty, ariaLabel: `Quantity for ${p.name}` });
+    input.addEventListener("change", () => setQty(line, Number(input.value) || 1));
     const minus = el("button", { className: "qty__btn", type: "button", ariaLabel: line.qty > 1 ? `Decrease quantity for ${p.name}` : `Remove ${p.name}` }, svg(line.qty > 1 ? "minus" : "trash"));
-    minus.addEventListener("click", () => setQty(p.id, line.qty - 1));
+    minus.addEventListener("click", () => setQty(line, line.qty - 1));
     const plus = el("button", { className: "qty__btn", type: "button", ariaLabel: `Increase quantity for ${p.name}` }, svg("plus"));
-    plus.addEventListener("click", () => setQty(p.id, line.qty + 1));
+    plus.addEventListener("click", () => setQty(line, line.qty + 1));
     const remove = el("button", { className: "cart__remove", type: "button", ariaLabel: `Remove ${p.name}` }, svg("trash"));
-    remove.addEventListener("click", () => setQty(p.id, 0));
+    remove.addEventListener("click", () => setQty(line, 0));
+    const pr = priceOf(p, line.ml);
     return el("li", { className: "cart__item" },
       el("a", { className: "cart__img", href: `product.html?id=${p.id}` }, el("img", { src: thumb(p), alt: "", loading: "lazy" })),
       el("div", { className: "cart__info" },
         el("a", { className: "cart__title", href: `product.html?id=${p.id}`, textContent: p.name }),
         el("p", { className: "cart__brand", textContent: brandOf[p.brand].title }),
         el("p", { className: "cart__ml", textContent: `Size · ${line.ml || mlOf(p)} ml` }),
-        el("p", { className: "cart__price" }, money(p.price), freeUnits ? el("span", { className: "cart__free", textContent: freeUnits === line.qty ? "Free" : `${freeUnits} free` }) : null),
+        el("p", { className: "cart__price" }, pr.was ? el("span", { className: "is-sale" }, el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) })) : money(pr.now), freeUnits ? el("span", { className: "cart__free", textContent: freeUnits === line.qty ? "Free" : `${freeUnits} free` }) : null),
+        out || over ? el("p", { className: "cart__warn", textContent: out ? "Out of stock: remove it to check out" : `Only ${max} left: lower the quantity` }) : max !== null && max <= 3 ? el("p", { className: "cart__left", textContent: `Only ${max} left` }) : null,
         el("div", { className: "cart__actions" }, el("div", { className: "qty" }, minus, input, plus), remove)));
   }
 
   function paint() {
     const t = totals(), n = t.count;
-    list.replaceChildren(...state.lines.map((l) => row(l, t.freeBy[l.id] || 0)));
+    list.replaceChildren(...state.lines.map((l) => row(l, t.freeBy[keyOf(l)] || 0)));
+    const blocked = api.blocked();
+    checkout.disabled = view.disabled = false;
+    checkout.classList.toggle("is-blocked", blocked);
     empty.hidden = n > 0;
     for (const node of [list, tools, recs, bottom, offer]) node.hidden = n === 0;
-    const left = (3 - (n % 3)) % 3;
     $("p", offer).innerHTML = "";
     $("p", offer).append(...offerLine(n, t.free));
-    $(".cart__progress i", offer).style.width = `${Math.min(1, (n % 3 === 0 && n ? 3 : n % 3) / 2) * 100}%`;
-    offer.classList.toggle("is-done", !left && n > 0);
+    $(".cart__progress i", offer).style.width = `${offerProgress(n) * 100}%`;
+    offer.classList.toggle("is-done", n > 0 && n % group === 0);
+    if (!offerOn) offer.hidden = true;
     freeLine.hidden = !t.free;
     $("span:last-child", freeLine).textContent = `- ${money(t.free)}`;
     $("span", subtotal).replaceChildren(...(t.free ? [el("s", { textContent: money(t.gross) }), " "] : []), money(t.total));
@@ -246,10 +299,10 @@ export const cart = (() => {
     tools.children[2].classList.toggle("is-set", !!state.code);
     const inCart = new Set(state.lines.map((l) => l.id));
     const last = byId[state.lines.at(-1)?.id];
-    const ideas = products.filter((p) => !inCart.has(p.id) && last && (p.brand === last.brand || p.gender === last.gender)).slice(0, 6);
+    const ideas = products.filter((p) => !inCart.has(p.id) && !soldOut(p, sizeOf(p).ml) && last && (p.brand === last.brand || p.gender === last.gender)).slice(0, 6);
     $("ul", recs).replaceChildren(...ideas.map((p) => {
       const add = el("button", { type: "button", textContent: "Add", onclick: () => api.add(p.id) });
-      return el("li", {}, el("img", { src: thumb(p), alt: "", loading: "lazy" }), el("div", {}, el("b", { textContent: p.name }), el("span", { textContent: money(p.price) })), add);
+      return el("li", {}, el("img", { src: thumb(p), alt: "", loading: "lazy" }), el("div", {}, el("b", { textContent: p.name }), el("span", { textContent: money(priceOf(p).now) })), add);
     }));
     recs.hidden = !ideas.length || !n;
     for (const badge of $$(".bag b")) badge.textContent = n;
@@ -260,7 +313,19 @@ export const cart = (() => {
   drawer.addEventListener("cancel", (e) => { e.preventDefault(); api.close(); });
 
   const api = {
-    lines: () => state.lines.map((l) => ({ ...l, ml: l.ml || mlOf(byId[l.id]), product: byId[l.id] })),
+    lines: () => state.lines.map((l) => { const pr = priceOf(byId[l.id], l.ml); return { ...l, key: keyOf(l), product: byId[l.id], price: pr.now, was: pr.was, stock: left(l) }; }),
+    // anything out of stock, or more than what is left, stops the checkout
+    blocked: () => state.lines.some((l) => { const m = left(l); return m !== null && l.qty > m; }),
+    // fresh stock from the server (the catalog can be a minute old)
+    async sync() {
+      if (!live || !state.lines.length) return;
+      try {
+        const rows = await fetch(`/api/stock?ids=${[...new Set(state.lines.map((l) => l.id))].join(",")}`, { cache: "no-store" }).then((r) => r.json());
+        for (const r of rows) { const z = byId[r.id]?.sizes?.find((x) => x.ml === r.ml); if (z) z.stock = r.active ? r.stock : 0; }
+        paint();
+      } catch { /* keep what we have */ }
+    },
+    say,
     totals,
     extras: () => ({ note: state.note, gift: state.gift, code: state.code }),
     clear() { state = { lines: [], note: "", gift: false, code: "" }; save(); paint(); },
@@ -277,20 +342,38 @@ export const cart = (() => {
       setTimeout(() => drawer.close(), 450);
     },
     add(id, from, ml) {
-      const line = state.lines.find((l) => l.id === id);
-      if (line) { line.qty = Math.min(20, line.qty + 1); if (ml) line.ml = ml; }
-      else state.lines.push({ id, qty: 1, ml: ml || mlOf(byId[id]) });
+      ml ||= sizeOf(byId[id]).ml;
+      const line = state.lines.find((l) => l.id === id && l.ml === ml);
+      const max = stockOf(byId[id], ml), have = line?.qty || 0;
+      if (max !== null && have + 1 > max) {
+        bump();
+        notice(max <= 0 ? "Sorry, this size is out of stock" : `Only ${max} left of this size, and ${have === 1 ? "it is" : "they are"} in your bag`);
+        return false;
+      }
+      if (line) line.qty = Math.min(20, line.qty + 1);
+      else state.lines.push({ id, qty: 1, ml });
       save();
       paint();
       const done = () => bump(); // the cart opens only when the bag is tapped
       if (!from || !document.documentElement.classList.contains("anim")) return done();
       fly(from).then(done);
+      return true;
     },
   };
   document.body.append(drawer); // modules run after the page is parsed
   paint();
   return api;
 })();
+
+// a red note at the top of the screen when something cannot be added
+function notice(text) {
+  let n = $(".stock-note");
+  if (!n) { n = el("p", { className: "stock-note", role: "alert" }); document.body.append(n); }
+  n.textContent = text;
+  n.classList.remove("is-on"); void n.offsetWidth; n.classList.add("is-on");
+  clearTimeout(notice.t); notice.t = setTimeout(() => n.classList.remove("is-on"), 3200);
+}
+export { notice };
 
 function bump() {
   for (const bag of $$(".bag")) {
@@ -321,6 +404,7 @@ function fly(from) {
 // ---------- banner, navbar, menu, search, buttons ----------
 export function chrome({ isStuck = () => true } = {}) {
   footer();
+  offerWords();
   for (const label of $$("[data-roll]")) {
     label.className = "roll";
     label.replaceChildren(el("span", { textContent: label.textContent }));
@@ -480,10 +564,18 @@ function footer() {
   const form = el("form", { className: "foot__news" },
     el("input", { type: "email", required: true, placeholder: "Your email", ariaLabel: "Your email" }),
     el("button", { type: "submit", ariaLabel: "Subscribe", textContent: "→" }));
-  // no mailing list service yet: the request goes to the shop's inbox
-  form.addEventListener("submit", (e) => {
+  // sign-ups land in the dashboard ("Stay in the know")
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    location.href = `mailto:${STORE.email}?subject=${encodeURIComponent("Subscribe me to OVA news")}&body=${encodeURIComponent($("input", form).value)}`;
+    const input = $("input", form), email = input.value.trim();
+    try {
+      const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      input.value = ""; input.placeholder = "Thank you, you are in"; form.classList.add("is-done");
+    } catch (x) {
+      if (!live) location.href = `mailto:${STORE.email}?subject=${encodeURIComponent("Subscribe me to OVA news")}&body=${encodeURIComponent(email)}`;
+      else notice(x.message || "Please try again");
+    }
   });
   const credit = creditLink();
   root.append(video, el("div", { className: "foot__veil" }),
@@ -573,3 +665,52 @@ export function motionKit() {
   addEventListener("load", () => ScrollTrigger.refresh());
   return { gsap, ScrollTrigger, letters, cards };
 }
+
+
+// ---------- the offer's words follow the dashboard: "Buy 2 get 1" becomes "Buy 3 get 1", or disappears when off ----------
+export function offerWords(root = document.body) {
+  const b = String(offer.buy), g = String(offer.get);
+  if (b === "2" && g === "1" && offerOn) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const swap = [];
+  while (walker.nextNode()) if (/Buy 2|Get 1|third|three/i.test(walker.currentNode.nodeValue)) swap.push(walker.currentNode);
+  for (const n of swap) {
+    n.nodeValue = n.nodeValue
+      .replace(/Buy 2(,?) get 1/gi, (m, c) => `Buy ${b}${c} get ${g}`)
+      .replace(/^Buy 2$/, `Buy ${b}`).replace(/^Get 1$/, `Get ${g}`)
+      .replace(/Choose three bottles, the third is on us/, `Choose ${group} bottles, ${g === "1" ? "the cheapest is" : `${g} are`} on us`);
+  }
+  if (!offerOn) {
+    for (const n of $$(".ribbon, .pdp__offer, .co-offer, #discountRow, #sideDiscRow, .gift")) n.hidden = true;
+    for (const p of $$(".announce__track p")) if (/Buy \d/i.test(p.textContent)) p.remove();
+    const first = $(".announce__track p"); if (first) first.classList.add("is-on");
+  }
+}
+
+// ---------- visits: one tiny beacon as each page is left, merged into one visit on the server (no cookies) ----------
+(function track() {
+  if (!live || /\/dashboard/.test(location.pathname)) return;
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    let sid = localStorage.getItem("ova-sid");
+    if (!sid || !sid.startsWith(today)) { sid = `${today}-${Math.random().toString(36).slice(2, 10)}`; localStorage.setItem("ova-sid", sid); }
+    const pages = JSON.parse(sessionStorage.getItem("ova-pages") || "[]");
+    pages.push({ p: location.pathname + location.search, t: Date.now() });
+    sessionStorage.setItem("ova-pages", JSON.stringify(pages.slice(-60)));
+    let sent = 0;
+    const flush = () => {
+      const all = JSON.parse(sessionStorage.getItem("ova-pages") || "[]");
+      const fresh = all.slice(Number(sessionStorage.getItem("ova-sent") || 0));
+      if (!fresh.length || sent) return;
+      const ref = document.referrer && !document.referrer.includes(location.host) ? new URL(document.referrer).hostname : "";
+      const body = JSON.stringify({ sid, pages: fresh, device: matchMedia("(max-width: 700px)").matches ? "Phone" : matchMedia("(max-width: 1100px)").matches ? "Tablet" : "Desktop", ref });
+      if (navigator.sendBeacon("/api/track", new Blob([body], { type: "application/json" }))) {
+        sessionStorage.setItem("ova-sent", String(all.length));
+        sent = 1;
+      }
+    };
+    addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); else sent = 0; });
+  } catch { /* storage blocked: no analytics */ }
+})();
+export const visitId = () => { try { return localStorage.getItem("ova-sid") || ""; } catch { return ""; } };

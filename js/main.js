@@ -1,7 +1,7 @@
-import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit } from "./shop.js?v=73";
+import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, ordered, live } from "./shop.js?v=74";
 
 // ---------- content ----------
-const arrivals = products.filter((p) => p.isNew);
+const arrivals = ordered(products.filter((p) => p.isNew), "home:arrivals");
 $("#count").textContent = arrivals.length;
 $("#grid").append(...arrivals.map(card));
 rail($("#grid"));
@@ -10,7 +10,7 @@ rail($("#grid"));
 // (the list is doubled so the loop has no seam)
 const houseName = (b, hidden) => el("li", hidden ? { ariaHidden: "true" } : {},
   el("a", { href: `category.html?b=${b.key}`, className: "bname", tabIndex: hidden ? -1 : 0, textContent: b.title }));
-const HOUSES = [...brands].sort((x, y) => y.count - x.count);
+const HOUSES = live ? [...brands] : [...brands].sort((x, y) => y.count - x.count);
 const badgeRow = $(".logos__grid");
 badgeRow.append(...HOUSES.map((b) => houseName(b)), ...HOUSES.map((b) => houseName(b, true)));
 // The row scrolls by hand (swipe, wheel, mouse drag) and drifts to the right by itself when left alone.
@@ -50,7 +50,7 @@ new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
   $("#houses").append(...FEATURED.map((k) => brandOf[k]).filter(Boolean).map((b) => {
-    const list = el("ul", { className: "rail" }, ...products.filter((p) => p.brand === b.key).map(card));
+    const list = el("ul", { className: "rail" }, ...ordered(products.filter((p) => p.brand === b.key), `brand:${b.key}`).map(card));
     const house = el("article", { className: "house", id: `brand-${b.key}` },
       el("header", { className: "house__head" },
         el("a", { className: "house__logo", href: `category.html?b=${b.key}`, ariaLabel: b.title }, logo(b)),
