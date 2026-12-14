@@ -9,8 +9,8 @@ export const el = (tag, props = {}, ...kids) => {
 export const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const phone = matchMedia("(max-width: 700px)").matches;
 export const money = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
-export const photo = (p) => `assets/products/${p.id}.webp?v=5`;
-export const thumb = (p) => `assets/thumbs/${p.id}.webp?v=5`;
+export const photo = (p) => `assets/products/${p.id}.webp?v=6`;
+export const thumb = (p) => `assets/thumbs/${p.id}.webp?v=6`;
 
 const data = await fetch("assets/catalog.json").then((r) => r.json());
 export const { brands, products } = data;

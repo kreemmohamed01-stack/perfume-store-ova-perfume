@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine } from "./shop.js?v=65";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine } from "./shop.js?v=66";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -12,7 +12,7 @@ for (const a of [$(".pdp__brand"), $(".pdp__crumb-brand")]) { a.href = `category
 $(".pdp__crumbs b").textContent = product.name;
 $(".pdp__name").textContent = product.name;
 $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who}`;
-Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp?v=5 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
+Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp?v=6 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
 $(".pdp__price").textContent = money(product.price);
 $(".pdp__badge").hidden = !product.isNew;
 
