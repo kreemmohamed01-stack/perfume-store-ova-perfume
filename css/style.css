@@ -1747,3 +1747,12 @@ body { font-family: var(--sans); font-weight: 400; }
 @keyframes size-shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 @keyframes size-pop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
 @media (max-width: 860px) { .sizes { gap: 8px; } .size { width: 52px; height: 52px; } .size b { font-size: 15px; } }
+
+/* v69 top banner: same as desktop on phones, offer text always shown */
+@media (max-width: 860px) {
+  .announce__track p span { display: block !important; font-size: 10px; letter-spacing: .08em; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .announce__track p { gap: 8px; padding: 0 10px; font-size: 10px; }
+  .announce__track a { font-size: 10px !important; letter-spacing: .12em !important; flex: none; }
+  .announce svg { width: 14px; height: 14px; }
+}
+@media (max-width: 380px) { .announce__track p span { font-size: 9px; letter-spacing: .04em; } }

@@ -1,6 +1,6 @@
 // The page a customer lands on once the order is placed: a thank-you, the full receipt,
 // where the order stands, and the WhatsApp step that confirms it with the shop.
-import { $, el, money, cart, chrome, motionKit } from "./shop.js?v=68";
+import { $, el, money, cart, chrome, motionKit } from "./shop.js?v=69";
 
 const SHOP_WHATSAPP = "201099136720";
 const id = new URLSearchParams(location.search).get("id");
