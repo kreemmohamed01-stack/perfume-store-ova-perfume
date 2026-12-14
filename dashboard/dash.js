@@ -132,7 +132,9 @@ function start(name) {
   }
   route();
   refreshBadges();
+  if (!watching) { watching = true; watchOrders(); setInterval(watchOrders, 20000); addEventListener("visibilitychange", watchOrders); navigator.serviceWorker?.register("sw.js", { scope: "./" }).catch(() => {}); }
 }
+let watching = false;
 async function refreshBadges() {
   try {
     const [orders, leads] = await Promise.all([api("admin/orders?status=new"), api("admin/leads")]);
@@ -796,7 +798,23 @@ VIEWS.settings = async () => {
   const save = h("button", { class: "btn" }, h("span", {}, "Save settings"));
   save.addEventListener("click", () => busy(save, async () => { await api("admin/settings", { store: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.value])) }); toast("Settings saved"); }));
   const f = (l, i) => h("label", { class: "f" }, h("span", {}, l), i);
+  const on = await alertsState();
+  const enable = h("button", { class: "btn" }, h("span", {}, on ? "Alerts are on on this device ✓" : "Turn on alerts on this device"));
+  enable.addEventListener("click", () => busy(enable, async () => { await alertsOn(); enable.firstChild.textContent = "Alerts are on on this device ✓"; toast("Alerts are on. Every new order will ring here."); }));
+  const test = h("button", { class: "btn btn--ghost" }, h("span", {}, "Send a test alert"));
+  test.addEventListener("click", () => busy(test, async () => { audio(); await api("admin/push-test", {}); toast("Test sent"); }));
+  const ringNow = h("button", { class: "btn btn--ghost" }, h("span", {}, "Hear the sound"));
+  ringNow.addEventListener("click", () => alarm({ id: "TEST", title: "12,450 EGP", body: "Test · Cairo · 3 items" }));
+  const demo = (await api("admin/demo")).on;
+  const demoBtn = h("button", { class: demo ? "btn btn--ghost" : "btn" }, h("span", {}, demo ? "Remove sample data" : "Fill with sample data"));
+  demoBtn.addEventListener("click", () => busy(demoBtn, async () => { await api("admin/demo", { on: !demo }); fresh(); toast(demo ? "Sample data removed" : "Sample data added: 64 orders, 900 visits, 11 abandoned checkouts, 24 subscribers"); route(); refreshBadges(); }));
   return [head("Settings", "Store details"),
+    h("div", { class: "card form", style: "max-width:720px;margin-bottom:18px" }, h("h2", {}, "New order alerts"),
+      h("p", { class: "note" }, "Turn this on once on your phone and once on your laptop. Every new order then shows as a notification that stays on screen until you tap it, even when the dashboard is closed. With the dashboard open it fills the screen and rings loudly until you dismiss it. On iPhone, first add the dashboard to the Home Screen (Share → Add to Home Screen) and open it from there."),
+      h("div", { class: "head__tools", style: "flex-wrap:wrap" }, enable, test, ringNow)),
+    h("div", { class: "card form", style: "max-width:720px;margin-bottom:18px" }, h("h2", {}, "Sample data"),
+      h("p", { class: "note" }, demo ? "The dashboard is showing sample orders, visitors, abandoned checkouts and subscribers (orders start with DEMO-). Products and stock are untouched. Remove them before going live." : "Fill the dashboard with sample orders, visitors, abandoned checkouts and subscribers to see how it looks. Products and stock are not touched, and it all comes off with one tap."),
+      h("div", {}, demoBtn)),
     h("div", { class: "card form", style: "max-width:720px" }, f("Store name", fields.name), h("div", { class: "row2" }, f("WhatsApp for orders (with 20)", fields.whatsapp), f("InstaPay address", fields.instapay)), f("Wallet number", fields.wallet),
       h("p", { class: "note" }, "To change the dashboard password, set DASH_PASSWORD in the Vercel project settings."), h("div", {}, save))];
 };
@@ -812,6 +830,66 @@ VIEWS.search = async (q = "") => {
       h("div", { class: "card" }, h("h2", {}, "Orders"), os.length ? h("ul", { class: "list" }, os.map((o) => h("li", { style: "cursor:pointer", onclick: () => openOrder(o.id) }, h("b", {}, o.id), o.customer.name, h("span", { class: "r" }, pill(o.status))))) : h("p", { class: "empty" }, "No orders")),
       h("div", { class: "card" }, h("h2", {}, "Products"), ps.length ? h("ul", { class: "list" }, ps.map((p) => h("li", {}, h("img", { class: "thumb", src: imgOf(p), alt: "" }), h("a", { href: `#product/${p.id}` }, p.name)))) : h("p", { class: "empty" }, "No products")))];
 };
+
+
+// ---------- new-order alarm: full screen, loud, on every device ----------
+const VAPID = "BK3xkLDqId25CK2NrOTiUIdGuChegHPBJtyneV2jWo23HkzQQ2yxAmVYk2uSg_d5tbTZdUnUl23YQsgIlNg6FXM";
+let ac, siren, lastOrder = localStorage.getItem("ova-last-order");
+const audio = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); } if (ac?.state === "suspended") ac.resume(); return ac; };
+addEventListener("pointerdown", audio, { once: true });
+function ring() {
+  const c = audio(); if (!c || siren) return;
+  const gain = c.createGain(); gain.gain.value = 1; gain.connect(c.destination);
+  let on = true;
+  const beep = () => {
+    if (!on) return;
+    const t = c.currentTime;
+    [0, .22, .44].forEach((d, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = "square"; o.frequency.setValueAtTime(i === 2 ? 1320 : 988, t + d);
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.9, t + d + .01); g.gain.setValueAtTime(.9, t + d + .17); g.gain.linearRampToValueAtTime(0, t + d + .2);
+      o.connect(g); g.connect(gain); o.start(t + d); o.stop(t + d + .21);
+    });
+    setTimeout(beep, 1100);
+  };
+  beep();
+  navigator.vibrate?.([600, 200, 600, 200, 600]);
+  siren = () => { on = false; gain.disconnect(); siren = null; };
+}
+function alarm(o) {
+  $("#alarmTotal").textContent = o.title || (o.total ? egp(o.total) : "New order");
+  $("#alarmWho").textContent = o.body || o.name || "";
+  $("#alarm").hidden = false;
+  ring();
+  const stop = () => { $("#alarm").hidden = true; siren?.(); };
+  $("#alarmClose").onclick = stop;
+  $("#alarmOpen").onclick = () => { stop(); location.hash = "orders"; if (o.id && o.id !== "TEST") openOrder(o.id); };
+  refreshBadges();
+}
+navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "order") { if (e.data.id) { lastOrder = e.data.id; localStorage.setItem("ova-last-order", e.data.id); } alarm(e.data); } });
+async function watchOrders() {
+  if (document.hidden) return;
+  try {
+    const o = await api("admin/latest");
+    if (o.id && lastOrder && o.id !== lastOrder) alarm({ ...o, title: egp(o.total), body: o.name });
+    if (o.id) { lastOrder = o.id; localStorage.setItem("ova-last-order", o.id); }
+  } catch { /* try again next round */ }
+}
+const b64 = (s) => Uint8Array.from(atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function alertsOn() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error(/iPhone|iPad/.test(navigator.userAgent) ? "On iPhone: Share → Add to Home Screen, open the dashboard from there, then turn alerts on" : "This browser can't receive alerts");
+  if (await Notification.requestPermission() !== "granted") throw new Error("Alerts were blocked: allow notifications for this site in the browser settings");
+  const reg = await navigator.serviceWorker.register("sw.js", { scope: "./" });
+  await navigator.serviceWorker.ready;
+  const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
+  await api("admin/push-sub", { sub: sub.toJSON() });
+  audio();
+}
+async function alertsState() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || Notification.permission !== "granted") return false;
+  const reg = await navigator.serviceWorker.getRegistration("./");
+  return !!(await reg?.pushManager.getSubscription());
+}
 
 // ---------- boot ----------
 api("me").then((me) => start(me.name)).catch(() => showGate());

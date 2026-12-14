@@ -335,3 +335,19 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .picker li.is-on { border-color: var(--wine); background: var(--beige); }
 .picker__tick { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); color: transparent; }
 .picker li.is-on .picker__tick { background: var(--wine); color: #fff; border-color: var(--wine); }
+
+/* new-order alarm */
+.alarm { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #5a1230, #360a1b 60%, #1a0410); color: #f3e9dc; text-align: center; animation: alarmIn .5s cubic-bezier(.2,.9,.2,1.2) both; }
+.alarm[hidden] { display: none; }
+.alarm__rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.alarm__rings i { position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 2px solid rgba(243,233,220,.5); animation: alarmRing 2.1s ease-out infinite; }
+.alarm__rings i:nth-child(2) { animation-delay: .7s; } .alarm__rings i:nth-child(3) { animation-delay: 1.4s; }
+.alarm__inner { position: relative; padding: 24px; animation: alarmShake 1.1s ease-in-out infinite; }
+.alarm__kicker { font: 700 clamp(14px, 3.4vw, 18px) Jost, sans-serif; letter-spacing: .4em; text-transform: uppercase; opacity: .85; }
+.alarm__total { font: 900 clamp(44px, 12vw, 110px)/1 Cinzel, serif; margin: 14px 0; }
+.alarm__who { font: 500 clamp(16px, 4vw, 22px) Jost, sans-serif; opacity: .9; margin-bottom: 30px; }
+.alarm__btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.alarm__mute { color: #f3e9dc; border-color: rgba(243,233,220,.5); }
+@keyframes alarmIn { from { opacity: 0; transform: scale(1.08); } }
+@keyframes alarmRing { from { transform: scale(.4); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+@keyframes alarmShake { 0%, 60%, 100% { transform: none; } 65% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } 85% { transform: rotate(-1deg); } }

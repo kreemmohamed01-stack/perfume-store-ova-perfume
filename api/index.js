@@ -2,6 +2,7 @@
 // /api/<route> is rewritten here as ?r=<route> by vercel.json.
 import { createHmac, scryptSync, timingSafeEqual, randomBytes } from "node:crypto";
 import { q, ensure } from "./_lib/db.js";
+import webpush from "web-push";
 import { salePct, finalPrice, offerTotals, couponOff } from "../js/pricing.js";
 
 // ---------- small http helpers ----------
@@ -153,6 +154,7 @@ const routes = {
     if (proof) await q("insert into proofs (order_id, mime, data) values ($1, $2, $3)", [id, proof.slice(5, proof.indexOf(";")), proof]);
     if (priced.coupon) await q("update coupons set uses = uses + 1 where code = $1", [priced.coupon]);
     if (b.sid) await q("update leads set converted = true, updated = now() where sid = $1", [clean(b.sid, 60)]);
+    await notify({ id, title: `New order · ${priced.totals.total.toLocaleString("en-US")} EGP`, body: `${customer.name} · ${customer.city || ""} · ${priced.lines.reduce((t, l) => t + l.qty, 0)} items`, url: `/dashboard/#orders` }).catch(() => {});
     send(res, 200, { id, items: priced.lines, totals: priced.totals });
   },
 
@@ -216,8 +218,70 @@ const routes = {
   "GET me": async (req, res) => send(res, isOwner(req) ? 200 : 401, isOwner(req) ? { name: OWNER } : { error: "Sign in" }),
 };
 
+// ---------- new-order alerts (web push to every device the owner switched alerts on) ----------
+const VAPID_PUBLIC = "BK3xkLDqId25CK2NrOTiUIdGuChegHPBJtyneV2jWo23HkzQQ2yxAmVYk2uSg_d5tbTZdUnUl23YQsgIlNg6FXM";
+async function notify(payload) {
+  if (!process.env.VAPID_PRIVATE) return;
+  webpush.setVapidDetails("https://ovaperfume.com", VAPID_PUBLIC, process.env.VAPID_PRIVATE);
+  const subs = await q("select endpoint, sub from push_subs");
+  const data = JSON.stringify(payload);
+  await Promise.race([
+    Promise.allSettled(subs.map((s) => webpush.sendNotification(s.sub, data, { TTL: 86400, urgency: "high" }).catch((e) => {
+      if (e.statusCode === 404 || e.statusCode === 410) return q("delete from push_subs where endpoint = $1", [s.endpoint]);
+    }))),
+    new Promise((ok) => setTimeout(ok, 4000)),
+  ]);
+}
+
+// ---------- sample data, so the owner can see the dashboard full; all of it is marked and removable ----------
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const NAMES = ["Mariam Adel", "Omar Khaled", "Nour Hassan", "Youssef Samir", "Salma Tarek", "Ahmed Fathy", "Hana Mostafa", "Karim Nabil", "Farida Ashraf", "Mohamed Gamal", "Laila Sherif", "Ziad Wael", "Malak Hisham", "Seif Ayman", "Jana Ibrahim", "Ali Mahmoud"];
+const CITIES = ["Cairo", "Giza", "Alexandria", "Mansoura", "Tanta", "Zagazig", "Ismailia", "Port Said", "Hurghada", "Assiut"];
+const PAGES = ["/", "/category.html?c=men", "/category.html?c=women", "/category.html?c=all", "/product.html?id=27", "/product.html?id=12", "/product.html?id=40", "/checkout.html", "/order.html"];
+async function seedDemo() {
+  const prods = await q("select p.id, p.name, s.ml, s.price from products p join sizes s on s.product_id = p.id and s.active where p.active");
+  if (!prods.length) return;
+  const phone = () => `01${pick(["0", "1", "2", "5"])}${String(Math.floor(Math.random() * 1e8)).padStart(8, "0")}`;
+  const orders = [], visits = [], leads = [], subs = [];
+  for (let i = 0; i < 64; i++) {
+    const d = new Date(Date.now() - Math.random() * 30 * 864e5), lines = [];
+    for (let k = 0, n = 1 + Math.floor(Math.random() * 3); k < n; k++) { const p = pick(prods), qty = 1 + (Math.random() < .2 ? 1 : 0); lines.push({ id: p.id, name: p.name, ml: p.ml, qty, price: p.price }); }
+    const sub = lines.reduce((t, l) => t + l.price * l.qty, 0);
+    const age = (Date.now() - d) / 864e5;
+    const status = age > 6 ? pick(["delivered", "delivered", "delivered", "shipped", "cancelled"]) : age > 2 ? pick(["confirmed", "shipped", "delivered", "new"]) : pick(["new", "new", "confirmed"]);
+    const method = pick(["cod", "cod", "instapay", "wallet"]);
+    orders.push({ id: `DEMO-${(1000 + i).toString(36).toUpperCase()}`, created: d.toISOString(), status, paid: status === "delivered" || (method !== "cod" && status !== "cancelled"),
+      customer: { name: pick(NAMES), phone: phone(), city: pick(CITIES), address: `${10 + i} Demo Street`, area: "", notes: "" }, items: lines,
+      totals: { gross: sub, gift: 0, coupon: 0, total: sub }, payment: { method, hasProof: false }, extras: { demo: true, gift: Math.random() < .2, note: "" } });
+  }
+  for (let i = 0; i < 900; i++) {
+    const d = new Date(Date.now() - Math.random() * 30 * 864e5), n = 1 + Math.floor(Math.random() * 5);
+    const pages = Array.from({ length: n }, (_, k) => ({ p: k ? pick(PAGES) : pick(["/", "/", "/category.html?c=all", "/product.html?id=27"]), t: d.getTime() + k * 40000 }));
+    visits.push({ sid: `demo-${i}`, day: d.toISOString().slice(0, 10), started: d.toISOString(), ended: new Date(d.getTime() + n * 40000 + Math.random() * 90000).toISOString(), pages, device: pick(["mobile", "mobile", "mobile", "desktop", "tablet"]), ref: pick(["", "", "instagram.com", "tiktok.com", "google.com", "facebook.com", "wa.me"]) });
+  }
+  for (let i = 0; i < 11; i++) { const p = pick(prods); leads.push({ sid: `demo-lead-${i}`, name: pick(NAMES), phone: phone(), city: pick(CITIES), address: "", cart: [{ id: p.id, name: p.name, ml: p.ml, qty: 1, price: p.price }], total: p.price, updated: new Date(Date.now() - Math.random() * 10 * 864e5).toISOString() }); }
+  for (let i = 0; i < 24; i++) subs.push({ email: `${pick(NAMES).split(" ")[0].toLowerCase()}${i}@demo.ova`, created: new Date(Date.now() - Math.random() * 30 * 864e5).toISOString() });
+  await q(`insert into orders (id, created, status, paid, customer, items, totals, payment, extras)
+    select id, created, status, paid, customer, items, totals, payment, extras from jsonb_to_recordset($1::jsonb) as x(id text, created timestamptz, status text, paid boolean, customer jsonb, items jsonb, totals jsonb, payment jsonb, extras jsonb) on conflict do nothing`, [JSON.stringify(orders)]);
+  await q(`insert into visits select sid, day, started, ended, pages, device, ref from jsonb_to_recordset($1::jsonb) as x(sid text, day date, started timestamptz, ended timestamptz, pages jsonb, device text, ref text) on conflict do nothing`, [JSON.stringify(visits)]);
+  await q(`insert into leads (sid, name, phone, city, address, cart, total, updated) select sid, name, phone, city, address, cart, total, updated from jsonb_to_recordset($1::jsonb) as x(sid text, name text, phone text, city text, address text, cart jsonb, total int, updated timestamptz) on conflict do nothing`, [JSON.stringify(leads)]);
+  await q(`insert into subscribers select email, created from jsonb_to_recordset($1::jsonb) as x(email text, created timestamptz) on conflict do nothing`, [JSON.stringify(subs)]);
+}
+async function clearDemo() {
+  await q("delete from orders where id like 'DEMO-%'");
+  await q("delete from visits where sid like 'demo-%'");
+  await q("delete from leads where sid like 'demo-%'");
+  await q("delete from subscribers where email like '%@demo.ova'");
+}
+
 // owner-only routes
 const admin = {
+  "GET demo": async (req, res) => { const [r] = await q("select count(*)::int as n from orders where id like 'DEMO-%'"); send(res, 200, { on: r.n > 0 }); },
+  "POST demo": async (req, res) => { const b = await body(req); await clearDemo(); if (b.on) await seedDemo(); send(res, 200, { ok: true }); },
+  "GET latest": async (req, res) => { const [r] = await q("select id, created, customer->>'name' as name, (totals->>'total')::int as total from orders where id not like 'DEMO-%' order by created desc limit 1"); send(res, 200, r || {}); },
+  "POST push-sub": async (req, res) => { const b = await body(req); const sub = b.sub; if (!sub?.endpoint) throw fail(400, "No subscription"); await q("insert into push_subs (endpoint, sub) values ($1, $2) on conflict (endpoint) do update set sub = excluded.sub", [clean(sub.endpoint, 600), JSON.stringify(sub)]); send(res, 200, { ok: true }); },
+  "POST push-off": async (req, res) => { const b = await body(req); await q("delete from push_subs where endpoint = $1", [clean(b.endpoint, 600)]); send(res, 200, { ok: true }); },
+  "POST push-test": async (req, res) => { await notify({ id: "TEST", title: "New order · OVA", body: "This is how a new order alert looks", url: "/dashboard/#orders" }); send(res, 200, { ok: true }); },
   "GET overview": async (req, res, url) => {
     const days = Math.max(1, Math.min(365, int(url.searchParams.get("days"), 30)));
     const since = `now() - interval '${days} days'`;

@@ -6,11 +6,15 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#360a1b">
   <title>OVA Dashboard</title>
-  <link rel="icon" href="../assets/logo.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Jost:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="dash.css?v=3">
+  <link rel="stylesheet" href="dash.css?v=4">
 </head>
 <body>
   <!-- sign in -->
@@ -63,7 +67,16 @@
   <div class="drawer" id="drawer" hidden><div class="drawer__panel" id="drawerPanel"></div></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="zoom" id="zoom" hidden><img alt=""></div>
+  <div class="alarm" id="alarm" hidden role="alertdialog" aria-live="assertive">
+    <div class="alarm__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="alarm__inner">
+      <p class="alarm__kicker">New order</p>
+      <h2 class="alarm__total" id="alarmTotal"></h2>
+      <p class="alarm__who" id="alarmWho"></p>
+      <div class="alarm__btns"><button class="btn btn--cream" id="alarmOpen" type="button"><span>Open order</span></button><button class="btn btn--ghost alarm__mute" id="alarmClose" type="button"><span>Dismiss</span></button></div>
+    </div>
+  </div>
 
-  <script type="module" src="dash.js?v=3"></script>
+  <script type="module" src="dash.js?v=4"></script>
 </body>
 </html>
