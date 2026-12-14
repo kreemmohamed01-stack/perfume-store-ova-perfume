@@ -1693,3 +1693,5 @@ body { font-family: var(--sans); font-weight: 400; }
 
 .anat__bottle { aspect-ratio: 600 / 750; }
 .anat__bottle img { mix-blend-mode: normal; -webkit-mask: none; mask: none; filter: drop-shadow(0 30px 30px rgb(54 10 27 / .25)); }
+
+.menu__credit { display: flex; justify-content: center; margin-top: 18px; }

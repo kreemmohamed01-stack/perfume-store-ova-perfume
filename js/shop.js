@@ -362,7 +362,7 @@ export function chrome({ isStuck = () => true } = {}) {
       group("Products", cats.map(([k, t]) => el("a", { href: `category.html?c=${k}`, textContent: t }))),
       group("Brands", [...brands].sort((a, b) => a.title.localeCompare(b.title)).map((b) => el("a", { href: `category.html?b=${b.key}`, textContent: b.title }))),
       group("Contact Us", ["whatsapp", "facebook", "instagram", "tiktok"].map(contact))),
-    el("div", { className: "menu__social" }, ...["instagram", "whatsapp", "facebook", "tiktok"].map(socialTile)));
+    el("div", { className: "menu__credit" }, creditLink())); // the social links live in the footer's contact column
   const menu = el("div", { className: "menu", id: "site-menu", role: "dialog", ariaLabel: "Menu", hidden: true }, panel);
   menu.setAttribute("data-lenis-prevent", "");
   $$(".menu__list > *, .menu__social", menu).forEach((node, i) => node.style.setProperty("--n", i));
@@ -451,6 +451,12 @@ const SOCIAL = {
 };
 const SOCIAL_NAME = { instagram: "Instagram", whatsapp: "WhatsApp", facebook: "Facebook", tiktok: "TikTok" };
 // the real brand marks, cream on a burgundy tile
+// "Powered by kreemaly", the same badge in the footer and the menu
+function creditLink() {
+  return el("a", { className: "credit", href: "https://kreemaly.com", target: "_blank", rel: "noopener noreferrer" },
+    el("span", { className: "credit__by", textContent: "Powered by" }),
+    el("span", { className: "credit__name" }, ...[..."kreemaly"].map((c, i) => { const s = el("span", { textContent: c }); s.style.setProperty("--i", i); return s; })));
+}
 function socialTile(k) {
   const a = el("a", { className: "soc", href: STORE[k], target: "_blank", rel: "noopener noreferrer", ariaLabel: `OVA on ${SOCIAL_NAME[k]}` });
   a.innerHTML = SOCIAL[k];
@@ -475,9 +481,7 @@ function footer() {
     e.preventDefault();
     location.href = `mailto:${STORE.email}?subject=${encodeURIComponent("Subscribe me to OVA news")}&body=${encodeURIComponent($("input", form).value)}`;
   });
-  const credit = el("a", { className: "credit", href: "https://kreemaly.com", target: "_blank", rel: "noopener noreferrer" },
-    el("span", { className: "credit__by", textContent: "Powered by" }),
-    el("span", { className: "credit__name" }, ...[..."kreemaly"].map((c, i) => { const s = el("span", { textContent: c }); s.style.setProperty("--i", i); return s; })));
+  const credit = creditLink();
   root.append(video, el("div", { className: "foot__veil" }),
     el("div", { className: "foot__inner" },
       el("div", { className: "foot__top" },
