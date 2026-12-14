@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine } from "./shop.js?v=67";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine } from "./shop.js?v=68";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -14,6 +14,24 @@ $(".pdp__name").textContent = product.name;
 $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who}`;
 Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp?v=7 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
 $(".pdp__price").textContent = money(product.price);
+// bottle sizes: the bottle's own size is open, the rest wait until the dashboard switches them on (product.sizes)
+const ml = Number(/(\d+)\s*ml/i.exec(product.name)?.[1]) || 100;
+const open = new Set(product.sizes || [ml]);
+let chosen = ml;
+const sizeBox = $(".sizes");
+for (const s of [30, 40, 50, 100, 150, 200]) {
+  const on = open.has(s);
+  const b = el("button", { type: "button", className: "size" + (s === chosen ? " is-on" : ""), disabled: !on, role: "radio" }, el("b", {}, String(s)), el("small", {}, "ml"));
+  b.setAttribute("aria-checked", String(s === chosen));
+  if (!on) b.title = "Coming soon";
+  b.addEventListener("click", () => {
+    chosen = s;
+    for (const x of sizeBox.children) { const me = x === b; x.classList.toggle("is-on", me); x.setAttribute("aria-checked", String(me)); }
+    b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  });
+  sizeBox.append(b);
+}
+$(".pdp__kind").textContent += ` · ${ml} ml`;
 $(".pdp__badge").hidden = !product.isNew;
 
 // words built only from what the catalog records about this bottle

@@ -1728,3 +1728,22 @@ body { font-family: var(--sans); font-weight: 400; }
 .foot__inner { background: linear-gradient(160deg, rgb(255 255 255 / .6), rgb(255 255 255 / .42)); } .foot__bar, .foot__bar p { color: var(--wine); }
 
 .soc img { width: 46px; height: 46px; display: block; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .18)); }
+
+/* v68 bottle sizes */
+.sizes { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }
+.size { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(124,15,44,.28); background: #fff; color: #7c0f2c; cursor: pointer; overflow: hidden; line-height: 1; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .35s, color .35s; }
+.size b { font: 600 17px/1 inherit; font-family: inherit; }
+.size small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-top: -10px; }
+.size::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #b3264a, #7c0f2c 60%, #4d0819); transform: scale(0); transition: transform .45s cubic-bezier(.2,.8,.2,1); z-index: -1; }
+.size { isolation: isolate; }
+.size::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); transform: translateX(-100%); }
+.size:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 10px 24px -10px rgba(124,15,44,.55); }
+.size.is-on { color: #fbf3ef; border-color: #7c0f2c; box-shadow: 0 12px 28px -12px rgba(124,15,44,.8), inset 0 0 0 3px rgba(251,243,239,.25); }
+.size.is-on::before { transform: scale(1); }
+.size.is-on::after { animation: size-shine 2.8s ease-in-out infinite; }
+.size.pop { animation: size-pop .5s cubic-bezier(.2,1.6,.4,1); }
+.size:disabled { cursor: not-allowed; color: rgba(124,15,44,.35); border-style: dashed; background: rgba(124,15,44,.03); }
+.size:disabled b { text-decoration: line-through; text-decoration-thickness: 1px; }
+@keyframes size-shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes size-pop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
+@media (max-width: 860px) { .sizes { gap: 8px; } .size { width: 52px; height: 52px; } .size b { font-size: 15px; } }
