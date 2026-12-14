@@ -2,7 +2,7 @@
 // (pick three bottles, the lid closes, the third is the gift).
 import { $, $$, el, money, thumb, products, brandOf, cart } from "./shop.js";
 
-const notesOf = (p) => [...p.notes, ...(p.pyramid ? [...p.pyramid.top, ...p.pyramid.middle, ...p.pyramid.base] : [])].join(" ").toLowerCase();
+const notesOf = (p) => [...(p.notes || []), ...["top", "middle", "base"].flatMap((k) => (Array.isArray(p.pyramid?.[k]) ? p.pyramid[k] : []))].join(" ").toLowerCase();
 const FAMILY = {
   fresh: ["bergamot", "lemon", "grapefruit", "mandarin", "orange", "tangerine", "mint", "lavender", "neroli", "basil", "marine", "sea", "aquatic", "green", "apple", "pineapple", "citrus", "ginger", "lime"],
   sweet: ["vanilla", "caramel", "sugar", "tonka", "praline", "cupcake", "marshmallow", "cocoa", "chocolate", "honey", "almond", "pistachio", "coffee", "strawberry", "raspberry", "cherry", "rum", "pear", "peach"],
@@ -126,10 +126,10 @@ const hits = (text, fam) => FAMILY[fam].reduce((n, w) => n + (text.includes(w) ?
     box.classList.toggle("is-closed", chosen.length === 3);
     const sorted = [...chosen].sort((a, b) => b.price - a.price);
     const gross = sorted.reduce((s, p) => s + p.price, 0), free = chosen.length === 3 ? sorted[2].price : 0;
-    sum.replaceChildren(
+    sum.replaceChildren(...[
       el("span", { textContent: `${chosen.length} / 3 chosen` }),
       chosen.length === 3 ? el("s", { textContent: money(gross) }) : null,
-      el("strong", { textContent: money(gross - free) }));
+      el("strong", { textContent: money(gross - free) })].filter(Boolean));
     hint.textContent = chosen.length === 3 ? `Box sealed: you save ${money(free)}` : chosen.length === 2 ? "One more, and it is our gift" : "Choose three bottles, the third is on us";
     go.disabled = chosen.length < 3;
   };

@@ -16,7 +16,38 @@ const badge = (k, hidden) => {
   return el("li", hidden ? { ariaHidden: "true" } : {}, el("a", { href: `category.html?b=${k}`, className: "badge", ariaLabel: title, tabIndex: hidden ? -1 : 0 },
     el("img", { src: `assets/brands/ref/${k}.webp`, alt: "", loading: "lazy", decoding: "async", draggable: false, width: 300, height: 300 })));
 };
-$(".logos__grid").append(...BADGES.map((k) => badge(k)), ...BADGES.map((k) => badge(k, true)));
+const badgeRow = $(".logos__grid");
+badgeRow.append(...BADGES.map((k) => badge(k)), ...BADGES.map((k) => badge(k, true)));
+// The row scrolls by hand (swipe, wheel, mouse drag) and drifts to the right by itself when left alone.
+// It holds two copies of the list, so when it reaches one end it jumps by one copy without a visible seam.
+(() => {
+  let held = false, rest = 0, from = null, x = 0;
+  const half = () => badgeRow.scrollWidth / 2;
+  const wrap = () => { const h = half(); if (badgeRow.scrollLeft <= 1) badgeRow.scrollLeft += h; else if (badgeRow.scrollLeft >= h * 1.5) badgeRow.scrollLeft -= h; };
+  requestAnimationFrame(() => { badgeRow.scrollLeft = half(); x = badgeRow.scrollLeft; });
+  const pause = () => { held = true; rest = performance.now(); };
+  badgeRow.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") held = true; });
+  badgeRow.addEventListener("pointerleave", () => { held = false; rest = performance.now(); });
+  badgeRow.addEventListener("touchstart", pause, { passive: true });
+  badgeRow.addEventListener("touchend", () => { held = false; rest = performance.now(); }, { passive: true });
+  badgeRow.addEventListener("wheel", () => { rest = performance.now(); }, { passive: true });
+  badgeRow.addEventListener("scroll", () => { wrap(); if (Math.abs(badgeRow.scrollLeft - x) > 2) x = badgeRow.scrollLeft; }, { passive: true }); // our own sub-pixel steps are kept in x
+  badgeRow.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") from = { x: e.clientX, s: badgeRow.scrollLeft, moved: false }; });
+  addEventListener("pointermove", (e) => { if (!from) return; const d = e.clientX - from.x; if (Math.abs(d) > 4) from.moved = true; badgeRow.scrollLeft = from.s - d; });
+  addEventListener("pointerup", () => { if (from?.moved) badgeRow.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true }); from = null; });
+  badgeRow.addEventListener("dragstart", (e) => e.preventDefault());
+  let seen = false;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(badgeRow);
+  let last = performance.now();
+  (function drift(now) {
+    requestAnimationFrame(drift);
+    const dt = Math.min(50, now - last); last = now;
+    if (!seen || held || from || now - rest < 1500) return;
+    x -= dt * .04; // to the right: the badges move left to right
+    badgeRow.scrollLeft = x;
+    if (badgeRow.scrollLeft <= 1) { badgeRow.scrollLeft += half(); x = badgeRow.scrollLeft; }
+  })(last);
+})();
 
 // the houses, each with its own row
 const FEATURED = ["assaf", "lattafa", "valentino", "kayali", "armani"];
@@ -308,7 +339,7 @@ if (kit) {
   // the bottom with rounded corners that straighten, the second one a beat behind the first.
   // The pictures end whole and still, so nothing is cropped once they arrive.
   // the tiles are uncovered from the bottom as they arrive; nothing moves outside its own box
-  gsap.fromTo(".cats__grid .cat", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.3, stagger: .15, ease: "expo.inOut", scrollTrigger: { trigger: ".cats__grid", start: "top 85%" } });
+  gsap.fromTo(".cats__grid .cat", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: .9, stagger: .08, ease: "expo.inOut", scrollTrigger: { trigger: ".cats__grid", start: "top 85%" } });
   gsap.from(".cats .section-head > *", { y: 30, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".cats", start: "top 85%" } });
   // the houses slide in from the right, one after another
 
