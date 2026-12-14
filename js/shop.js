@@ -27,6 +27,7 @@ async function loadStore() {
   return { ...d, placements: {}, settings: {}, live: false };
 }
 const data = await loadStore();
+for (const p of data.products) if (p.pieces) p.sizes?.sort((a, b) => b.ml - a.ml); // a gift set opens on its fullest option
 export const { brands, products } = data;
 export const live = data.live;
 // categories from the dashboard: the four main ones (by audience and kind of house) plus your own collections
