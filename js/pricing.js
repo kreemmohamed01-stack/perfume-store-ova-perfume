@@ -16,12 +16,12 @@ export function offerTotals(units, offer) {
   // units: [{ key, price }]
   const on = offer?.on !== false;
   const buy = Math.max(1, Number(offer?.buy) || 2), get = Math.max(1, Number(offer?.get) || 1), group = buy + get;
-  const sorted = [...units].sort((a, b) => b.price - a.price);
+  const sorted = units.filter((u) => !u.skip).sort((a, b) => b.price - a.price);
   const freeBy = {};
   let free = 0;
   if (on) sorted.forEach((u, i) => { if (i % group >= buy) { freeBy[u.key] = (freeBy[u.key] || 0) + 1; free += u.price; } });
   const gross = units.reduce((s, u) => s + u.price, 0);
-  return { gross, free, total: gross - free, count: units.length, freeBy, buy, get, on };
+  return { gross, free, total: gross - free, count: sorted.length, freeBy, buy, get, on };
 }
 
 // a coupon on what is left after the offer

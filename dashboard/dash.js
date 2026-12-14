@@ -448,6 +448,7 @@ VIEWS.product = async (id) => {
   const notes = [...(p.notes || [])], top = [...(p.pyramid?.top || [])], mid = [...(p.pyramid?.middle || [])], base = [...(p.pyramid?.base || [])];
   const isNewArr = h("input", { type: "checkbox", checked: p.is_new }), live = h("input", { type: "checkbox", checked: p.active });
   const sale = h("input", { type: "number", min: 0, max: 90, value: p.sale || 0 });
+  const pieces = h("input", { type: "number", min: 0, value: p.pieces || "", placeholder: "Empty for a single perfume" }), was = h("input", { type: "number", min: 0, value: p.was || "", placeholder: "Optional" });
 
   const sizeRows = sizes.map((z) => {
     const on = h("input", { type: "checkbox", checked: z.active }), price = h("input", { type: "number", min: 0, value: z.price }), stock = h("input", { type: "number", min: 0, value: z.stock }), s = h("input", { type: "number", min: 0, max: 90, value: z.sale || 0 });
@@ -469,7 +470,7 @@ VIEWS.product = async (id) => {
     const payload = {
       id: p.id, name: name.value.trim(), brand: brand.value, gender: gender.value, origin: origin.value, description: desc.value,
       notes, pyramid: top.length || mid.length || base.length ? { top, middle: mid, base } : p.pyramid?.all ? { all: p.pyramid.all } : {},
-      longevity: p.longevity, sillage: p.sillage, isNew: isNewArr.checked, active: live.checked, image, media, sale: Number(sale.value) || 0,
+      longevity: p.longevity, sillage: p.sillage, isNew: isNewArr.checked, active: live.checked, image, media, sale: Number(sale.value) || 0, pieces: Number(pieces.value) || 0, was: Number(was.value) || 0,
       sizes: sizes.map((z) => z.read()),
     };
     if (!payload.sizes.some((z) => z.active)) throw new Error("Turn on at least one size");
@@ -492,6 +493,7 @@ VIEWS.product = async (id) => {
           f("Name", name),
           h("div", { class: "row2" }, f("Brand", brand), f("For", gender)),
           h("div", { class: "row2" }, f("Category", origin), h("div", { class: "f" }, h("span", {}, "Visibility"), h("div", { style: "display:flex;gap:18px;flex-wrap:wrap;padding-top:8px" }, h("label", { class: "switch" }, live, h("i"), "Live in store"), h("label", { class: "switch" }, isNewArr, h("i"), "New arrival")))),
+          h("div", { class: "row2" }, f("Gift set: pieces inside", pieces), f("Old price shown crossed out (EGP)", was)),
           f("Description", desc)),
         h("div", { class: "card form" }, h("h2", {}, "Sizes, prices & stock", h("small", {}, "turn a size on to sell it")),
           h("div", { class: "table-wrap" }, h("table", { class: "sizes-t" }, h("thead", {}, h("tr", {}, ["Size", "On", "Price (EGP)", "Stock", "Sale %", "Customer pays"].map((t) => h("th", {}, t)))), h("tbody", {}, sizeRows))),

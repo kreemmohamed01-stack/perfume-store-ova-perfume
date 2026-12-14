@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=80";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=82";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -48,6 +48,8 @@ for (const s of [30, 40, 50, 100, 150, 200]) {
   sizeBox.append(b);
 }
 $(".pdp__kind").textContent += ` · ${ml} ml`;
+// a gift set: no size to choose, just what is inside
+if (product.pieces) { $(".pdp .ribbon") && ($(".pdp .ribbon").textContent = "Gift set"); sizeBox.hidden = true; $(".pdp__label").hidden = true; $(".pdp__offer") && ($(".pdp__offer").hidden = true); $(".pdp__kind").textContent = `Mirror gift set · ${product.pieces} pieces`; }
 $(".pdp__badge").hidden = !product.isNew;
 const qty = $(".pdp__qty input");
 paintSize();

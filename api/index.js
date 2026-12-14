@@ -71,7 +71,7 @@ async function storeData() {
     return {
       id: p.id, name: p.name, brand: p.brand, gender: p.gender, origin: p.origin, notes: p.notes, pyramid: p.pyramid,
       longevity: p.longevity, sillage: p.sillage, isNew: p.is_new, image: p.image || undefined, media: p.media, sale: p.sale,
-      description: p.description || undefined, price: s[0].price, sizes: s,
+      description: p.description || undefined, price: s[0].price, sizes: s, pieces: p.pieces || undefined, was: p.was || undefined,
     };
   });
   return {
@@ -85,7 +85,7 @@ async function priceOrder(items, code) {
   const ids = [...new Set(items.map((i) => int(i.id)))];
   if (!ids.length) throw fail(400, "Your bag is empty");
   const [prods, sizes, set] = await Promise.all([
-    q("select id, name, sale, active from products where id = any($1::int[])", [ids]),
+    q("select id, name, sale, active, pieces from products where id = any($1::int[])", [ids]),
     q("select product_id, ml, price, stock, sale, active from sizes where product_id = any($1::int[])", [ids]),
     settings(),
   ]);
@@ -97,9 +97,9 @@ async function priceOrder(items, code) {
     if (!p || !p.active || !s) { problems.push({ id, ml, stock: 0, name: p?.name || "A perfume" }); continue; }
     if (s.stock < qty) problems.push({ id, ml, stock: s.stock, name: p.name });
     const pct = salePct(p, s, set.sale);
-    lines.push({ id, ml, qty, name: p.name, price: finalPrice(s.price, pct), was: pct ? s.price : undefined });
+    lines.push({ id, ml, qty, name: p.name, price: finalPrice(s.price, pct), was: pct ? s.price : undefined, set: p.pieces ? true : undefined });
   }
-  const t = offerTotals(lines.flatMap((l) => Array(l.qty).fill({ key: `${l.id}:${l.ml}`, price: l.price })), set.offer);
+  const t = offerTotals(lines.flatMap((l) => Array(l.qty).fill({ key: `${l.id}:${l.ml}`, price: l.price, skip: !!l.set })), set.offer);
   let coupon = null, off = 0;
   if (code) {
     [coupon] = await q("select * from coupons where upper(code) = upper($1)", [clean(code, 40)]);
@@ -365,13 +365,13 @@ const admin = {
     const media = (Array.isArray(b.media) ? b.media : []).slice(0, 12).map((m) => ({ type: m.type === "video" ? "video" : "image", url: clean(m.url, 400) })).filter((m) => m.url);
     const pyr = b.pyramid && typeof b.pyramid === "object" ? b.pyramid : {};
     const notes = (Array.isArray(b.notes) ? b.notes : []).map((n) => clean(n, 40)).filter(Boolean).slice(0, 8);
-    await q(`insert into products (id, name, brand, gender, origin, notes, pyramid, longevity, sillage, is_new, active, description, image, media, sale)
-      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+    await q(`insert into products (id, name, brand, gender, origin, notes, pyramid, longevity, sillage, is_new, active, description, image, media, sale, pieces, was)
+      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
       on conflict (id) do update set name=excluded.name, brand=excluded.brand, gender=excluded.gender, origin=excluded.origin, notes=excluded.notes, pyramid=excluded.pyramid,
-        longevity=excluded.longevity, sillage=excluded.sillage, is_new=excluded.is_new, active=excluded.active, description=excluded.description, image=excluded.image, media=excluded.media, sale=excluded.sale`,
+        longevity=excluded.longevity, sillage=excluded.sillage, is_new=excluded.is_new, active=excluded.active, description=excluded.description, image=excluded.image, media=excluded.media, sale=excluded.sale, pieces=excluded.pieces, was=excluded.was`,
       [id, clean(b.name, 120), brand.key, ["men", "women", "unisex"].includes(b.gender) ? b.gender : "unisex", b.origin === "east" ? "east" : "designer",
         JSON.stringify(notes), JSON.stringify(pyr), clean(b.longevity, 40) || null, clean(b.sillage, 40) || null, !!b.isNew, b.active !== false,
-        clean(b.description, 2000) || null, clean(b.image, 400) || null, JSON.stringify(media), Math.max(0, Math.min(90, int(b.sale)))]);
+        clean(b.description, 2000) || null, clean(b.image, 400) || null, JSON.stringify(media), Math.max(0, Math.min(90, int(b.sale))), int(b.pieces) > 0 ? int(b.pieces) : null, int(b.was) > 0 ? int(b.was) : null]);
     for (const s of Array.isArray(b.sizes) ? b.sizes : []) {
       const ml = int(s.ml);
       if (!ml) continue;

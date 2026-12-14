@@ -11,7 +11,7 @@ export const phone = matchMedia("(max-width: 700px)").matches;
 export const money = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
 export const photo = (p) => p.image || `assets/products/${p.id}.webp?v=10`;
 export const thumb = (p) => p.image || `assets/thumbs/${p.id}.webp?v=10`;
-import { salePct, finalPrice, offerTotals, SHIPPING } from "./pricing.js?v=2";
+import { salePct, finalPrice, offerTotals, SHIPPING } from "./pricing.js?v=3";
 export { SHIPPING };
 
 // the live catalog from the dashboard (cached at the edge for a minute); the static copy if the server is unreachable
@@ -43,11 +43,12 @@ export const offerName = (comma = "") => `Buy ${offer.buy}${comma} get ${offer.g
 
 // a size of a product, its price after any sale, and how many are left (null: not known)
 // the sizes the dashboard has on, as small boxes under the name
-export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.sizes || []).map((z) => el("span", { textContent: `${z.ml} ml` })));
+export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: `Gift set · ${p.pieces} pieces` })] : (p.sizes || []).map((z) => el("span", { textContent: `${z.ml} ml` }))));
 export const sizeOf = (p, ml) => p.sizes?.find((z) => z.ml === ml) || p.sizes?.[0] || { ml: 100, price: p.price, stock: null, sale: 0 };
 export function priceOf(p, ml) {
-  const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale);
-  return { now: finalPrice(z.price, pct), was: pct ? z.price : null, pct, ml: z.ml, stock: z.stock };
+  const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale), now = finalPrice(z.price, pct);
+  if (!pct && p.was > now) return { now, was: p.was, pct: Math.round((1 - now / p.was) * 100), ml: z.ml, stock: z.stock }; // a set with its own "was" price
+  return { now, was: pct ? z.price : null, pct, ml: z.ml, stock: z.stock };
 }
 export const stockOf = (p, ml) => sizeOf(p, ml).stock;
 export const soldOut = (p, ml) => { const s = ml == null ? p.sizes?.reduce((n, z) => (z.stock == null || n == null ? null : n + z.stock), 0) : stockOf(p, ml); return s !== null && s !== undefined && s <= 0; };
@@ -85,7 +86,7 @@ export function card(p) {
   const body = el("div", { className: "card__body" },
     el("span", { className: "card__fill" }),
     el("span", { className: "card__arch" }, el("img", { src: thumb(p), alt: p.name, loading: "lazy", decoding: "async", draggable: false, width: 380, height: 380 })),
-    offerOn ? el("span", { className: "ribbon", textContent: offerName() }) : null,
+    offerOn && !p.pieces ? el("span", { className: "ribbon", textContent: offerName() }) : p.pieces ? el("span", { className: "ribbon", textContent: "Gift set" }) : null,
     priceOf(p).pct ? el("span", { className: "card__sale", textContent: `−${priceOf(p).pct}%` }) : null,
     p.isNew ? el("span", { className: "card__tag", textContent: "New" }) : null,
     notes,
@@ -198,7 +199,7 @@ export const cart = (() => {
   const save = () => { try { localStorage.setItem("ova-cart", JSON.stringify(state)); } catch { /* storage blocked */ } };
   const units = () => state.lines.reduce((n, l) => n + l.qty, 0);
   // the offer: in every group of buy + get bottles, the cheapest are free (the same rules the order server uses)
-  const totals = () => offerTotals(state.lines.flatMap((l) => Array(l.qty).fill({ key: keyOf(l), price: priceOf(byId[l.id], l.ml).now })), offer);
+  const totals = () => offerTotals(state.lines.flatMap((l) => Array(l.qty).fill({ key: keyOf(l), price: priceOf(byId[l.id], l.ml).now, skip: !!byId[l.id]?.pieces })), offer);
 
   const drawer = el("dialog", { className: "cart", ariaLabel: "Your cart" });
   drawer.setAttribute("data-lenis-prevent", "");
@@ -278,7 +279,7 @@ export const cart = (() => {
       el("div", { className: "cart__info" },
         el("a", { className: "cart__title", href: `product.html?id=${p.id}`, textContent: p.name }),
         el("p", { className: "cart__brand", textContent: brandOf[p.brand].title }),
-        el("p", { className: "cart__ml", textContent: `Size · ${line.ml || mlOf(p)} ml` }),
+        el("p", { className: "cart__ml", textContent: p.pieces ? `Gift set · ${p.pieces} pieces` : `Size · ${line.ml || mlOf(p)} ml` }),
         el("p", { className: "cart__price" }, pr.was ? el("span", { className: "is-sale" }, el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) })) : money(pr.now), freeUnits ? el("span", { className: "cart__free", textContent: freeUnits === line.qty ? "Free" : `${freeUnits} free` }) : null),
         out || over ? el("p", { className: "cart__warn", textContent: out ? "Out of stock: remove it to check out" : `Only ${max} left: lower the quantity` }) : max !== null && max <= 3 ? el("p", { className: "cart__left", textContent: `Only ${max} left` }) : null,
         el("div", { className: "cart__actions" }, el("div", { className: "qty" }, minus, input, plus), remove)));
