@@ -249,7 +249,7 @@ async function notify(payload) {
   const topic = await alertTopic();
   // only the amount and the order number go to ntfy: no customer names or phones leave the store
   jobs.push(fetch(`https://ntfy.sh/${topic}`, { method: "POST", body: payload.body ? `${payload.title}\n${payload.ntfy || ""}` : payload.title,
-    headers: { Title: "New order · OVA", Priority: "urgent", Tags: "rotating_light,shopping_bags", Click: "https://ovaperfume.com/dashboard/#orders" } })
+    headers: { Title: "New order - OVA", Priority: "urgent", Tags: "rotating_light,shopping_bags", Click: "https://ovaperfume.com/dashboard/#orders" } })
     .then((r) => { result.ntfy = r.ok; }).catch(() => {}));
   await Promise.race([Promise.allSettled(jobs), new Promise((ok) => setTimeout(ok, 5000))]);
   return result;
