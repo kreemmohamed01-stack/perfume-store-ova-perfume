@@ -308,3 +308,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 @media (max-width: 560px) { .g4 { grid-template-columns: 1fr 1fr; } .stat .spark { display: none; } .row2 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
+
+/* tap to swap */
+.arrange li { cursor: pointer; }
+.swap-tip { margin: -8px 0 16px; padding: 10px 16px; border-radius: 12px; background: var(--beige); color: var(--wine); font-weight: 500; }
+.arrange.is-picking li:not(.is-picked) { animation: wiggle .5s ease-in-out infinite alternate; }
+.arrange.is-picking li:not(.is-picked):hover { border-color: var(--wine); box-shadow: 0 0 0 2px var(--wine); }
+.arrange li.is-picked { border-color: var(--wine); box-shadow: 0 0 0 3px var(--wine), 0 24px 40px -20px rgb(54 10 27 / .6); transform: translateY(-6px) scale(1.04); z-index: 3; }
+.arrange li.is-picked span { background: var(--red); }
+@keyframes wiggle { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+.btn.is-dirty { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgb(54 10 27 / .15); } }

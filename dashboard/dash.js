@@ -149,7 +149,7 @@ async function route() {
   try {
     const node = await (VIEWS[name] || VIEWS.overview)(...rest.map(decodeURIComponent));
     if ((location.hash.slice(1) || "overview").split("/")[0] !== name) return;
-    view.replaceChildren(...[].concat(node));
+    view.replaceChildren(...[].concat(node).filter((n) => n != null && n !== false));
     scrollTo({ top: 0, behavior: "instant" });
   } catch (e) {
     if (e.message !== "Signed out") view.replaceChildren(h("div", { class: "card empty" }, e.message));
@@ -531,14 +531,34 @@ VIEWS.arrange = async (which = "home:arrivals") => {
     h("optgroup", { label: "Home" }, h("option", { value: "home:arrivals", selected: which === "home:arrivals" }, "New arrivals")),
     h("optgroup", { label: "Categories" }, h("option", { value: "cat:all", selected: which === "cat:all" }, "All perfumes"), cats.map((c) => h("option", { value: `cat:${c.key}`, selected: which === `cat:${c.key}` }, c.title))),
     h("optgroup", { label: "Brands" }, brands.filter((b) => b.count).map((b) => h("option", { value: `brand:${b.key}`, selected: which === `brand:${b.key}` }, b.title))));
-  const ul = h("ul", { class: "arrange" }, items.map((p) => h("li", { "data-id": p.id }, h("span"), h("img", { src: imgOf(p), alt: "" }), h("b", {}, p.name))));
+  const ul = h("ul", { class: "arrange" }, items.map((p) => h("li", { "data-id": p.id, tabindex: 0 }, h("span"), h("img", { src: imgOf(p), alt: "" }), h("b", {}, p.name))));
   const number = () => $$("li", ul).forEach((li, i) => { $("span", li).textContent = i + 1; });
   number();
   const save = h("button", { class: "btn" }, h("span", {}, "Save order"));
-  sortable(ul, number);
-  save.addEventListener("click", () => busy(save, async () => { await api("admin/placements", { list: which, ids: $$("li", ul).map((li) => Number(li.dataset.id)) }); toast("Order saved. The store updates within a minute."); }));
+  // tap one bottle, then another: they swap places
+  const tip = h("p", { class: "swap-tip" }, "Tap a bottle, then tap the one you want it to swap with.");
+  let picked = null;
+  const swap = (a, b) => {
+    const first = new Map([a, b].map((li) => [li, li.getBoundingClientRect()]));
+    const mark = document.createComment("");
+    a.replaceWith(mark); b.replaceWith(a); mark.replaceWith(b);
+    for (const li of [a, b]) {
+      const was = first.get(li), now = li.getBoundingClientRect();
+      li.animate([{ transform: `translate(${was.left - now.left}px, ${was.top - now.top}px) scale(1.08)`, zIndex: 5 }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.16,1,.3,1)" });
+    }
+    number();
+    save.classList.add("is-dirty");
+  };
+  ul.addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    if (!picked) { picked = li; li.classList.add("is-picked"); ul.classList.add("is-picking"); tip.textContent = `Now tap the bottle to swap with ${$("b", li).textContent}`; return; }
+    if (picked !== li) swap(picked, li);
+    picked.classList.remove("is-picked"); ul.classList.remove("is-picking"); picked = null;
+    tip.textContent = "Swapped. Tap Save order when you are done.";
+  });
+  save.addEventListener("click", () => busy(save, async () => { await api("admin/placements", { list: which, ids: $$("li", ul).map((li) => Number(li.dataset.id)) }); save.classList.remove("is-dirty"); toast("Order saved. The store updates within a minute."); }));
   const reset = h("button", { class: "btn btn--ghost", onclick: (e) => busy(e.currentTarget, async () => { await api("admin/placements", { list: which, ids: [] }); route(); }) }, h("span", {}, "Reset"));
-  return [head("Arrange", "Drag the bottles into the order you want them shown", pick, reset, save),
+  return [head("Arrange", "Tap two bottles to swap their places", pick, reset, save), tip,
     which === "home:arrivals" ? h("p", { class: "note", style: "margin-bottom:14px" }, "Only products marked “New arrival” show here. Turn it on or off in each product.") : null,
     items.length ? ul : h("div", { class: "card empty" }, "No products in this list")];
 };
