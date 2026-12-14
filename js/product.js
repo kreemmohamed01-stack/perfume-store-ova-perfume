@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=85";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=86";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -33,23 +33,23 @@ function paintSize() {
   if (left !== null && Number(qty.value) > left) qty.value = Math.max(1, left);
 }
 const sizeBox = $(".sizes");
-for (const s of [30, 40, 50, 100, 150, 200]) {
+for (const s of product.pieces ? [...open].sort((a, b) => b - a) : [30, 40, 50, 100, 150, 200]) {
   const on = open.has(s);
-  const b = el("button", { type: "button", className: "size" + (s === chosen ? " is-on" : ""), disabled: !on, role: "radio" }, el("b", {}, String(s)), el("small", {}, "ml"));
+  const b = el("button", { type: "button", className: "size" + (s === chosen ? " is-on" : ""), disabled: !on, role: "radio" }, el("b", {}, String(s)), el("small", {}, product.pieces ? "pcs" : "ml"));
   b.setAttribute("aria-checked", String(s === chosen));
   if (!on) b.title = "Coming soon";
   b.addEventListener("click", () => {
     chosen = s;
     for (const x of sizeBox.children) { const me = x === b; x.classList.toggle("is-on", me); x.setAttribute("aria-checked", String(me)); }
     b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
-    $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who} · ${s} ml`;
+    $(".pdp__kind").textContent = product.pieces ? `Mirror gift set · ${s} pieces` : `Mirror Eau de Parfum ${who} · ${s} ml`;
     paintSize();
   });
   sizeBox.append(b);
 }
 $(".pdp__kind").textContent += ` · ${ml} ml`;
 // a gift set: no size to choose, just what is inside
-if (product.pieces) { $(".pdp .ribbon") && ($(".pdp .ribbon").textContent = "Gift set"); sizeBox.hidden = true; $(".pdp__label").hidden = true; $(".pdp__offer") && ($(".pdp__offer").hidden = true); $(".pdp__kind").textContent = `Mirror gift set · ${product.pieces} pieces`; }
+if (product.pieces) { $(".pdp .ribbon") && ($(".pdp .ribbon").textContent = "Gift set"); if (open.size < 2) { sizeBox.hidden = true; $(".pdp__label").hidden = true; } else $(".pdp__label").textContent = "Choose your set"; $(".pdp__offer") && ($(".pdp__offer").hidden = true); $(".pdp__kind").textContent = `Mirror gift set · ${chosen} pieces`; }
 $(".pdp__badge").hidden = !product.isNew;
 const qty = $(".pdp__qty input");
 paintSize();

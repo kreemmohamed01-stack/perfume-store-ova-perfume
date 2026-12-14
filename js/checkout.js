@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING } from "./shop.js?v=85";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=86";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";
@@ -41,10 +41,10 @@ function paint() {
   const warn = (l) => (l.stock !== null && l.qty > l.stock ? el("em", { className: "co-warn", textContent: l.stock <= 0 ? "Out of stock: remove it from your bag" : `Only ${l.stock} left: lower the quantity` }) : null);
   const row = (l) => el("li", { className: l.stock !== null && l.qty > l.stock ? "is-out" : "" },
     el("img", { src: photo(l.product), alt: "" }),
-    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${l.ml} ml · Qty ${l.qty} × ${money(l.price)}` }), l.was ? el("s", { className: "co-was", textContent: money(l.was) }) : null, warn(l)),
+    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${sizeLabel(l.product, l.ml)} · Qty ${l.qty} × ${money(l.price)}` }), l.was ? el("s", { className: "co-was", textContent: money(l.was) }) : null, warn(l)),
     el("span", { className: "price", textContent: money(l.price * l.qty) }));
   $("#items").replaceChildren(...lines.map(row));
-  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${l.ml} ml × ${l.qty}`), el("span", { textContent: money(l.price * l.qty) }))));
+  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${sizeLabel(l.product, l.ml)} × ${l.qty}`), el("span", { textContent: money(l.price * l.qty) }))));
   $("#empty").hidden = lines.length > 0;
   $("#items").hidden = !lines.length;
   $("#itemCount").textContent = t.count;
@@ -159,7 +159,7 @@ async function place() {
     new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }),
     "",
     "*Items*",
-    ...result.items.map((l) => `• ${l.name} (${l.ml} ml) × ${l.qty} = ${money(l.price * l.qty)}`),
+    ...result.items.map((l) => `• ${l.name} (${l.set ? `${l.ml} pieces` : `${l.ml} ml`}) × ${l.qty} = ${money(l.price * l.qty)}`),
     "",
     `Subtotal: ${money(t.gross)}`,
     t.gift ? `${offerName()} gift: -${money(t.gift)}` : null,

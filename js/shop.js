@@ -43,7 +43,9 @@ export const offerName = (comma = "") => `Buy ${offer.buy}${comma} get ${offer.g
 
 // a size of a product, its price after any sale, and how many are left (null: not known)
 // the sizes the dashboard has on, as small boxes under the name
-export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: `Gift set · ${p.pieces} pieces${p.sizes?.[0]?.ml && p.sizes[0].ml !== 100 ? ` × ${p.sizes[0].ml} ml` : ""}` })] : (p.sizes || []).map((z) => el("span", { textContent: `${z.ml} ml` }))));
+// a gift set's options are counted in pieces, a perfume's in ml
+export const sizeLabel = (p, ml) => (p?.pieces ? `${ml} pieces` : `${ml} ml`);
+export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: "Gift set" })] : []), ...(p.sizes || []).map((z) => el("span", { textContent: sizeLabel(p, z.ml) })));
 export const sizeOf = (p, ml) => p.sizes?.find((z) => z.ml === ml) || p.sizes?.[0] || { ml: 100, price: p.price, stock: null, sale: 0 };
 export function priceOf(p, ml) {
   const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale), now = finalPrice(z.price, pct);
@@ -279,7 +281,7 @@ export const cart = (() => {
       el("div", { className: "cart__info" },
         el("a", { className: "cart__title", href: `product.html?id=${p.id}`, textContent: p.name }),
         el("p", { className: "cart__brand", textContent: brandOf[p.brand].title }),
-        el("p", { className: "cart__ml", textContent: p.pieces ? `Gift set · ${p.pieces} pieces` : `Size · ${line.ml || mlOf(p)} ml` }),
+        el("p", { className: "cart__ml", textContent: p.pieces ? `Gift set · ${line.ml} pieces` : `Size · ${line.ml || mlOf(p)} ml` }),
         el("p", { className: "cart__price" }, pr.was ? el("span", { className: "is-sale" }, el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) })) : money(pr.now), freeUnits ? el("span", { className: "cart__free", textContent: freeUnits === line.qty ? "Free" : `${freeUnits} free` }) : null),
         out || over ? el("p", { className: "cart__warn", textContent: out ? "Out of stock: remove it to check out" : `Only ${max} left: lower the quantity` }) : max !== null && max <= 3 ? el("p", { className: "cart__left", textContent: `Only ${max} left` }) : null,
         el("div", { className: "cart__actions" }, el("div", { className: "qty" }, minus, input, plus), remove)));

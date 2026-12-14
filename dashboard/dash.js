@@ -402,7 +402,7 @@ VIEWS.product = async (id) => {
     ? { id: 0, name: "", brand: brands[0]?.key, gender: "unisex", origin: "designer", notes: [], pyramid: {}, is_new: true, active: true, description: "", image: null, media: [], sale: 0, sizes: [] }
     : structuredClone(list.find((x) => String(x.id) === String(id)));
   if (!p) throw new Error("That product was not found");
-  const sizes = SIZES.map((ml) => p.sizes.find((z) => z.ml === ml) || { ml, active: false, price: p.sizes[0]?.price || 0, stock: 0, sale: 0 });
+  const sizes = [...new Set([...(p.pieces ? [] : SIZES), ...p.sizes.map((z) => z.ml)])].sort((a, b) => a - b).map((ml) => p.sizes.find((z) => z.ml === ml) || { ml, active: false, price: p.sizes[0]?.price || 0, stock: 0, sale: 0 });
   let media = [...(p.media || [])], image = p.image;
 
   const mainImg = h("img", { src: image || (isNew ? "" : bigOf(p)), alt: "" });
