@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /order.html
+Disallow: /checkout.html

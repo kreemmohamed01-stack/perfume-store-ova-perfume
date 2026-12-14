@@ -1,7 +1,7 @@
 // "The anatomy of a scent": one bottle in the middle of a pinned stage. As the page scrolls, its
 // pyramid opens tier by tier: the top notes rise above it, the heart spreads to its sides and the
 // base settles below, each note a small 3D object that flies out of the bottle.
-import { $, $$, el, money, products, brandOf, cart } from "./shop.js?v=91";
+import { $, $$, el, money, products, brandOf, cart } from "./shop.js?v=92";
 
 const root = $("#anatomy");
 const HERO_ID = 27; // Khamrah
@@ -88,7 +88,7 @@ if (root && hero) {
   let three = null;
   const startThree = async () => {
     try {
-      const { THREE, build, kindOf } = await import("./notes3d.js?v=91");
+      const { THREE, build, kindOf } = await import("./notes3d.js?v=92");
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(mobile ? 1.5 : 2, devicePixelRatio));
       renderer.outputColorSpace = THREE.SRGBColorSpace;

@@ -46,6 +46,11 @@
   ],
   "redirects": [
     {
+      "source": "/soon.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/:d(dashboard|Dashboard|DASHBOARD|admin|Admin)",
       "destination": "/dashboard/",
       "permanent": false

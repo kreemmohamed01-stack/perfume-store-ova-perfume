@@ -132,9 +132,18 @@ function start(name) {
   }
   route();
   refreshBadges();
+  alertNudge();
   if (!watching) { watching = true; watchOrders(); setInterval(watchOrders, 60000); addEventListener("visibilitychange", watchOrders); navigator.serviceWorker?.register("sw.js", { scope: "./" }).catch(() => {}); }
 }
 let watching = false;
+// a bar that keeps asking until this device rings for new orders
+async function alertNudge() {
+  if ($("#nudge") || await alertsState().catch(() => false)) return;
+  const go = h("button", { class: "btn btn--cream", type: "button" }, h("span", {}, "Turn on alerts"));
+  const bar = h("div", { class: "nudge", id: "nudge" }, h("p", {}, h("b", {}, "New order alerts are off on this device. "), "Turn them on to get a loud notification for every order, even with the dashboard closed."), go);
+  go.addEventListener("click", () => busy(go, async () => { await alertsOn(); bar.remove(); toast("Alerts are on. Every new order will ring here."); }));
+  document.body.append(bar);
+}
 async function refreshBadges() {
   try {
     const [orders, leads] = await Promise.all([api("admin/orders?status=new"), api("admin/leads")]);
