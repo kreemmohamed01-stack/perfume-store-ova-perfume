@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=87";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=88";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -13,7 +13,7 @@ $(".pdp__crumbs b").textContent = product.name;
 $(".pdp__name").textContent = product.name;
 $(".pdp__name").after(mlChips(product));
 $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who}`;
-Object.assign($("#photo"), { srcset: product.image ? "" : `assets/thumbs/${product.id}.webp?v=12 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
+Object.assign($("#photo"), { srcset: product.image ? "" : `assets/thumbs/${product.id}.webp?v=13 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
 // bottle sizes: the ones the dashboard switched on can be chosen, the rest wait
 const ml = sizeOf(product).ml;
 const open = new Set((product.sizes || []).map((z) => z.ml));
