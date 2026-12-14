@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>try { if (!localStorage.getItem("ova-key")) location.replace("soon.html"); } catch (e) { location.replace("soon.html"); }</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OVA | Original · Value · Aroma</title>
   <meta name="theme-color" content="#360a1b">
@@ -11,7 +12,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400&display=swap"></noscript>
   <link rel="preload" as="image" href="assets/hero/offer-mobile-sm.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" href="assets/catalog.json" as="fetch" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=53">
+  <link rel="stylesheet" href="css/style.css?v=55">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");try { if (sessionStorage.getItem("ova-intro")) document.documentElement.classList.add("seen"); sessionStorage.setItem("ova-intro", "1"); } catch (e) {}</script>
 </head>
 <body class="page-home">
@@ -115,15 +116,22 @@
       <ul class="logos__grid"></ul>
     </section>
 
-    <section class="finder" id="finder" aria-label="Find your scent">
-      <div class="finder__glow" aria-hidden="true"></div>
-      <header class="finder__head">
-        <p class="eyebrow">The OVA scent finder</p>
-        <h2 class="section-title">Find your scent</h2>
-        <p class="finder__sub">Three questions. One signature.</p>
-      </header>
-      <div class="finder__meter"><span class="finder__step">01 / 03</span><span class="finder__bar"><i></i></span></div>
-      <div class="finder__stage" aria-live="polite"></div>
+    <section class="anat" id="anatomy" aria-label="The anatomy of a scent">
+      <div class="anat__pin">
+        <div class="anat__bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <header class="anat__intro">
+          <p class="eyebrow">The anatomy of a scent</p>
+          <h2 class="anat__title">Khamrah</h2>
+          <p class="anat__sub">Scroll, and watch it open note by note</p>
+          <span class="anat__cue" aria-hidden="true"></span>
+        </header>
+        <svg class="anat__pyr" aria-hidden="true" preserveAspectRatio="none"><path/><path/><path/></svg>
+        <div class="anat__bottle"><span class="anat__halo" aria-hidden="true"></span><img src="assets/products/27.webp" alt="" decoding="async" loading="lazy"></div>
+        <div class="anat__labels" aria-hidden="true"></div>
+        <ol class="anat__steps"></ol>
+        <ol class="anat__dots" aria-hidden="true"></ol>
+        <div class="anat__end"></div>
+      </div>
     </section>
 
     <section class="lineup" aria-label="The line-up">
@@ -185,7 +193,8 @@
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=53"></script>
-  <script type="module" src="js/luxe.js?v=53"></script>
+  <script type="module" src="js/main.js?v=55"></script>
+  <script type="module" src="js/luxe.js?v=55"></script>
+  <script type="module" src="js/anatomy.js?v=55"></script>
 </body>
 </html>

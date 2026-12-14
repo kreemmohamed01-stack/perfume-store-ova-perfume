@@ -1,6 +1,7 @@
 // Fragrance notes as small 3D objects that float: wood is a log with rings, citrus a glossy fruit,
 // flowers open their petals, amber is a cut crystal, vanilla a pod, spices a scatter of seeds.
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+export { THREE };
 
 const KINDS = [
   ["wood", /wood|cedar|sandal|oud|agar|vetiver|guaiac|cashmere|birch|akigala|oak|cypress|fir|pine|calamba|cashmeran|amberwood|patchouli|moss/],
@@ -14,7 +15,7 @@ const KINDS = [
   ["musk", /musk|powder|cotton|cloud|ozonic|aquatic|sea|marine|water|calone|iso e|mahonial|white/],
   ["fruit", /./],
 ];
-const kindOf = (name) => KINDS.find(([, re]) => re.test(name.toLowerCase()))[0];
+export const kindOf = (name) => KINDS.find(([, re]) => re.test(name.toLowerCase()))[0];
 const FRUIT = { apple: 0xb21e2b, pear: 0xc9c25a, peach: 0xf3a06b, apricot: 0xf0a04a, plum: 0x5b2a5e, cherry: 0x8e0f22, berry: 0x6b1336, strawberry: 0xd1263b, raspberry: 0xc21a4b, currant: 0x3a1230, blackberry: 0x2c1328, pineapple: 0xe0b33a, mango: 0xf0a62e, melon: 0xbfd37a, litchi: 0xe8b7b2, lychee: 0xe8b7b2, fig: 0x6d3b5a, passion: 0x7a3f8f, coconut: 0xf5f0e6, dragon: 0xd8357f, grape: 0x5e2a6b, quince: 0xd8c25a, nectarine: 0xf09a5a, guava: 0xf28d8d };
 const CITRUS = { lemon: 0xf2d63a, lime: 0x8fbf3a, yuzu: 0xf2d24a, bergamot: 0xb9c94a, grapefruit: 0xf48a6a, orange: 0xf08a24, mandarin: 0xf39a2a, tangerine: 0xf39a2a, neroli: 0xf4f0e2, citron: 0xe8d84a, chinotto: 0xe07a2a, clementine: 0xf39a2a };
 const tint = (map, name, fallback) => {
@@ -56,7 +57,7 @@ function barkTexture() {
 }
 let rings, bark;
 
-function build(kind, name) {
+export function build(kind, name) {
   const g = new THREE.Group();
   const std = (color, rough = .45, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
   if (kind === "wood") {
