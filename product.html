@@ -14,6 +14,12 @@
   <script>/* start the bottle picture straight away (small file on phones): it is the largest thing on the page */
   (function(){var id=encodeURIComponent(new URLSearchParams(location.search).get("id")||"1");var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSrcset="assets/thumbs/"+id+".webp?v=14 380w, assets/products/"+id+".webp?v=14 1000w";l.imageSizes="(max-width: 860px) 300px, 540px";l.href="assets/products/"+id+".webp?v=14";document.head.appendChild(l);})();</script>
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");try { if (sessionStorage.getItem("ova-intro")) document.documentElement.classList.add("seen"); sessionStorage.setItem("ova-intro", "1"); } catch (e) {}</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <meta property="og:site_name" content="OVA Perfume">
+  <meta property="og:image" content="https://ovaperfume.com/assets/og-logo.png">
 </head>
 <body class="page-cat page-pdp">
   <aside class="announce" aria-label="Offers">
