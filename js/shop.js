@@ -43,7 +43,7 @@ export const offerName = (comma = "") => `Buy ${offer.buy}${comma} get ${offer.g
 
 // a size of a product, its price after any sale, and how many are left (null: not known)
 // the sizes the dashboard has on, as small boxes under the name
-export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: `Gift set · ${p.pieces} pieces` })] : (p.sizes || []).map((z) => el("span", { textContent: `${z.ml} ml` }))));
+export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: `Gift set · ${p.pieces} pieces${p.sizes?.[0]?.ml && p.sizes[0].ml !== 100 ? ` × ${p.sizes[0].ml} ml` : ""}` })] : (p.sizes || []).map((z) => el("span", { textContent: `${z.ml} ml` }))));
 export const sizeOf = (p, ml) => p.sizes?.find((z) => z.ml === ml) || p.sizes?.[0] || { ml: 100, price: p.price, stock: null, sale: 0 };
 export function priceOf(p, ml) {
   const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale), now = finalPrice(z.price, pct);
