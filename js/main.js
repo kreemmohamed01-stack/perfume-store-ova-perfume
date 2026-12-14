@@ -176,6 +176,19 @@ addEventListener("pointermove", (e) => { if (catFrom !== null) { catRow.style.sc
 addEventListener("pointerup", () => { catFrom = null; catRow.style.scrollSnapType = ""; });
 catRow.addEventListener("dragstart", (e) => e.preventDefault());
 
+// category tiles get a number, a count of bottles and an arrow laid over the picture
+const CAT_TEST = { men: (p) => p.gender !== "women", women: (p) => p.gender !== "men", designer: (p) => p.origin === "designer", east: (p) => p.origin === "east" };
+$$(".cats__grid .cat").forEach((tile, i) => {
+  const key = new URL(tile.href).searchParams.get("c");
+  const n = products.filter(CAT_TEST[key] || (() => true)).length;
+  // the pictures carry their own title, at the bottom (men, women) or the top (the other two): the marks take the other edge
+  if (key === "designer" || key === "east") tile.classList.add("cat--low");
+  tile.append(
+    el("span", { className: "cat__tag" }, el("span", { className: "cat__num", textContent: `0${i + 1}` }), el("span", { className: "cat__count", textContent: `${n} scents` })),
+    el("span", { className: "cat__arrow", ariaHidden: "true", textContent: "→" }),
+    el("span", { className: "cat__shine", ariaHidden: "true" }));
+});
+
 // category tiles: the picture leans toward the pointer
 for (const tile of $$(".cat")) {
   tile.addEventListener("pointermove", (e) => {
@@ -334,11 +347,16 @@ if (kit) {
   // the bottom with rounded corners that straighten, the second one a beat behind the first.
   // The pictures end whole and still, so nothing is cropped once they arrive.
   // the tiles are uncovered from the bottom as they arrive; nothing moves outside its own box
-  // categories: each tile opens from the bottom with soft corners, its picture settles from close up,
-  // then a frame draws round it and a light passes over every tile in turn
+  // categories: each tile opens from the bottom with soft corners and its picture settles from close up;
+  // then, tied to the scroll, the tiles drift at different speeds and their pictures move inside them
   gsap.timeline({ scrollTrigger: { trigger: ".cats__grid", start: "top 85%" }, onComplete: () => $(".cats__grid").classList.add("is-in") })
-    .fromTo(".cats__grid .cat", { clipPath: "inset(100% 0% 0% 0% round 40px)", y: 60 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", y: 0, duration: 1.2, stagger: .12, ease: "expo.out" })
-    .fromTo(".cats__grid .cat img", { scale: 1.35, filter: "brightness(.6)" }, { scale: 1, filter: "brightness(1)", duration: 1.6, stagger: .12, ease: "expo.out", clearProps: "filter" }, 0);
+    .fromTo(".cats__grid .cat", { clipPath: "inset(100% 0% 0% 0% round 40px)", rotateX: 18, transformPerspective: 900 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", rotateX: 0, duration: 1.3, stagger: .12, ease: "expo.out" })
+    .fromTo(".cats__grid .cat__tag, .cats__grid .cat__arrow", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .9, stagger: .05, ease: "expo.out" }, .5);
+  $$(".cats__grid li").forEach((li, i) => {
+    const two = innerWidth < 701, lag = two ? (i % 2) : i % 2; // the second column runs a beat behind the first
+    gsap.fromTo(li, { y: 40 + lag * 50 }, { y: -(lag * 30), ease: "none", scrollTrigger: { trigger: ".cats__grid", start: "top bottom", end: "bottom top", scrub: .6 } });
+    gsap.fromTo($("img", li), { yPercent: -2.5 }, { yPercent: 2.5, ease: "none", scrollTrigger: { trigger: li, start: "top bottom", end: "bottom top", scrub: true } });
+  });
   gsap.from(".cats .section-head > *", { y: 30, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".cats", start: "top 85%" } });
   // the houses slide in from the right, one after another
 
