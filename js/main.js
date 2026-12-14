@@ -364,6 +364,23 @@ if (kit) {
   gsap.fromTo(".lineup__frame", { clipPath: "inset(8% 5% 8% 5% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: ".lineup", start: "top bottom", end: "center center", scrub: true } });
   gsap.fromTo(".lineup img", { scale: 1.35, xPercent: 6 }, { scale: 1, xPercent: -6, ease: "none", scrollTrigger: { trigger: ".lineup", start: "top bottom", end: "bottom top", scrub: true } });
 
+  // Sections arrive the way they do on flyward.com: each one grows from a rounded card to full
+  // width as it rises into view, tied to the scroll.
+  for (const sec of $$(".arrivals, .lineup, .gift, .reviews")) {
+    sec.classList.add("rise");
+    gsap.fromTo(sec, { scale: .93, borderRadius: 40, y: 60 }, { scale: 1, borderRadius: 0, y: 0, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "top 35%", scrub: .6 } });
+  }
+  // a silk line draws itself through the reviews as you scroll
+  const rv = $(".reviews");
+  if (rv) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "silk-line"); svg.setAttribute("viewBox", "0 0 1000 1000"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = '<path d="M-20 120 C 220 40, 380 260, 520 200 S 820 40, 1020 180 M -20 860 C 200 760, 420 980, 620 880 S 880 720, 1020 820"/>';
+    rv.prepend(svg);
+    const path = $("path", svg), len = path.getTotalLength();
+    gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: rv, start: "top 70%", end: "bottom 60%", scrub: true } });
+  }
+
   for (const house of $$(".house")) {
     gsap.from($$(".house__head > *", house), { y: 30, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: house, start: "top 85%" } });
   }

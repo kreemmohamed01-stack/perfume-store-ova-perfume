@@ -558,6 +558,14 @@ export function motionKit() {
       },
     });
   };
+  // the glass footer, as on flyward.com: it rises out of the page with the scroll, the glass growing
+  // to full size while its headline fills in word by word
+  const foot = $("#footer"), glass = $(".foot__inner");
+  if (foot && glass) {
+    gsap.fromTo(glass, { y: 140, scale: .92, opacity: .4 }, { y: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: foot, start: "top bottom", end: "top 25%", scrub: .8 } });
+    const words = $$(".foot__title .fw > span");
+    if (words.length) gsap.fromTo(words, { opacity: .12, y: 0, yPercent: 30 }, { opacity: 1, y: 0, yPercent: 0, stagger: .12, ease: "none", scrollTrigger: { trigger: foot, start: "top 80%", end: "top 15%", scrub: true } });
+  }
   addEventListener("load", () => ScrollTrigger.refresh());
   return { gsap, ScrollTrigger, letters, cards };
 }
