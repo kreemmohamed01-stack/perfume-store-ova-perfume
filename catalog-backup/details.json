@@ -1,0 +1,863 @@
+{
+  "Eclaire": {
+    "type": "Vanilla / Caramel / Gourmand",
+    "longevity": "Medium to high",
+    "sillage": "Moderate",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر حلو مستوحى من الحلويات يجمع بين الفانيليا والكراميل في رائحة دافئة وجذابة تعطي إحساس بالراحة والدلع.</p>\n            <p><strong>النوع:</strong> فانيليا – كراميل – Gourmand</p>\n            <p><strong>الثبات:</strong> متوسط إلى عالي</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> خروجات – شتاء</p>\n            <p><strong>اللي يميزه:</strong><br>ريحة جذابة جدًا \"تتاكل\"</p>\n          "
+  },
+  "Jean Paul Gaultier Le Male Le Parfum": {
+    "type": "Vanilla / Spicy / Warm",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي فخم وقوي يجمع بين الفانيليا والتوابل مع لمسة خشبية دافئة، يعطي إحساس بالثقة والجاذبية العالية. مناسب للرجل اللي عايز يلفت الانتباه بدون مجهود.</p>\n            <p><strong>النوع:</strong> Vanilla – Spicy – Warm</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> سهرات – شتاء – ديت</p>\n            <p><strong>اللي يميزه:</strong><br>جذاب جدًا والبنات بتحبه</p>\n          "
+  },
+  "Le Male Elixir": {
+    "type": "Vanilla / Amber / Lavender",
+    "longevity": "8-12h",
+    "sillage": "Very strong",
+    "rating": "5.0",
+    "detailsHtml": "\n            <p><strong>الريحة:</strong><br>فانيليا + أمبر + لمسة لافندر<br>سويت تقيل مع سبايسي خفيف.</p>\n            <p><strong>الإحساس:</strong><br>جذاب جدًا، راجل واثق ومغناطيسي، ومن البرفانات اللي بتشد الانتباه جامد.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – ديت – شتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا وممكن يوصل من 8 لـ 12 ساعة.</p>\n            <p><strong>الفوحان:</strong> قوي جدًا وبيتلاحظ بسهولة.</p>\n            <p><strong>اللي يميزه:</strong><br>تقيل وفخم ويديك حضور واضح من أول رشة.</p>\n          "
+  },
+  "Divine": {
+    "type": "White Floral / Vanilla / Salty",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي فاخر يجسد القوة والنعومة في نفس الوقت، بمزيج متوازن من الزهور البيضاء والفانيليا مع لمسة ملحية خفيفة تعطيه طابع عصري ومميز.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>لمسة ملحية - زهور بيضاء - فانيليا ناعمة</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - خروجات رايقة.</p>\n    "
+  },
+  "La Belle Le Parfum": {
+    "type": "Pear / Tonka / Vanilla",
+    "longevity": "8-12h",
+    "sillage": "High",
+    "rating": "4.9",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جريء ومثير يعبر عن أنوثة قوية، بتركيبة غنية من الفانيليا والتونكا مع لمسة كمثرى تضيف له حلاوة مغرية جدًا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>كمثرى - تونكا - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - شتا - ديت.</p>\n    "
+  },
+  "Ultra Male": {
+    "type": "Pear / Cinnamon / Vanilla",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شبابي جذاب مليان حيوية، يجمع بين الفواكه الحلوة والتوابل الدافئة ويعطي إحساس بالثقة والجاذبية في كل ظهور.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>كمثرى - قرفة - لافندر - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - خروجات - شبابي.</p>\n    "
+  },
+  "Scandal (Women)": {
+    "type": "Honey / Floral / Caramel",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جريء ومثير بلمسة حلوة غنية من العسل والكاراميل، يمنحك حضور لافت ويشد الانتباه من أول لحظة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>عسل - زهور - كراميل</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - ديت.</p>\n    "
+  },
+  "Scandal Absolu": {
+    "type": "Honey / Vanilla / Caramel",
+    "longevity": "10-12h",
+    "sillage": "Very strong",
+    "rating": "4.9",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>أفخم وأقوى إصدارات سكاندل، بتركيبة مكثفة من العسل والسكريات تمنحك جاذبية قوية جدًا وثبات استثنائي يدوم طول الليل.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>عسل مركز - زهور دافئة - فانيليا - كراميل</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> سهر تقيل - شتا.</p>\n    "
+  },
+  "Scandal Le Parfum": {
+    "type": "Sweet / Floral / Vanilla",
+    "longevity": "9-11h",
+    "sillage": "High",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي غني ومكثف، يجمع بين الحلاوة والدفء ويعطي إحساس بالفخامة والجاذبية في كل مناسبة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>سويت نوتس - زهور - فانيليا</p>\n      <p><strong>الثبات:</strong> من 9 إلى 11 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - شتا.</p>\n    "
+  },
+  "Scandal Pour Homme": {
+    "type": "Caramel / Tonka / Fresh",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي جذاب وعصري، بمزيج مميز من الكراميل والتونكا يمنحك حضور قوي وأناقة واضحة.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>مكونات منعشة - كراميل - تونكا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - ديت.</p>\n    "
+  },
+  "Khamrah Classic": {
+    "type": "Vanilla / Cinnamon / Musk / Dates",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "5.0",
+    "detailsHtml": "\n            <p><strong>الريحة:</strong><br>فانيليا + قرفة + مسك + تمر<br>ريحة شرقي تقيل وسويت دافئ.</p>\n            <p><strong>الإحساس:</strong><br>فخم جدًا، دافي ومغري، وشبه برفانات غالية جدًا من فئة niche.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – مناسبات – شتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا.</p>\n            <p><strong>الفوحان:</strong> قوي وبيسيب أثر واضح.</p>\n            <p><strong>اللي يميزه:</strong><br>كلاسيك شرقي تقيل، مناسب للي عايز ريحة فخمة ومميزة.</p>\n          "
+  },
+  "Khamrah Qahwa": {
+    "type": "Coffee / Vanilla / Spices",
+    "longevity": "High",
+    "sillage": "Moderate to strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الريحة:</strong><br>قهوة + فانيليا + توابل<br>سويت لكن فيه مرارة قهوة خفيفة ومميزة.</p>\n            <p><strong>الإحساس:</strong><br>مختلف جدًا، دافي وغامض، ويدي vibe تقيل ومثير.</p>\n            <p><strong>الاستخدام:</strong><br>شتوي – سهر – ديت.</p>\n            <p><strong>الثبات:</strong> عالي.</p>\n            <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n            <p><strong>اللي يميزه:</strong><br>أفضل اختيار لو عايز خُمرة بطابع قهوة أوضح ومود أدفى.</p>\n          "
+  },
+  "Ameer Al Oud": {
+    "type": "Oud / Woody / Warm",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي دافئ بلمسة فخمة من العود والفانيليا، بيدي إحساس بالهيبة والرقي ومناسب جدًا للشتا والمناسبات.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> عود - خشبي - دافئ</p>\n      <p><strong>النوتس:</strong><br>عود خفيف - خشب - سويت نوتس - سكر محروق - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+  },
+  "Oud Mood": {
+    "type": "Oud / Sweet / Oriental",
+    "longevity": "9-12h",
+    "sillage": "Very high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي تقيل وفخم جدًا، مناسب للي عايز ريحة قوية تلفت الانتباه من أول مرة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> عود - سويت - شرقي</p>\n      <p><strong>النوتس:</strong><br>زعفران - توابل - عود - ورد - عنبر - فانيليا</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي جدًا.</p>\n    "
+  },
+  "Asad": {
+    "type": "Spicy / Vanilla / Warm",
+    "longevity": "10-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي جذاب وقوي جدًا، قريب من Sauvage Elixir، ومزيجه بين الفانيليا والتوابل طالع بشكل ملفت جدًا.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>الطابع:</strong> سبيسي - فانيليا - دافئ</p>\n      <p><strong>النوتس:</strong><br>فلفل - أناناس - قهوة - باتشولي - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+  },
+  "Asad Bourbon": {
+    "type": "Vanilla / Smoky / Warm",
+    "longevity": "9-11h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة أدفى وأنعم من أسد، فيها لمسة بربون وفانيليا تعطي إحساس فاخر ومختلف.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>الطابع:</strong> فانيليا - سموكي - دافئ</p>\n      <p><strong>النوتس:</strong><br>توابل - بربون - خشب - قرفة - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 9 إلى 11 ساعة.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n    "
+  },
+  "Asad Zanzibar": {
+    "type": "Fresh / Spicy / Tropical",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر منعش بلمسة استوائية مختلفة، مزيج بين التوابل والانتعاش مع إحساس صيفي جذاب.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>الطابع:</strong> فريش - سبيسي - استوائي</p>\n      <p><strong>النوتس:</strong><br>جوز هند - فواكه - توابل - خشب - عنبر</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Khamrah Dukhan": {
+    "type": "Smoky / Sweet / Oriental",
+    "longevity": "10-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة سموكي غامضة من خمره، فيها لمسة دخان مع حلاوة مميزة تخليها جذابة جدًا بالليل.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> سموكي - سويت - شرقي</p>\n      <p><strong>النوتس:</strong><br>توابل - قرفة - تمر - سويت نوتس - دخان - فانيليا</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+  },
+  "Lattafa His Confession": {
+    "type": "Spicy / Amber / Vanilla",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر غامض وجذاب جدًا، مناسب للليل والمناسبات.</p>\n          <p><strong>النوتس:</strong><br>بهارات - عنبر - فانيليا</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>تقيل - سكسي - ملفت.</p>\n        "
+  },
+  "Lattafa Her Confession": {
+    "type": "Sweet / Amber / Musk",
+    "longevity": "8-10h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي غامض وجذاب جدًا، معمول للبنت اللي بتحب تكون ملفتة ومميزة. ريحته دافئة وسكسي، مناسبة للمساء والديتات.</p>\n          <p><strong>النوتس:</strong><br>فواكه حلوة - لمسة منعشة - زهور - عنبر - فانيليا - مسك - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>جذاب جدًا - فيه حلاوة ناعمة - مناسب للسهرات والليل.</p>\n        "
+  },
+  "Berry on Top": {
+    "type": "Fruity / Sweet / Musk",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فاكهي سكري منعش، مليان طاقة وأنوثة، مناسب للبنات اللي بتحب الروائح المرحة.</p>\n          <p><strong>النوتس:</strong><br>توت - فراولة - زهور خفيفة - سكر - مسك</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>منعش - كيوت - شبابي جدًا.</p>\n        "
+  },
+  "Choco Overdose": {
+    "type": "Chocolate / Vanilla / Caramel",
+    "longevity": "7-9h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شوكولاتة تقيل ودافي، مناسب للي بتحب الروائح الغنية والمميزة.</p>\n          <p><strong>النوتس:</strong><br>كاكاو - شوكولاتة - فانيليا - كراميل</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>دافي - تقيل - مغري جدًا.</p>\n        "
+  },
+  "Cookie Crave": {
+    "type": "Cookie / Vanilla / Creamy",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر حلو كريمي زي البسكويت، بيدي إحساس دافي ومريح جدًا.</p>\n          <p><strong>النوتس:</strong><br>بسكويت - فانيليا - سكر - زبدة</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>Comfort - Cozy vibes.</p>\n        "
+  },
+  "Vanilla Freak": {
+    "type": "Vanilla / Creamy / Musk",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فانيليا كريمي ناعم، بسيط لكنه جذاب جدًا، مناسب لكل يوم.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - كريمة - سكر - مسك</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - أنثوي - محبوب جدًا.</p>\n        "
+  },
+  "Mallow Madness": {
+    "type": "Sugar / Marshmallow / Vanilla",
+    "longevity": "5-7h",
+    "sillage": "Light to moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر سكري لطيف زي المارشميلو، مناسب للبنات اللي بتحب الروائح الكيوت الخفيفة.</p>\n          <p><strong>النوتس:</strong><br>سكر - مارشميلو - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> من خفيف إلى متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>كيوت جدًا - Girly vibes.</p>\n        "
+  },
+  "Lattafa Musamam": {
+    "type": "Oud / Amber / Vanilla",
+    "longevity": "10-12h",
+    "sillage": "Very high",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شرقي فاخر وتقيل جدًا، مناسب للناس اللي بتحب الريحة القوية والفخمة اللي تفضل ثابتة طول اليوم.</p>\n          <p><strong>النوتس:</strong><br>بهارات - عود - عنبر - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>اللي يميزه:</strong><br>تقيل - شرقي - فخم جدًا.</p>\n        "
+  },
+  "Lattafa Musamam White": {
+    "type": "Fresh / Floral / Musk",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>نسخة أخف وأنعم من Musamam، بتجمع بين الفخامة والنعومة، مناسبة للاستخدام اليومي والمناسبات.</p>\n          <p><strong>النوتس:</strong><br>نوتات منعشة - زهور - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - شيك - أسهل في اللبس من النسخة الأصلية.</p>\n        "
+  },
+  "Iman": {
+    "type": "Floral / Sweet / Soft",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي ناعم وهادي، مناسب للاستخدام اليومي بإحساس نظيف وجذاب.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> فلورال - سويت - ناعم</p>\n      <p><strong>النوتس:</strong><br>فواكه - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Haya": {
+    "type": "Fruity / Sweet / Floral",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر بناتي منعش وسكري، بيدي إحساس بالحيوية والدلع.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> فواكه - سويت - فلورال</p>\n      <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Sakeena": {
+    "type": "Musk / Sweet / Clean",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي هادي وراقي، مناسب للبنات اللي بتحب الروائح الناعمة النظيفة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> مسك - سويت - نظيف</p>\n      <p><strong>النوتس:</strong><br>فواكه - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Yara": {
+    "type": "Sweet / Fruity / Creamy",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي كيوت وسكري، فيه لمسة استوائية جذابة بتمزج بين الفواكه والفانيليا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت - فواكه - كريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه استوائية - زهور - كريمي - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>مناسب:</strong><br>الجامعة - الخروجات - البنات الصغيرين.</p>\n    "
+  },
+  "Yara Candy": {
+    "type": "Very Sweet / Candy / Fruity",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر سكر زيادة، ريحة حلوى وفواكه واضحة جدًا، مرح ومبهج جدًا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت جدًا - كاندي - فواكه</p>\n      <p><strong>النوتس:</strong><br>فواكه سكرية - كاندي - زهور - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>مناسب:</strong><br>خروجات النهار - اللي بتحب الريحة المسكرة الواضحة.</p>\n    "
+  },
+  "Yara Elixir": {
+    "type": "Floral / Creamy / Warm",
+    "longevity": "7-9h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة أفخم وأعمق من يارا، أكثر نضجًا وأناقة مع لمسة كريمية جذابة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> فلورال - كريمي - دافئ</p>\n      <p><strong>النوتس:</strong><br>فواكه ناعمة - زهور بيضاء - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>مناسب:</strong><br>المناسبات - البنات اللي عايزة ريحة شيك ومش طفولية.</p>\n    "
+  },
+  "Yara Moi": {
+    "type": "Creamy / Musk / Soft",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر كريمي ناعم جدًا، هادي وأنيق، وفيه إحساس نظيف ودافي في نفس الوقت.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> كريمي - مسك - ناعم</p>\n      <p><strong>النوتس:</strong><br>فواكه خفيفة - كريمي - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>مناسب:</strong><br>الاستخدام اليومي - اللي بتحب العطور الهادية النظيفة.</p>\n    "
+  },
+  "Vanilla | 28": {
+    "type": "Vanilla / Sweet / Warm",
+    "longevity": "8-10h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فانيليا دافئ ومغري جدًا، إحساسه زي الحلويات الفخمة مع لمسة أنثوية جذابة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> فانيليا - سويت - دافئ</p>\n      <p><strong>النوتس:</strong><br>Vanilla Orchid - Tonka - Brown Sugar - Amber - Musk - Patchouli</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>ميزة قوية:</strong><br>ينفع layering مع أي عطر تاني.</p>\n    "
+  },
+  "Vanilla Candy Rock Sugar | 42": {
+    "type": "Very Sweet / Candy / Vanilla",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>ريحة سكر صريحة، عطر مرح وأنثوي جدًا، مناسب للي بتحب الريحة المسكرة الواضحة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت جدًا - كاندي - فانيليا</p>\n      <p><strong>النوتس:</strong><br>سكر - فواكه - كاندي - زهور - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Eden Juicy Apple | 01": {
+    "type": "Fruity / Fresh / Sweet",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فريش سكري منعش جدًا، ريحة تفاح أحمر حلوة ومبهجة.</p>\n      <p><strong>النوع:</strong> حريمي وينفع يونيسكس خفيف</p>\n      <p><strong>الطابع:</strong> فواكه - فريش - سويت</p>\n      <p><strong>النوتس:</strong><br>تفاح أحمر - فواكه - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Cafe Oud | 19": {
+    "type": "Coffee / Oud / Warm",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>مزيج مميز بين القهوة والعود، عطر دافي وفخم جدًا لعشاق الروائح التقيلة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> قهوة - عود - دافئ</p>\n      <p><strong>النوتس:</strong><br>قهوة - توابل - عود - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+  },
+  "Oudgasm Smoky Oud | 07": {
+    "type": "Smoky / Oud / Mysterious",
+    "longevity": "9-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر غامض وجذاب، فيه لمسة دخان مع عود تقيل تخليه مناسب جدًا للسهرات.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> سموكي - عود - غامض</p>\n      <p><strong>النوتس:</strong><br>دخان - توابل - عود - عنبر - مسك</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+  },
+  "Vanilla Oud | 36": {
+    "type": "Vanilla / Oud / Oriental",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>مزيج فاخر بين حلاوة الفانيليا وقوة العود، توازن جامد بين السويت والتقيل.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> فانيليا - عود - شرقي</p>\n      <p><strong>النوتس:</strong><br>فانيليا - عود - عنبر - مسك</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+  },
+  "Boujee Marshmallow | 81": {
+    "type": "Sweet / Creamy / Cute",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حلوى كيوت جدًا، ريحة مارشيميلو كريمي ناعم تخليكي مميزة جدًا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت - كريمي - كيوت</p>\n      <p><strong>النوتس:</strong><br>سكر - مارشيميلو - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Pistachio Gelato | 33": {
+    "type": "Sweet / Nutty / Creamy",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>ريحة آيس كريم فستق، عطر مختلف ولذيذ جدًا ويخطف الانتباه.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت - نوتي - كريمي</p>\n      <p><strong>النوتس:</strong><br>فستق - كريمي - حلوى - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+  },
+  "Stronger With You Intensely": {
+    "type": "Sweet / Warm / Spicy",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي دافئ جدًا يجمع بين الفانيليا والتوفي مع لمسة توابل تعطيه طابع جذاب ومثير، مثالي للديت والسهرات.</p>\n            <p><strong>النوع:</strong> Sweet – Warm – Spicy</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> ديت – شتاء – سهرات</p>\n            <p><strong>اللي يميزه:</strong><br>من أقوى عطور الجاذبية الرجالي</p>\n          "
+  },
+  "Stronger With You Freeze": {
+    "type": "Fresh / Citrus / Light Vanilla",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر منعش وشبابي، مناسب للصيف والخروجات اليومية.</p>\n      <p><strong>النوتس:</strong><br>زنجبيل - ليمون - لافندر - فانيليا خفيفة</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>فريش ونضيف وسهل اللبس يوميًا.</p>\n    "
+  },
+  "Stronger With You (Original)": {
+    "type": "Sweet / Warm / Classic",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>العطر الأساسي في السلسلة، متوازن بين الحلاوة والدفء وينفع لكل الأوقات.</p>\n      <p><strong>النوتس:</strong><br>كارداموم - فلفل وردي - ميرمية - فانيليا - كستناء</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>كلاسيك شيك وآمن لأي مناسبة.</p>\n    "
+  },
+  "Stronger With You Absolutely": {
+    "type": "Rum / Vanilla / Woody",
+    "longevity": "10-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة أفخم وأغنى من Intensely، وفيها لمسة فخامة ورجولة تقيلة.</p>\n      <p><strong>النوتس:</strong><br>روم - برجموت - لافندر - فانيليا - كستناء - خشب</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>اللي يميزه:</strong><br>فيه لمسة مشروب كحولي فخمة وجذاب جدًا.</p>\n    "
+  },
+  "Stronger With You Tobacco": {
+    "type": "Spicy / Tobacco / Vanilla",
+    "longevity": "9-11h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر تقيل جدًا وفخم، مناسب للي عايز حاجة مختلفة ومميزة.</p>\n      <p><strong>النوتس:</strong><br>فلفل - بهارات - تبغ - فانيليا - خشب</p>\n      <p><strong>الثبات:</strong> من 9 إلى 11 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>اللي يميزه:</strong><br>ريحة تبغ دافئة، راجل ناضج، وفخم جدًا.</p>\n    "
+  },
+  "Armani My Way Eau de Parfum": {
+    "type": "Floral / Vanilla / Musk",
+    "longevity": "8-10h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي عصري بيعبر عن الحرية والانطلاق، مناسب للبنت اللي بتحب التجديد وتسيب أثر مميز في أي مكان.</p>\n      <p><strong>النوتس:</strong><br>برجموت - زهر البرتقال - ياسمين - مسك الروم - فانيليا - مسك - خشب</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>اللي يميزه:</strong><br>نضيف وناعم وجذاب جدًا للديتات والخروجات.</p>\n    "
+  },
+  "Armani Sì Passione Eau de Parfum": {
+    "type": "Fruity / Floral / Vanilla",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جريء وأنثوي بيعبر عن الشغف والقوة، مناسب للبنت الواثقة اللي بتحب تبان وتلفت الانتباه.</p>\n      <p><strong>النوتس:</strong><br>كمثرى - كشمش أسود - ورد - ياسمين - فانيليا - خشب</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>فاكهي حلو وملفت ومثالي للمناسبات.</p>\n    "
+  },
+  "Armani Sì Eau de Parfum": {
+    "type": "Floral / Vanilla / Patchouli",
+    "longevity": "8-10h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر كلاسيكي أنثوي راقي، بيعبر عن الأناقة والبساطة، مناسب لكل يوم وكل مناسبة.</p>\n      <p><strong>النوتس:</strong><br>كشمش أسود - ورد - فريزيا - فانيليا - باتشولي</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>ناعم وشيك واختيار آمن لأي بنت.</p>\n    "
+  },
+  "Armani Sì (Original)": {
+    "type": "Soft Fruity / Floral / Vanilla",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>النسخة الأصلية من سلسلة Si، عطر أنثوي متوازن بين الحلاوة والرقي، مناسب لكل الأعمار.</p>\n      <p><strong>النوتس:</strong><br>فواكه خفيفة - ورد - فانيليا - خشب</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>بسيط وأنثوي وينفع استخدام يومي.</p>\n    "
+  },
+  "Dior Homme Intense": {
+    "type": "Lavender / Iris / Vanilla",
+    "longevity": "8-10h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي فاخر يعكس الأناقة والرقي، مناسب للراجل اللي عايز يظهر بشخصية هادية لكنها مؤثرة.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>لافندر - آيرس - فانيليا - أخشاب</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - شتا - سهرات.</p>\n    "
+  },
+  "J'adore": {
+    "type": "Floral / Musky / Soft Vanilla",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي كلاسيكي راقي يجمع بين الزهور الناعمة والإحساس بالفخامة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه خفيفة - ياسمين - ورد - مسك - فانيليا خفيفة</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> استخدام يومي - مناسبات.</p>\n    "
+  },
+  "Oud Ispahan": {
+    "type": "Rose / Oud / Incense",
+    "longevity": "10-12h",
+    "sillage": "Very high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي فاخر لعشاق العود، قوي ومميز ويعكس شخصية جريئة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>النوتس:</strong><br>ورد - عود - بخور - لابدانوم</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي جدًا.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - شتا - ليل.</p>\n    "
+  },
+  "Miss Dior Blooming Bouquet": {
+    "type": "Fresh Floral / White Musk",
+    "longevity": "5-7h",
+    "sillage": "Light to moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر ناعم ومنعش يعكس الأنوثة والرقة، مثالي للبنات اللي بتحب الروائح الخفيفة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>برتقال - ورد - بيوني - مسك أبيض</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> من خفيف إلى متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - صيف.</p>\n    "
+  },
+  "Hypnotic Poison": {
+    "type": "Almond / Vanilla / Musk",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر دافئ وجذاب جدًا بلمسة فانيليا مميزة، يعطي إحساس بالإغراء والفخامة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>لوز - ياسمين - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - شتا.</p>\n    "
+  },
+  "Sauvage": {
+    "type": "Bergamot / Pepper / Ambroxan",
+    "longevity": "8-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي منعش وقوي يجمع بين الفخامة والبساطة، ومن أشهر عطور العالم.</p>\n            <p><strong>النوع:</strong> رجالي</p>\n            <p><strong>النوتس:</strong><br>برجموت - فلفل - أمبروكسان</p>\n            <p><strong>الثبات:</strong> من 8 إلى 12 ساعة.</p>\n            <p><strong>الفوحان:</strong> عالي.</p>\n            <p><strong>الاستخدام:</strong> لكل الأوقات - يومي - مناسبات.</p>\n          "
+  },
+  "Tom Ford Ombre Leather": {
+    "type": "Leather / Amber / Patchouli",
+    "longevity": "8-10h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جلدي قوي وجريء، بيديك إحساس بالفخامة والغموض، ومثالي للشخصية الواثقة اللي بتحب تبان مختلفة ومميزة.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Cardamom - Leather - Amber - Patchouli</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - خروجات ليلية - جو شتوي.</p>\n    "
+  },
+  "Tom Ford Tobacco Vanille": {
+    "type": "Tobacco / Vanilla / Spicy",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "5.0",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر فاخر جدًا يمزج بين التبغ والفانيليا في تركيبة غنية ودافئة تعكس الفخامة والتميز.</p>\n            <p><strong>النوع:</strong> Tobacco – Vanilla – Spicy</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> شتاء – مناسبات</p>\n            <p><strong>اللي يميزه:</strong><br>عطر High Class تقيل وجذاب</p>\n          "
+  },
+  "Tom Ford Black Orchid": {
+    "type": "Dark Floral / Vanilla / Incense",
+    "longevity": "9-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر غامض وجذاب جدًا، مزيج من الزهور الداكنة والشوكولاتة بيدي طابع أنثوي قوي وفخم.</p>\n      <p><strong>النوع:</strong> حريمي وينفع يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Black Truffle - Ylang-Ylang - Black Orchid - Vanilla - Patchouli - Incense</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - مناسبات - عطر لافت للنظر.</p>\n    "
+  },
+  "Tom Ford Noir": {
+    "type": "Spicy / Amber / Vanilla",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي متوازن بين التوابل والدفء، بيديك إحساس بالأناقة الكلاسيك والرقي.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>Bergamot - Pink Pepper - Nutmeg - Floral Notes - Amber - Vanilla</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - مواعيد رسمية.</p>\n    "
+  },
+  "Xerjoff Naxos": {
+    "type": "Honey / Tobacco / Vanilla",
+    "longevity": "10-12h",
+    "sillage": "Very high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فاخر جدًا بيمزج بين العسل والتبغ ولمسة فانيليا دافئة، ويدي إحساس نظيف وحلو وفي نفس الوقت رجولي وجذاب جدًا.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Lavender - Bergamot - Lemon - Honey - Cinnamon - Cashmeran - Tobacco - Vanilla - Tonka Bean</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي جدًا.</p>\n      <p><strong>الاستخدام:</strong> شتاء - ديت - خروجات مهمة - Signature scent.</p>\n    "
+  },
+  "Xerjoff Alexandria II": {
+    "type": "Oud / Lavender / Woody",
+    "longevity": "12+h",
+    "sillage": "Very strong",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر ملكي فاخر جدًا، مزيج بين العود واللافندر ولمسة خشبية ناعمة، ومن أفخم عطور Xerjoff وبيحسسك بالرقي العالي.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Lavender - Apple - Cinnamon - Rose - Cedarwood - Oud - Amber - Vanilla - Musk</p>\n      <p><strong>الثبات:</strong> 12+ ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - شتاء - عطر فخم لناس heavy taste.</p>\n    "
+  },
+  "Xerjoff Torino21": {
+    "type": "Fresh Citrus / Mint / Musk",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فريش منعش جدًا بلمسة نعناع ولمون، بيدي إحساس نظافة وطاقة عالية، ومثالي للصيف والجو الحر.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Lemon - Mint - Basil - Jasmine - Rosemary - Musk</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> صيف - يومي - جيم - خروجات خفيفة.</p>\n    "
+  },
+  "Diamond Emerald Soul 200ml": {
+    "type": "Fresh / Aromatic / Woody",
+    "longevity": "Clean all day",
+    "sillage": "Soft elegant trail",
+    "rating": "4.9",
+    "detailsHtml": "\n          <p><strong>النوع:</strong> Fresh / Aromatic / Woody خفيف</p>\n          <p><strong>الفيب:</strong> نظيف – شيك – رايق</p>\n          <p><strong>التفاصيل:</strong><br>غالبًا فيه نوتات خضرا (Green Notes) + أخشاب خفيفة<br>ريحته قريبة من البرفانات الـ Fresh الراقية</p>\n          <p><strong>مناسب جدًا:</strong><br>الصبح<br>الشغل / الجامعة<br>الصيف</p>\n          <p><strong>اللي يميزه:</strong><br>هادي ومش مزعج<br>\"Clean smell\" تحس إنك نضيف طول اليوم<br>سيف اختيار لو عايز حاجة كلاسيك شيك</p>\n        "
+  },
+  "Nude Coral Diamond": {
+    "type": "Sweet / Vanilla / Gourmand",
+    "longevity": "Warm long lasting",
+    "sillage": "Very noticeable",
+    "rating": "4.9",
+    "detailsHtml": "\n          <p><strong>النوع:</strong> Sweet / Vanilla / Gourmand</p>\n          <p><strong>الفيب:</strong> دافي – سكسي – ملفت</p>\n          <p><strong>التفاصيل:</strong><br>فيه فانيليا + كراميل + ممكن مسك<br>داخل في جو البرفانات الحلوة اللي بتشد</p>\n          <p><strong>مناسب لـ:</strong><br>خروجات بليل<br>ديت<br>شتاء / أماكن مكيفة</p>\n          <p><strong>اللي يميزه:</strong><br>ريحة \"تتاكل\" 🔥<br>ملفت جدًا وبيسيب أثر<br>حلو للبنات أكتر بس ينفع يونيسكس لو تقيل شوية</p>\n        "
+  },
+  "Lahab - Hersh": {
+    "type": "Oriental / Spicy / Oud",
+    "longevity": "Heavy signature",
+    "sillage": "Strong royal trail",
+    "rating": "5.0",
+    "detailsHtml": "\n          <p><strong>النوع:</strong> Oriental / Spicy / Oud</p>\n          <p><strong>الفيب:</strong> فخم – تقيل – ملكي 👑</p>\n          <p><strong>التفاصيل:</strong><br>غالبًا فيه:<br>عود<br>عنبر<br>توابل<br>لمسة حلوة خفيفة</p>\n          <p><strong>مناسب لـ:</strong><br>السهرات<br>المناسبات<br>الشتاء</p>\n          <p><strong>اللي يميزه:</strong><br>فخم جدًا وريحتك تبان من بعيد<br>شخصية قوية<br>\"Signature scent\" تقيل</p>\n        "
+  },
+  "Musk Powder": {
+    "type": "Musk / Powder / Soft Vanilla",
+    "longevity": "6-8h",
+    "sillage": "Soft to moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر ناعم جدًا ونضيف، بيدي إحساس الباودر الكريمي مع لمسة مسك هادية، ومثالي للي يحب الريحة النظيفة الراقية.</p>\n      <p><strong>النوع:</strong> حريمي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>مسك - باودر - لمسة فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> هادي إلى متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - صباحي - بعد الشاور.</p>\n    "
+  },
+  "Musk Al Khas": {
+    "type": "White Musk / Soft Woody",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>مسك نضيف وراقي جدًا، بيدي إحساس فخامة وبساطة في نفس الوقت، ومناسب لأي وقت وأي مكان.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>مسك أبيض - لمسة خشبية خفيفة</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - صلاة.</p>\n    "
+  },
+  "Arabian Tobacco": {
+    "type": "Tobacco / Oud / Oriental",
+    "longevity": "9-12h",
+    "sillage": "Very strong",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>تبغ شرقي تقيل مع لمسة عود، عطر قوي جدًا وفخم لعشاق الروائح الشرقية.</p>\n          <p><strong>النوع:</strong> رجالي ويميل يونيسكس.</p>\n          <p><strong>الطابع:</strong> تبغ - عود - شرقي</p>\n          <p><strong>النوتس:</strong><br>توابل - تبغ - عود - عنبر - مسك</p>\n          <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>مناسب:</strong><br>مناسبات - شتاء - شخصية قوية.</p>\n        "
+  },
+  "Black Carbon": {
+    "type": "Woody / Smoky / Musk / Spicy",
+    "longevity": "8-10h",
+    "sillage": "Moderate to high",
+    "rating": "4.0",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر غامق وسموكي، بيدي إحساس رجولي قوي وغموض جذاب.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>أخشاب - سموك - مسك - لمسة سبايسي</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> ليل - شتاء - خروجات.</p>\n    "
+  },
+  "Assaf Frankel Silver": {
+    "type": "Aromatic / Fresh / Woody",
+    "longevity": "7-9h",
+    "sillage": "Moderate to high",
+    "rating": "4.7",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي أنيق ونضيف، فريش من الأول بلمسة أروماتيك وقاعدة خشبية هادية بتديه رقي وثقة.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>برغموت - لافندر - أروماتيك - مسك أبيض - أخشاب</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> شغل - يومي - مناسبات نهارية.</p>\n      <p><strong>اللي يميزه:</strong><br>نضيف ورسمي جدًا وبيمشي مع أي وقت.</p>\n    "
+  },
+  "Assaf Frankel Aventus": {
+    "type": "Fruity / Smoky / Woody",
+    "longevity": "8-10h",
+    "sillage": "Strong",
+    "rating": "4.9",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي قوي وجذاب بمزيج أناناس فاكهي مع لمسة سموكي وقاعدة خشبية، من أكتر الريح اللي بتلفت الانتباه.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>أناناس - برغموت - سموك بيرش - مسك - أخشاب</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> خروجات - شغل - مناسبات.</p>\n      <p><strong>اللي يميزه:</strong><br>حضور طاغي وريحة بتتعرف من بعيد.</p>\n    "
+  },
+  "Assaf Frankel Imagination Intense": {
+    "type": "Fresh / Citrus / Amber",
+    "longevity": "8-10h",
+    "sillage": "Strong",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة إنتنس أقوى وأثبت، بتفتح فريش سيتروس وبتنزل على قاعدة عنبر دافئة تديك إحساس فخم.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>سيتروس - زنجبيل - عنبر - أخشاب دافئة</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - شتاء - خروجات.</p>\n      <p><strong>اللي يميزه:</strong><br>فريش من فوق ودافي من تحت، تركيبة متوازنة جدًا.</p>\n    "
+  },
+  "Assaf Wild Colt": {
+    "type": "Fresh / Green / Aquatic",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.6",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر منعش وخفيف بطابع أخضر مائي، مريح جدًا في الجو الحر وبيدي إحساس نضافة وحيوية.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>نعناع - أخضر - نوتة مائية - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> صيف - يومي - شغل.</p>\n      <p><strong>اللي يميزه:</strong><br>منعش وخفيف على النفس ومناسب لكل يوم.</p>\n    "
+  },
+  "Assaf Wild Colt Bakhur": {
+    "type": "Oud / Bakhour / Spicy",
+    "longevity": "9-12h",
+    "sillage": "Very strong",
+    "rating": "4.9",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة البخور من وايلد كولت، عطر شرقي تقيل بعود وبخور وتوابل دافية، فخم جدًا وثابت.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>بخور - عود - توابل - عنبر - مسك</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> شتاء - مناسبات - سهرات.</p>\n      <p><strong>اللي يميزه:</strong><br>ريحة بخور أصيلة وفخامة عربية واضحة.</p>\n    "
+  },
+  "Assaf Arrogate Addict": {
+    "type": "Sweet / Amber / Woody",
+    "longevity": "8-10h",
+    "sillage": "Strong",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر سويت دافي وإدماني بجد، بيجمع بين الحلاوة والعنبر مع قاعدة خشبية بتخليه جذاب ومميز.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>فواكه حمراء - كراميل - عنبر - أخشاب - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - ديت - شتاء.</p>\n      <p><strong>اللي يميزه:</strong><br>حلو ومغري وبيفضل معاك طول اليوم.</p>\n    "
+  },
+  "Assaf Arrogate Comete": {
+    "type": "Green / Fresh / Woody",
+    "longevity": "7-9h",
+    "sillage": "Moderate to high",
+    "rating": "4.7",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أخضر منعش بلمسة خشبية راقية، هادي وأنيق ومناسب جدًا للنهار والشغل.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>أخضر - برغموت - ياسمين - أخشاب - مسك</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>أنيق وهادي ومن غير أي تقل.</p>\n    "
+  },
+  "Assaf Gris Eris Luxury": {
+    "type": "Amber / Oud / Luxury",
+    "longevity": "9-12h",
+    "sillage": "Very strong",
+    "rating": "4.9",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فخم بتركيبة عنبر وعود غنية، إحساسه لوكشري بجد وحضوره واضح من أول رشة.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>زعفران - عنبر - عود - جلد - فانيليا</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - سهرات - شتاء.</p>\n      <p><strong>اللي يميزه:</strong><br>أفخم عطر في التشكيلة وثباته ممتاز.</p>\n    "
+  },
+  "Assaf Miss Flora": {
+    "type": "Floral / Fruity / Sweet",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.7",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حريمي زهري فاكهي ناعم، مرح وأنثوي وبيدي إحساس خفة ورقة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه - ورد - فل - بيوني - مسك ناعم</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - خروجات - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>ناعم وأنثوي وبيليق على كل المناسبات النهارية.</p>\n    "
+  },
+  "Assaf Miss Sakura": {
+    "type": "Floral / Powdery / Soft",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.7",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر مستوحى من زهر الساكورا، ناعم وبودري وبيدي إحساس نظافة ودلع.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>زهر الكرز - بيوني - بودرة - مسك أبيض</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>ريحة ناعمة جدًا ومريحة وبتفضل ملتصقة باللبس.</p>\n    "
+  },
+  "Assaf Miss Arrogate": {
+    "type": "Sweet / Fruity / Vanilla",
+    "longevity": "7-9h",
+    "sillage": "Moderate to high",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حريمي حلو وجذاب بمزيج فواكه وفانيليا، دافي ومناسب للخروجات والسهرات.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه حمراء - فانيليا - كراميل - مسك</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> خروجات - سهرات - شتاء.</p>\n      <p><strong>اللي يميزه:</strong><br>سويت ومغري وبيلفت الانتباه.</p>\n    "
+  },
+  "Assaf Miss Arrogate Diva": {
+    "type": "Sweet / Amber / Intense",
+    "longevity": "8-10h",
+    "sillage": "Strong",
+    "rating": "4.9",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>النسخة الأقوى من ميس أروجيت، أحلى وأدفى وأثبت، لستات بتحب الحضور القوي.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه - عنبر - فانيليا - أخشاب دافئة</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - ديت - مناسبات.</p>\n      <p><strong>اللي يميزه:</strong><br>فخم وجذاب وثباته عالي جدًا.</p>\n    "
+  },
+  "Assaf Angel 200ml": {
+    "type": "Sweet / Caramel / Vanilla",
+    "longevity": "7-9h",
+    "sillage": "Strong",
+    "rating": "4.8",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر دافئ ومغري بطابع حلو وفخم، مناسب للرجال والنساء خصوصًا في الأجواء الليلية.</p>\n          <p><strong>النوع:</strong> يونيسكس.</p>\n          <p><strong>المقدمة:</strong><br>فواكه - كراميل</p>\n          <p><strong>القلب:</strong><br>عسل - نوتات زهرية</p>\n          <p><strong>القاعدة:</strong><br>فانيليا - باتشولي</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> قوي.</p>\n          <p><strong>مناسب:</strong><br>سهرات - مناسبات.</p>\n        "
+  },
+  "Assaf Pink Lady 200ml": {
+    "type": "Fruity / Floral / Soft Musk",
+    "longevity": "5-6h",
+    "sillage": "Light to moderate",
+    "rating": "4.6",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر ناعم وخفيف مناسب للاستخدام اليومي، بإحساس لطيف ومرتب بدون ما يكون مزعج.</p>\n          <p><strong>النوع:</strong> يونيسكس.</p>\n          <p><strong>المقدمة:</strong><br>تفاح - توت</p>\n          <p><strong>القلب:</strong><br>ورد - بيوني</p>\n          <p><strong>القاعدة:</strong><br>مسك - فانيليا خفيفة</p>\n          <p><strong>الثبات:</strong> من 5 إلى 6 ساعات.</p>\n          <p><strong>الفوحان:</strong> من خفيف إلى متوسط.</p>\n          <p><strong>مناسب:</strong><br>جامعة - شغل.</p>\n        "
+  },
+  "Assaf Arrogate Pink": {
+    "type": "Fruity / Sweet / Musk",
+    "longevity": "7-9h",
+    "sillage": "Moderate to high",
+    "rating": "4.8",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حريمي فاكهي حلو بلمسة مسك ناعمة، جذاب ومرح ومناسب للخروجات.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه - توت - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> خروجات - يومي - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>حلو وخفيف وبيدي إحساس دلع.</p>\n    "
+  },
+  "Assaf Arrogate Lipstick Perfume": {
+    "type": "Floral / Sweet / Powdery",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.7",
+    "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر بتصميم روج مميز، ريحة زهرية حلوة بودري ناعمة وسهل تحمله معاك في الشنطة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>ورد - فانيليا - بودرة - مسك أبيض</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - خروجات.</p>\n      <p><strong>اللي يميزه:</strong><br>شكله أنيق وريحته ناعمة ومناسبة لكل يوم.</p>\n    "
+  },
+  "Qissa Imperial Valley 200ml": {
+    "type": "Floral / Woody / Sweet",
+    "longevity": "High",
+    "sillage": "Moderate to strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر فاخر يونيسكس يجمع بين النعومة والفخامة في مزيج متوازن من الروائح الزهرية والخشبية مع لمسة حلوة خفيفة، مناسب لكل الأذواق.</p>\n            <p><strong>النوع:</strong> Floral – Woody – Sweet</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط إلى قوي</p>\n            <p><strong>الاستخدام:</strong> يومي – مناسبات</p>\n            <p><strong>اللي يميزه:</strong><br>حجم كبير + قيمة مقابل السعر</p>\n          "
+  },
+  "Imagination": {
+    "type": "Fresh / Citrus / Clean",
+    "longevity": "Medium",
+    "sillage": "Moderate",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر منعش فاخر يجمع بين الحمضيات والروائح النظيفة مع لمسة شاي وأخشاب خفيفة، يعطي إحساس بالنظافة والرقي طوال اليوم.</p>\n            <p><strong>النوع:</strong> Fresh – Citrus – Clean</p>\n            <p><strong>الثبات:</strong> متوسط</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – صيف – شغل</p>\n            <p><strong>اللي يميزه:</strong><br>نظافة وفخامة في نفس الوقت</p>\n          "
+  },
+  "Spicebomb Extreme": {
+    "type": "Spicy / Warm / Sweet",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي قوي يجمع بين التوابل الدافئة والفانيليا في مزيج جذاب يعكس القوة والرجولة.</p>\n            <p><strong>النوع:</strong> Spicy – Warm – Sweet</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> شتاء – سهرات</p>\n            <p><strong>اللي يميزه:</strong><br>واحد من أقوى العطور الرجالي</p>\n          "
+  },
+  "Baccarat Rouge Master Box Original": {
+    "type": "Amber / Woody / Sweet",
+    "longevity": "Very high",
+    "sillage": "Very strong",
+    "rating": "5.0",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>بوكس فاخر من عطر باكارات روج الشهير، يجمع بين الفخامة والجاذبية في رائحة مميزة من العنبر والأخشاب بلمسة حلوة راقية.</p>\n            <p><strong>النوع:</strong> Amber – Woody – Sweet</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي جدًا</p>\n            <p><strong>الاستخدام:</strong> مناسبات – هدايا</p>\n            <p><strong>اللي يميزه:</strong><br>أفخم اختيار ممكن تقدمه كهدية</p>\n          "
+  },
+  "Burberry Her Box": {
+    "type": "Fruity / Sweet",
+    "longevity": "Medium",
+    "sillage": "Moderate",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>بوكس أنثوي أنيق من بربري يجمع بين الفراولة والتوت في رائحة ناعمة وجذابة، مثالي كهدية مميزة.</p>\n            <p><strong>النوع:</strong> Fruity – Sweet</p>\n            <p><strong>الثبات:</strong> متوسط</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – هدايا</p>\n            <p><strong>اللي يميزه:</strong><br>بناتي جدًا وشيك</p>\n          "
+  },
+  "Si Red (Armani Si)": {
+    "type": "Fruity / Floral / Sweet",
+    "longevity": "Medium to high",
+    "sillage": "Moderate",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر أنثوي راقي يجمع بين الفواكه والورد مع لمسة فانيليا ناعمة تعطي إحساس بالأنوثة والجاذبية.</p>\n            <p><strong>النوع:</strong> Fruity – Floral – Sweet</p>\n            <p><strong>الثبات:</strong> متوسط إلى عالي</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – خروجات</p>\n            <p><strong>اللي يميزه:</strong><br>ناعم وجذاب جدًا</p>\n          "
+  },
+  "Gucci Bloom": {
+    "type": "Floral / White Flowers",
+    "longevity": "Medium",
+    "sillage": "Moderate",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر زهري أنثوي يعكس الطبيعة والجمال، يحتوي على مزيج غني من الزهور البيضاء يمنح إحساس بالنعومة والرقي.</p>\n            <p><strong>النوع:</strong> Floral – White Flowers</p>\n            <p><strong>الثبات:</strong> متوسط</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – صيف</p>\n            <p><strong>اللي يميزه:</strong><br>أنثوي ناعم وشيك جدًا</p>\n          "
+  },
+  "Bleu de Chanel Eau de Parfum": {
+    "type": "Fresh / Woody / Incense",
+    "longevity": "High",
+    "sillage": "Moderate to strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر راقي يجمع بين الانتعاش والأناقة في مزيج من الحمضيات والأخشاب مع لمسة بخور خفيفة تعطيه طابع فخم.</p>\n            <p><strong>النوع:</strong> Fresh – Woody – Incense</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط إلى قوي</p>\n            <p><strong>الاستخدام:</strong> يومي – رسمي – مقابلات</p>\n            <p><strong>اللي يميزه:</strong><br>كلاسيك شيك لأي وقت</p>\n          "
+  },
+  "Valentino Uomo Born In Roma Intense": {
+    "type": "Sweet / Amber / Warm",
+    "longevity": "High",
+    "sillage": "Moderate to strong",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي دافئ وجذاب يجمع بين الفانيليا والعنبر مع لمسة خشبية تعطيه طابع عصري وجريء.</p>\n            <p><strong>النوع:</strong> Sweet – Amber – Warm</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط إلى قوي</p>\n            <p><strong>الاستخدام:</strong> سهرات – ديت – شتاء</p>\n            <p><strong>اللي يميزه:</strong><br>شبابي وجذاب جدًا</p>\n          "
+  },
+  "Prada Paradoxe Intense": {
+    "type": "Floral / Vanilla / Sweet",
+    "longevity": "High",
+    "sillage": "Moderate",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر أنثوي فاخر يجمع بين الزهور البيضاء والفانيليا في مزيج ناعم وقوي في نفس الوقت يعكس الأنوثة والجاذبية.</p>\n            <p><strong>النوع:</strong> Floral – Vanilla – Sweet</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – خروجات – مناسبات</p>\n            <p><strong>اللي يميزه:</strong><br>أنثوي شيك وناعم</p>\n          "
+  },
+  "Khamrah Waha": {
+    "type": "Vanilla / Amber / Dates / Musk",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "4.9",
+    "detailsHtml": "\n            <p><strong>الريحة:</strong><br>فانيليا + عنبر + تمر + مسك<br>نسخة أكثر رقة ونعومة من عائلة خُمرة، بحلاوة شرقية دافئة.</p>\n            <p><strong>الإحساس:</strong><br>فخم وناعم في نفس الوقت، إحساس واحة دافئة وسط أجواء شرقية غنية.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – مناسبات – خريفي وشتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا.</p>\n            <p><strong>الفوحان:</strong> قوي وبيسيب أثر واضح لساعات طويلة.</p>\n            <p><strong>اللي يميزه:</strong><br>توازن مثالي بين الحلاوة والدفء، اختيار مثالي لمحبي عائلة خُمرة اللي عايزين نفحة مختلفة وأرقى.</p>\n          "
+  },
+  "Ibraq Tobacco Collection": {
+    "type": "Tobacco / Spices / Amber / Oud",
+    "longevity": "Very high",
+    "sillage": "Strong",
+    "rating": "4.8",
+    "detailsHtml": "\n            <p><strong>الريحة:</strong><br>تبغ + توابل دافئة + عنبر + لمسة عود<br>ريحة شرقية غنية بطابع رجالي فخم.</p>\n            <p><strong>الإحساس:</strong><br>قوي وجذاب، إحساس بالثقة والفخامة من أول بخة.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – مناسبات رسمية – شتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا.</p>\n            <p><strong>الفوحان:</strong> قوي جدًا وبيسيب بصمة مميزة.</p>\n            <p><strong>اللي يميزه:</strong><br>علبة كوليكشن فاخرة وريحة تبغ دافئة تناسب الشخصية القوية والواثقة.</p>\n          "
+  },
+  "Wild Cold 200ml": {
+    "type": "Leather / Oud / Smoky",
+    "longevity": "9-12h",
+    "sillage": "Very strong",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر جريء وقوي جدًا، فيه لمسة جلد وعود تخليه ملفت ومناسب للشخصية القوية.</p>\n          <p><strong>النوع:</strong> للجنسين ويميل رجالي.</p>\n          <p><strong>الطابع:</strong> جلد - عود - سموكي</p>\n          <p><strong>النوتس:</strong><br>توابل - جلد - عود - عنبر - دخان</p>\n          <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>مناسب:</strong><br>سهرات - خروجات ليل - شخصية جريئة.</p>\n        "
+  },
+  "Diamond Pink Score 200ml": {
+    "type": "Citrus / Floral / Amber",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.7",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شيك وفخم بلمسة كلاسيك راقية، مناسب للي يحب الستايل النضيف والرسمي.</p>\n          <p><strong>النوع:</strong> يونيسكس.</p>\n          <p><strong>المقدمة:</strong><br>حمضيات - فلفل وردي</p>\n          <p><strong>القلب:</strong><br>ورد - ياسمين</p>\n          <p><strong>القاعدة:</strong><br>مسك - عنبر</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>مناسبات - خروجات رسمية.</p>\n        "
+  },
+  "One & Only 200ml": {
+    "type": "Sweet / Musk / Soft",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر ناعم وجذاب، بسيط لكنه أنيق جدًا ويخلي اللي حواليك يحسوا بيك بدون مبالغة.</p>\n          <p><strong>النوع:</strong> للجنسين.</p>\n          <p><strong>الطابع:</strong> سويت - مسك - ناعم</p>\n          <p><strong>النوتس:</strong><br>فواكه خفيفة - زهور - مسك - فانيليا</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>يومي - جامعة - شغل.</p>\n        "
+  },
+  "La Luna 200ml": {
+    "type": "Floral / Sweet / Romantic",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي ساحر، مزيج بين الحلاوة والزهور بإحساس رومانسي هادي.</p>\n          <p><strong>النوع:</strong> حريمي.</p>\n          <p><strong>الطابع:</strong> فلورال - سويت - رومانسي</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>خروجات - ديت - مناسبات.</p>\n        "
+  },
+  "Issey Miyake": {
+    "type": "Fresh / Watery / Clean",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فريش ونظيف جدًا، إحساسه زي نسمة هوا منعشة، مناسب للصيف والحر.</p>\n          <p><strong>النوع:</strong> رجالي.</p>\n          <p><strong>الطابع:</strong> فريش - مائي - نظيف</p>\n          <p><strong>النوتس:</strong><br>حمضيات - مائي - زهور - خشب خفيف</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>صيف - يومي - جامعة.</p>\n        "
+  },
+  "Spanish Tobacco": {
+    "type": "Tobacco / Sweet / Warm",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر تبغ حلو ودافئ، مزيج بين الفانيليا والتبغ بشكل جذاب وفخم.</p>\n          <p><strong>النوع:</strong> للجنسين.</p>\n          <p><strong>الطابع:</strong> تبغ - سويت - دافئ</p>\n          <p><strong>النوتس:</strong><br>توابل - تبغ - فانيليا - عنبر</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>مناسب:</strong><br>شتاء - سهرات.</p>\n        "
+  },
+  "Khamrah 40ml": {
+    "type": "Sweet / Spicy / Oriental",
+    "longevity": "10-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شرقي دافئ جدًا، مزيج بين القرفة والتمر والفانيليا يدي إحساس فاخر ومميز.</p>\n          <p><strong>النوع:</strong> للجنسين.</p>\n          <p><strong>الطابع:</strong> سويت - سبايسي - شرقي</p>\n          <p><strong>النوتس:</strong><br>قرفة - تمر - سويت - فانيليا - عنبر</p>\n          <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>مناسب:</strong><br>شتاء - سهرات - مناسبات.</p>\n        "
+  },
+  "Acqua di Giò Eau de Toilette": {
+    "type": "Fresh / Citrus / Watery",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر رجالي منعش جدًا مستوحى من البحر والطبيعة، مناسب للاستخدام اليومي وخصوصًا في الصيف.</p>\n          <p><strong>النوتس:</strong><br>ليمون - برجموت - ياسمين - نوتس مائية - مسك - خشب</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>نضيف - فريش - مريح جدًا.</p>\n        "
+  },
+  "Hudson Valley Perfume": {
+    "type": "Fruity / Floral / Woody",
+    "longevity": "8-10h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فاخر وهادئ بلمسة نظيفة وراقية، مناسب للي عايز يبقى مختلف ومميز.</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>Elegant - مختلف.</p>\n        "
+  },
+  "Baccarat Rouge 540 40ml": {
+    "type": "Saffron / Amber / Sweet",
+    "longevity": "12h+",
+    "sillage": "Very high",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>واحد من أفخم العطور في العالم، ريحته مميزة جدًا ومش شبه أي حاجة.</p>\n          <p><strong>النوتس:</strong><br>زعفران - ياسمين - عنبر - سكر</p>\n          <p><strong>الثبات:</strong> أكثر من 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>اللي يميزه:</strong><br>Luxury - ملفت جدًا.</p>\n        "
+  },
+  "Amira Al Arab": {
+    "type": "Oriental / Fruity / Vanilla",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شرقي أنثوي جذاب، مناسب للناس اللي بتحب الريحة التقيلة الفخمة.</p>\n          <p><strong>النوتس:</strong><br>فواكه - ورد - فانيليا</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>شرقي - ملفت.</p>\n        "
+  },
+  "Laverne Sense": {
+    "type": "Floral / Vanilla / Soft",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر ناعم وأنثوي، مناسب للاستخدام اليومي.</p>\n          <p><strong>النوتس:</strong><br>زهور - فانيليا</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - يومي.</p>\n        "
+  },
+  "Carolina Herrera 212 VIP Rose": {
+    "type": "Champagne / Rose / Musk",
+    "longevity": "7-9h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي فخم مناسب للسهرات والمناسبات.</p>\n          <p><strong>النوتس:</strong><br>شمبانيا - ورد - مسك</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>شيك - حفلات.</p>\n        "
+  },
+  "Hugo Boss The Scent Elixir For Her": {
+    "type": "Vanilla / Amber / Floral",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي قوي وجذاب، مناسب للمساء والجو الراقي.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - عنبر - زهور</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>جذاب - فخم.</p>\n        "
+  },
+  "Valentino Donna Born in Roma": {
+    "type": "Vanilla / Jasmine / Woody",
+    "longevity": "8-10h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي راقي جدًا، يجمع بين الفخامة والنعومة.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - ياسمين - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>Elegant - attractive.</p>\n        "
+  },
+  "Elie Saab Girl of Now": {
+    "type": "Pistachio / Almond / Vanilla",
+    "longevity": "10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر حلو دافئ وفخم، مناسب للشتا.</p>\n          <p><strong>النوتس:</strong><br>فستق - لوز - فانيليا</p>\n          <p><strong>الثبات:</strong> حوالي 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>Gourmand - ملفت.</p>\n        "
+  },
+  "Paco Rabanne Olympea": {
+    "type": "Vanilla / Salty / Floral",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر قوي وأنثوي جدًا، ملفت ومميز.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - ملح - زهور</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>مختلف - جذاب.</p>\n        "
+  },
+  "Victoria's Secret Bombshell": {
+    "type": "Fresh / Fruity / Musk",
+    "longevity": "4-6h",
+    "sillage": "Light",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي منعش وشبابي جدًا، مناسب للبنات اللي بتحب الروائح الخفيفة والنضيفة للاستخدام اليومي.</p>\n          <p><strong>النوتس:</strong><br>فواكه حمضية - زهور - مسك خفيف</p>\n          <p><strong>الثبات:</strong> من 4 إلى 6 ساعات.</p>\n          <p><strong>الفوحان:</strong> خفيف.</p>\n          <p><strong>اللي يميزه:</strong><br>نضيف - فريش - مناسب للجامعة والخروجات.</p>\n        "
+  },
+  "Victoria's Secret Very Sexy": {
+    "type": "Fruity / Floral / Vanilla",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي جريء وجذاب، مناسب للسهرات والديتات، بيدي إحساس بالثقة والأنوثة.</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>جذاب - ملفت - سكسي.</p>\n        "
+  },
+  "Victoria's Secret Noir Tease": {
+    "type": "Warm / Vanilla / Musk",
+    "longevity": "5-7h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي دافئ ومغري، مناسب للمساء والمناسبات الخاصة.</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - سكسي - مناسب لليل.</p>\n        "
+  },
+  "Hugo Boss Bottled Elixir": {
+    "type": "Incense / Patchouli / Woody",
+    "longevity": "10-12h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فاخر وقوي من Boss، بيعكس الرجولة والثقة، مناسب للشتا والمناسبات الرسمية.</p>\n          <p><strong>النوتس:</strong><br>بخور - كارداموم - باتشولي - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>فخم - تقيل - برفان VIP.</p>\n        "
+  },
+  "Versace Eros Eau de Toilette": {
+    "type": "Mint / Vanilla / Woody",
+    "longevity": "7-9h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر رجالي جذاب وشبابي جدًا، مثالي للديتات والخروجات والسهر.</p>\n          <p><strong>النوتس:</strong><br>نعناع - ليمون - تفاح - تونكا - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>ملفت جدًا - مغري - محبوب من البنات.</p>\n        "
+  },
+  "Versace Eros Flame": {
+    "type": "Warm / Spicy / Vanilla",
+    "longevity": "8-10h",
+    "sillage": "High",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>نسخة أدفى وأقوى من Eros، فيها طابع حار وجذاب جدًا.</p>\n          <p><strong>النوتس:</strong><br>ليمون - فلفل - ورد - بهارات - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>حار - جذاب - مناسب للشتا.</p>\n        "
+  },
+  "Dolce & Gabbana The One Eau de Parfum": {
+    "type": "Tobacco / Amber / Spicy",
+    "longevity": "6-8h",
+    "sillage": "Moderate",
+    "rating": "4.0",
+    "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر رجالي كلاسيكي فاخر، مناسب للرجال اللي بتحب الأناقة والرقي.</p>\n          <p><strong>النوتس:</strong><br>جريب فروت - كزبرة - زنجبيل - هيل - تبغ - عنبر</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>شيك جدًا - هادي - مناسب للبدل والمناسبات.</p>\n        "
+  }
+}

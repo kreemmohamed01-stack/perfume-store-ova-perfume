@@ -9,3 +9,6 @@ Thumbs.db
 
 # Contains a hard-coded password; do not publish it in the repository.
 google-apps-script-order-mail.gs
+
+# Source intro films (the site uses the compressed copies in assets/intro)
+OVA Christmas Intro*.mp4

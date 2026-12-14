@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OVA</title>
+  <meta name="theme-color" content="#360a1b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap"></noscript>
+  <link rel="preload" href="assets/catalog.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=49">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");try { if (sessionStorage.getItem("ova-intro")) document.documentElement.classList.add("seen"); sessionStorage.setItem("ova-intro", "1"); } catch (e) {}</script>
+</head>
+<body class="page-cat">
+  <aside class="announce" aria-label="Offers">
+    <div class="announce__track">
+      <p class="is-on"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1 6-1z"/></svg><span>Buy 2, get 1 free on every perfume</span><a href="category.html?c=all">Shop now</a></p>
+      <p><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Cash on delivery, InstaPay &amp; mobile wallets</span><a href="checkout.html">Order</a></p>
+      <p><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>New arrivals from Assaf</span><a href="index.html#arrivals">Discover</a></p>
+    </div>
+    <i class="announce__time" aria-hidden="true"></i>
+  </aside>
+
+  <header class="header">
+    <button class="header__toggle" aria-expanded="false" aria-controls="menu"><i></i><i></i><span class="sr">Menu</span></button>
+    <nav class="header__nav" id="menu">
+      <a href="index.html#arrivals" style="--i:0"><span data-roll>New arrivals</span></a>
+      <a href="category.html?c=men" style="--i:1"><span data-roll>Men</span></a>
+      <a href="category.html?c=women" style="--i:2"><span data-roll>Women</span></a>
+      <a href="index.html#brands" style="--i:3"><span data-roll>Brands</span></a>
+    </nav>
+    <a class="header__logo" href="index.html" aria-label="OVA home"></a>
+    <div class="header__cta">
+      <button class="header__search" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+      <a href="index.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+      <a href="#cart" class="bag" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></a>
+    </div>
+  </header>
+
+  <dialog class="search" aria-label="Search fragrances" data-lenis-prevent>
+    <div class="search__top">
+      <input type="search" placeholder="Search by name or note" aria-label="Search by name or note" autocomplete="off">
+      <button type="button" class="search__close" aria-label="Close">×</button>
+    </div>
+    <p class="search__empty" hidden>No fragrance matches that.</p>
+    <ul class="search__list"></ul>
+  </dialog>
+
+  <main>
+    <figure class="cat-hero"><img src="assets/lineup.webp" alt="A line-up of our bottles: Stronger With You, Khamrah, Valentino, 9pm and Assaf" fetchpriority="high"></figure>
+    <header class="cat-title">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><b></b></nav>
+      <h1></h1>
+      <p></p>
+    </header>
+    <div class="tools-bar">
+      <div class="chips" aria-label="Filter"></div>
+      <span class="count"></span>
+      <select class="sort" aria-label="Sort">
+        <option value="featured">Featured</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+    <section class="listing">
+      <ul class="grid" id="grid"></ul>
+      <p class="listing__empty" hidden>Nothing here yet.</p>
+    </section>
+  </main>
+
+  <footer class="foot" id="footer"></footer>
+
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/lenis.min.js"></script>
+  <script type="module" src="js/category.js?v=49"></script>
+</body>
+</html>

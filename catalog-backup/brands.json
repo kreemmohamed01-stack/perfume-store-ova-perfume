@@ -1,0 +1,386 @@
+[
+  {
+    "key": "chanel",
+    "title": "Chanel",
+    "subtitle": "A polished Chanel selection with 10 perfumes ready with full details, modal gallery, add to cart, and checkout.",
+    "productNames": [
+      "Chanel Chance Eau de Parfum Spray",
+      "Chanel Allure Homme Sport",
+      "Chanel Allure Homme Sport Eau Extreme",
+      "Bleu de Chanel EDP",
+      "Bleu de Chanel Parfum",
+      "Bleu de Chanel L'Exclusif",
+      "Coco Chanel Perfume",
+      "Chanel Chance Eau de Parfum",
+      "Chanel Coco Noir Eau de Parfum Spray",
+      "Chanel Chance Eau Tendre",
+      "Bleu de Chanel Eau de Parfum"
+    ]
+  },
+  {
+    "key": "dior",
+    "title": "Dior",
+    "subtitle": "Discover 10 Dior perfumes in one place, with the same detailed shopping flow used across the whole site.",
+    "heroImage": "images/brands/dior-vector-logo.webp",
+    "productNames": [
+      "Dior Homme Intense",
+      "J'adore",
+      "Oud Ispahan",
+      "Miss Dior Blooming Bouquet",
+      "Hypnotic Poison",
+      "Sauvage"
+    ]
+  },
+  {
+    "key": "armani",
+    "title": "Giorgio Armani",
+    "subtitle": "Shop 10 Giorgio Armani inspired picks with full modal details, search, cart, and checkout support.",
+    "heroImage": "images/brands/giorgio-armani.webp",
+    "productNames": [
+      "Stronger With You (Original)",
+      "Stronger With You Absolutely",
+      "Stronger With You Intensely",
+      "Stronger With You Freeze",
+      "Stronger With You Tobacco",
+      "Armani My Way Eau de Parfum",
+      "Armani Sì Passione Eau de Parfum",
+      "Armani Sì Eau de Parfum",
+      "Armani Sì (Original)",
+      "Si Red (Armani Si)",
+      "Acqua di Giò Eau de Toilette"
+    ]
+  },
+  {
+    "key": "lattafa",
+    "title": "Lattafa",
+    "subtitle": "A warm Lattafa selection featuring sweet oriental signatures and standout gourmand picks.",
+    "heroImage": "images/site-assets/logo-lattafa.webp",
+    "productNames": [
+      "Eclaire",
+      "Khamrah Classic",
+      "Khamrah Qahwa",
+      "Ameer Al Oud",
+      "Oud Mood",
+      "Asad",
+      "Asad Bourbon",
+      "Asad Zanzibar",
+      "Khamrah Dukhan",
+      "Lattafa His Confession",
+      "Lattafa Her Confession",
+      "Lattafa Musamam",
+      "Lattafa Musamam White",
+      "Berry on Top",
+      "Choco Overdose",
+      "Cookie Crave",
+      "Vanilla Freak",
+      "Mallow Madness",
+      "Iman",
+      "Haya",
+      "Sakeena",
+      "Yara",
+      "Yara Candy",
+      "Yara Elixir",
+      "Yara Moi",
+      "Khamrah Waha",
+      "Khamrah 40ml"
+    ]
+  },
+  {
+    "key": "kayali",
+    "title": "Kayali",
+    "subtitle": "A chic Kayali space ready for your next additions.",
+    "heroImage": "images/site-assets/kayali-logo.webp",
+    "productNames": [
+      "Vanilla | 28",
+      "Vanilla Candy Rock Sugar | 42",
+      "Eden Juicy Apple | 01",
+      "Cafe Oud | 19",
+      "Oudgasm Smoky Oud | 07",
+      "Vanilla Oud | 36",
+      "Boujee Marshmallow | 81",
+      "Pistachio Gelato | 33"
+    ]
+  },
+  {
+    "key": "jeanpaulgaultier",
+    "title": "Jean Paul Gaultier",
+    "subtitle": "A focused Jean Paul Gaultier edit with the strongest Le Male signatures.",
+    "heroImage": "images/brands/jean-paul-gaultier-logo-2.svg",
+    "productNames": [
+      "Le Male Elixir",
+      "Jean Paul Gaultier Le Male Le Parfum",
+      "Divine",
+      "La Belle Le Parfum",
+      "Ultra Male",
+      "Scandal (Women)",
+      "Scandal Absolu",
+      "Scandal Le Parfum",
+      "Scandal Pour Homme"
+    ]
+  },
+  {
+    "key": "xerjoff",
+    "title": "Xerjoff",
+    "subtitle": "Luxury niche-inspired Xerjoff presentation ready for later product expansion.",
+    "heroImage": "images/site-assets/top-xerjoff-travel-box-2.webp",
+    "productNames": [
+      "Xerjoff Naxos",
+      "Xerjoff Alexandria II",
+      "Xerjoff Torino21"
+    ]
+  },
+  {
+    "key": "rarescents",
+    "title": "Ibrahim Al Qurashi",
+    "subtitle": "A refined Ibrahim Al Qurashi selection with elegant signature blends and premium presentation.",
+    "heroImage": "images/site-assets/rarescents-niche-perfume-discovery-middle-eastern-french.webp",
+    "productNames": [
+      "Diamond Emerald Soul 200ml",
+      "Nude Coral Diamond",
+      "Lahab - Hersh",
+      "Musk Powder",
+      "Musk Al Khas",
+      "Arabian Tobacco",
+      "Black Carbon",
+      "Ibraq Balas Rose 150ml",
+      "Pink Diamond Sakura 200ml",
+      "Ibraq Tobacco Collection",
+      "Diamond Pink Score 200ml",
+      "Spanish Tobacco"
+    ]
+  },
+  {
+    "key": "assaf",
+    "title": "Assaf",
+    "subtitle": "A refined Assaf edit with modern signature bottles and long-lasting blends.",
+    "productNames": [
+      "Assaf Private Purple 200ml",
+      "Assaf Arrogate Pink",
+      "Assaf Arrogate Lipstick Perfume",
+      "Sherlock by Assaf",
+      "Assaf Angel 200ml",
+      "Assaf Pink Lady 200ml",
+      "Assaf Frankel Silver",
+      "Assaf Frankel Aventus",
+      "Assaf Frankel Imagination Intense",
+      "Assaf Wild Colt",
+      "Assaf Wild Colt Bakhur",
+      "Assaf Arrogate Addict",
+      "Assaf Arrogate Comete",
+      "Assaf Gris Eris Luxury",
+      "Assaf Miss Flora",
+      "Assaf Miss Sakura",
+      "Assaf Miss Arrogate",
+      "Assaf Miss Arrogate Diva",
+      "Pink Queen Eau de Parfum",
+      "Wild Cold 200ml"
+    ]
+  },
+  {
+    "key": "valentino",
+    "title": "Valentino",
+    "subtitle": "Iconic Valentino studded bottles, from bold Uomo to radiant Donna editions.",
+    "productNames": [
+      "Valentino Uomo Rendez-Vous Ivory",
+      "Valentino Donna",
+      "Valentino Rendez-Vous Gold Donna",
+      "Valentino Donna Born In Roma Intense 30ml",
+      "Valentino Uomo Born In Roma Intense",
+      "Valentino Donna Born in Roma"
+    ]
+  },
+  {
+    "key": "afnan",
+    "title": "Afnan",
+    "subtitle": "Bold Afnan extrait de parfum creations for standout evenings.",
+    "productNames": [
+      "Afnan 9pm Night Out"
+    ]
+  },
+  {
+    "key": "laverne",
+    "title": "Laverne",
+    "subtitle": "Delicate Laverne fragrances with soft floral-musk character.",
+    "productNames": [
+      "Laverne Sense Tassel Edition",
+      "Laverne Sense"
+    ]
+  },
+  {
+    "key": "givenchy",
+    "title": "Givenchy",
+    "subtitle": "A complete Givenchy-style collection with 10 perfumes, gallery images, cart support, and live search.",
+    "productNames": [
+      "Givenchy L'Interdit Eau de Parfum Rouge",
+      "Givenchy Gentleman Eau de Parfum",
+      "Gentleman Boisee EDP Spray",
+      "Givenchy L'Interdit Eau de Toilette",
+      "Givenchy Irresistible Eau de Parfum"
+    ]
+  },
+  {
+    "key": "versace",
+    "title": "Versace",
+    "subtitle": "",
+    "productNames": [
+      "Versace Dylan Turquoise Pour Femme",
+      "Versace Pour Homme Oud Noir",
+      "Versace Dylan Purple Pour Femme",
+      "Versace Yellow Diamond Eau de Toilette",
+      "Versace Eros Flame",
+      "Versace Crystal Noir Eau de Toilette",
+      "Versace Eros Eau de Toilette 200ml",
+      "Versace Eros Energy For Men Eau de Parfum",
+      "Versace Pour Femme Dylan Blue",
+      "Versace Bright Crystal",
+      "Versace Eros Eau de Toilette",
+      "Versace Eros Flame"
+    ]
+  },
+  {
+    "key": "tomford",
+    "title": "Tom Ford",
+    "subtitle": "",
+    "heroImage": "images/brands/m-2.webp",
+    "productNames": [
+      "Tom Ford Ombre Leather",
+      "Tom Ford Tobacco Vanille",
+      "Tom Ford Black Orchid",
+      "Tom Ford Noir"
+    ]
+  },
+  {
+    "key": "gissah",
+    "title": "Gissah",
+    "subtitle": "",
+    "productNames": [
+      "Qissa Imperial Valley 200ml",
+      "One & Only 200ml",
+      "La Luna 200ml",
+      "Hudson Valley Perfume"
+    ]
+  },
+  {
+    "key": "louisvuitton",
+    "title": "Louis Vuitton",
+    "subtitle": "",
+    "productNames": [
+      "Imagination"
+    ]
+  },
+  {
+    "key": "viktorrolf",
+    "title": "Viktor & Rolf",
+    "subtitle": "",
+    "productNames": [
+      "Spicebomb Extreme"
+    ]
+  },
+  {
+    "key": "fragranceworld",
+    "title": "Fragrance World",
+    "subtitle": "",
+    "productNames": [
+      "Baccarat Rouge Master Box Original"
+    ]
+  },
+  {
+    "key": "burberry",
+    "title": "Burberry",
+    "subtitle": "",
+    "productNames": [
+      "Burberry Her Box"
+    ]
+  },
+  {
+    "key": "gucci",
+    "title": "Gucci",
+    "subtitle": "",
+    "productNames": [
+      "Gucci Bloom"
+    ]
+  },
+  {
+    "key": "prada",
+    "title": "Prada",
+    "subtitle": "",
+    "productNames": [
+      "Prada Paradoxe Intense"
+    ]
+  },
+  {
+    "key": "isseymiyake",
+    "title": "Issey Miyake",
+    "subtitle": "",
+    "productNames": [
+      "Issey Miyake"
+    ]
+  },
+  {
+    "key": "hugoboss",
+    "title": "Hugo Boss",
+    "subtitle": "",
+    "productNames": [
+      "Hugo Boss Bottled Elixir",
+      "Hugo Boss The Scent Elixir For Her"
+    ]
+  },
+  {
+    "key": "dolcegabbana",
+    "title": "Dolce & Gabbana",
+    "subtitle": "",
+    "productNames": [
+      "Dolce & Gabbana The One Eau de Parfum"
+    ]
+  },
+  {
+    "key": "mfk",
+    "title": "Maison Francis Kurkdjian",
+    "subtitle": "",
+    "productNames": [
+      "Baccarat Rouge 540 40ml"
+    ]
+  },
+  {
+    "key": "asdaaf",
+    "title": "Asdaaf",
+    "subtitle": "",
+    "productNames": [
+      "Amira Al Arab"
+    ]
+  },
+  {
+    "key": "carolinaherrera",
+    "title": "Carolina Herrera",
+    "subtitle": "",
+    "productNames": [
+      "Carolina Herrera 212 VIP Rose"
+    ]
+  },
+  {
+    "key": "eliesaab",
+    "title": "Elie Saab",
+    "subtitle": "",
+    "productNames": [
+      "Elie Saab Girl of Now"
+    ]
+  },
+  {
+    "key": "pacorabanne",
+    "title": "Paco Rabanne",
+    "subtitle": "",
+    "productNames": [
+      "Paco Rabanne Olympea"
+    ]
+  },
+  {
+    "key": "victoriassecret",
+    "title": "Victoria's Secret",
+    "subtitle": "",
+    "productNames": [
+      "Victoria's Secret Bombshell",
+      "Victoria's Secret Very Sexy",
+      "Victoria's Secret Noir Tease"
+    ]
+  }
+]

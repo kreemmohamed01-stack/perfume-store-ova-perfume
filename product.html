@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OVA</title>
+  <meta name="theme-color" content="#360a1b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap"></noscript>
+  <link rel="preload" href="assets/catalog.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=49">
+  <script>/* start the bottle picture straight away (small file on phones): it is the largest thing on the page */
+  (function(){var id=encodeURIComponent(new URLSearchParams(location.search).get("id")||"1");var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSrcset="assets/thumbs/"+id+".webp 380w, assets/products/"+id+".webp 1100w";l.imageSizes="(max-width: 860px) 300px, 540px";l.href="assets/products/"+id+".webp";document.head.appendChild(l);})();</script>
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");try { if (sessionStorage.getItem("ova-intro")) document.documentElement.classList.add("seen"); sessionStorage.setItem("ova-intro", "1"); } catch (e) {}</script>
+</head>
+<body class="page-cat page-pdp">
+  <aside class="announce" aria-label="Offers">
+    <div class="announce__track">
+      <p class="is-on"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1 6-1z"/></svg><span>Buy 2, get 1 free on every perfume</span><a href="category.html?c=all">Shop now</a></p>
+      <p><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Cash on delivery, InstaPay &amp; mobile wallets</span><a href="checkout.html">Order</a></p>
+      <p><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>New arrivals from Assaf</span><a href="index.html#arrivals">Discover</a></p>
+    </div>
+    <i class="announce__time" aria-hidden="true"></i>
+  </aside>
+
+  <header class="header">
+    <button class="header__toggle" aria-expanded="false" aria-controls="menu"><i></i><i></i><span class="sr">Menu</span></button>
+    <nav class="header__nav" id="menu">
+      <a href="index.html#arrivals" style="--i:0"><span data-roll>New arrivals</span></a>
+      <a href="category.html?c=men" style="--i:1"><span data-roll>Men</span></a>
+      <a href="category.html?c=women" style="--i:2"><span data-roll>Women</span></a>
+      <a href="index.html#brands" style="--i:3"><span data-roll>Brands</span></a>
+    </nav>
+    <a class="header__logo" href="index.html" aria-label="OVA home"></a>
+    <div class="header__cta">
+      <button class="header__search" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+      <a href="index.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+      <a href="#cart" class="bag" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></a>
+    </div>
+  </header>
+
+  <dialog class="search" aria-label="Search fragrances" data-lenis-prevent>
+    <div class="search__top">
+      <input type="search" placeholder="Search by name or note" aria-label="Search by name or note" autocomplete="off">
+      <button type="button" class="search__close" aria-label="Close">×</button>
+    </div>
+    <p class="search__empty" hidden>No fragrance matches that.</p>
+    <ul class="search__list"></ul>
+  </dialog>
+
+  <main class="pdp">
+    <nav class="crumbs pdp__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a class="pdp__crumb-brand" href="#"></a><span>/</span><b></b></nav>
+
+    <section class="pdp__top">
+      <figure class="pdp__media">
+        <span class="ribbon ribbon--lg">Buy 2 get 1</span><span class="pdp__badge" hidden>New</span>
+        <button class="pdp__fav" type="button" aria-pressed="false" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <span class="pdp__shadow" aria-hidden="true"></span><img id="photo" alt="">
+      </figure>
+
+      <div class="pdp__info">
+        <a class="pdp__brand" href="#"></a>
+        <h1 class="pdp__name"></h1>
+        <p class="pdp__kind"></p>
+        <p class="pdp__lead"></p>
+        <div class="pdp__price-row">
+          <p class="pdp__price"></p>
+          <p class="pdp__stock"><i></i>In stock</p>
+        </div>
+        <div class="pdp__offer"><strong>Buy 2, get 1 free</strong><span class="pdp__offer-line"></span><div class="cart__progress"><i></i></div></div>
+        <p class="pdp__label">Quantity</p>
+        <div class="qty pdp__qty">
+          <button class="qty__btn" type="button" data-step="-1" aria-label="Decrease quantity"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <input class="qty__input" type="number" min="1" max="20" value="1" aria-label="Quantity">
+          <button class="qty__btn" type="button" data-step="1" aria-label="Increase quantity"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="pdp__btn pdp__btn--fill" id="add" type="button"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Add to cart</span></button>
+        <button class="pdp__btn" id="buy" type="button"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Buy it now</span></button>
+        <div class="pay">
+          <p class="pay__title">Available payment methods</p>
+          <div class="pay__row">
+            <span class="pay__cash"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg>Cash on Delivery</span>
+            <img class="pay__insta" src="assets/instapay.webp" alt="InstaPay">
+            <span class="wallets"><img src="assets/pay/vodafone.webp" alt="Vodafone Cash"><img src="assets/pay/orange.webp" alt="Orange Cash"><img src="assets/pay/etisalat.webp" alt="e&amp; cash"><img src="assets/pay/we.webp" alt="WE Pay"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pdp__trust" aria-label="Why OVA">
+      <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2 2 4-4"/></svg><span>Mirror quality</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z"/></svg><span>Buy 2, get 1 free</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Delivery across Egypt</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Elegant packaging</span></div>
+    </section>
+
+    <section class="notes3d" aria-label="Fragrance notes">
+      <header class="notes3d__head"><p class="eyebrow">The pyramid</p><h2>Fragrance notes</h2></header>
+      <div class="notes3d__stage"><div class="notes3d__labels" aria-hidden="true"></div></div>
+      <ul class="notes3d__list"></ul>
+    </section>
+
+    <section class="pdp__details">
+      <article class="pdp__card pdp__about">
+        <h2>About the fragrance</h2>
+        <p class="pdp__story"></p>
+        <dl class="pdp__facts"></dl>
+      </article>
+    </section>
+
+    <section class="pdp__related">
+      <header class="pdp__related-head">
+        <h2>You may also like</h2>
+        <div class="pdp__arrows">
+          <button type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </header>
+      <ul class="rail" id="related"></ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faqTitle">
+      <header class="faq__head"><p class="eyebrow">Good to know</p><h2 id="faqTitle">Frequently asked questions</h2></header>
+      <div class="faq__list"></div>
+    </section>
+
+    <section class="pdp__band">
+      <div><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z"/></svg><p><strong>Buy 2, get 1 free</strong><span>On every fragrance in the shop</span></p></div>
+      <a class="pdp__btn pdp__btn--light" href="category.html?c=all"><span>Shop all perfumes</span></a>
+    </section>
+  </main>
+
+  <footer class="foot" id="footer"></footer>
+
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/lenis.min.js"></script>
+  <script type="module" src="js/product.js?v=49"></script>
+</body>
+</html>

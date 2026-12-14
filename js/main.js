@@ -1,0 +1,322 @@
+import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit } from "./shop.js";
+
+// ---------- content ----------
+const arrivals = products.filter((p) => p.isNew);
+$("#count").textContent = arrivals.length;
+$("#grid").append(...arrivals.map(card));
+rail($("#grid"));
+
+// logo strip under the categories: the round house badges, best known and best stocked first,
+// drifting to the right on a loop (the list is doubled so the loop has no seam)
+const BADGES = ["chanel", "dior", "armani", "versace", "jeanpaulgaultier", "valentino", "kayali", "givenchy", "tomford", "xerjoff",
+  "victoriassecret", "hugoboss", "louisvuitton", "gucci", "prada", "burberry", "dolcegabbana", "carolinaherrera", "mfk",
+  "eliesaab", "pacorabanne", "viktorrolf", "isseymiyake"];
+const badge = (k, hidden) => {
+  const b = brandOf[k], title = b ? b.title : k;
+  return el("li", hidden ? { ariaHidden: "true" } : {}, el("a", { href: `category.html?b=${k}`, className: "badge", ariaLabel: title, tabIndex: hidden ? -1 : 0 },
+    el("img", { src: `assets/brands/ref/${k}.webp`, alt: "", loading: "lazy", decoding: "async", draggable: false, width: 300, height: 300 })));
+};
+$(".logos__grid").append(...BADGES.map((k) => badge(k)), ...BADGES.map((k) => badge(k, true)));
+
+// the houses, each with its own row
+const FEATURED = ["assaf", "lattafa", "valentino", "kayali", "armani"];
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect();
+  $("#houses").append(...FEATURED.map((k) => brandOf[k]).filter(Boolean).map((b) => {
+    const list = el("ul", { className: "rail" }, ...products.filter((p) => p.brand === b.key).map(card));
+    const house = el("article", { className: "house", id: `brand-${b.key}` },
+      el("header", { className: "house__head" },
+        el("a", { className: "house__logo", href: `category.html?b=${b.key}`, ariaLabel: b.title }, logo(b)),
+        el("p", { className: "house__count", textContent: `${b.count} ${b.count === 1 ? "fragrance" : "fragrances"}` }),
+        el("a", { className: "btn btn--line", href: `category.html?b=${b.key}` }, el("span", { "data-roll": "", textContent: "View all" }))),
+      list);
+    return house;
+  }));
+  for (const list of $$("#houses .rail")) rail(list);
+}, { rootMargin: "1200px 0px" }).observe($("#houses"));
+
+chrome({ isStuck: () => $(".marquee").getBoundingClientRect().top < 90 });
+
+// snow over the winter scene
+for (const sky of $$(".snow")) {
+  sky.append(...Array.from({ length: 36 }, () => {
+    const flake = el("i"), size = 1 + Math.random() * 3;
+    flake.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;opacity:${.25 + Math.random() * .6};animation-duration:${7 + Math.random() * 10}s;animation-delay:${-Math.random() * 17}s`;
+    return flake;
+  }));
+}
+
+// ---------- hero carousel: swipe it, or it moves on every five seconds ----------
+(function carousel() {
+  const hero = $(".hero"), track = $(".hero__track"), slides = $$(".slide", track);
+  let order = 0;
+  for (const line of $$("[data-letters]", hero)) {
+    line.setAttribute("aria-label", line.textContent);
+    line.replaceChildren(...line.textContent.split(" ").flatMap((word, i) => [
+      i ? " " : "",
+      el("span", { className: "ch", ariaHidden: "true" }, ...[...word].map((c) => {
+        const ch = el("span", { className: "ch", textContent: c });
+        ch.style.setProperty("--i", order++);
+        return ch;
+      })),
+    ]));
+  }
+  const numbers = slides.map((slide, i) => {
+    const button = el("button", { type: "button", textContent: `0${i + 1}`, ariaLabel: `Show ${slide.dataset.title}` });
+    button.addEventListener("click", () => go(i));
+    $(".hero__nums").append(el("li", {}, button));
+    return button;
+  });
+  let current = -1, timer, held = false;
+  const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+  const wait = () => {
+    clearTimeout(timer);
+    if (!held && !document.hidden) timer = setTimeout(() => go((current + 1) % slides.length), 5000);
+  };
+  const show = (i) => {
+    if (i === current) return;
+    current = i;
+    slides.forEach((slide, n) => { slide.classList.toggle("is-on", n === i); slide.inert = n !== i; });
+    numbers.forEach((button, n) => button.setAttribute("aria-current", n === i));
+    wait();
+  };
+  const hold = (on) => {
+    if (held === on) return;
+    held = on;
+    hero.classList.toggle("is-held", on);
+    if (!on && current >= 0) {
+      const button = numbers[current];
+      button.setAttribute("aria-current", "false");
+      void button.offsetWidth; // restart the line that counts the seconds
+      button.setAttribute("aria-current", "true");
+    }
+    wait();
+  };
+  track.addEventListener("scroll", () => show(Math.round(track.scrollLeft / track.clientWidth)), { passive: true });
+  track.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); go((current + step + slides.length) % slides.length); }
+  });
+  let from = null;
+  track.addEventListener("pointerdown", (e) => {
+    hold(true);
+    if (e.pointerType !== "mouse") return;
+    from = { x: e.clientX, left: track.scrollLeft, at: current };
+    track.classList.add("is-dragging");
+  });
+  addEventListener("pointermove", (e) => { if (from) track.scrollLeft = from.left - (e.clientX - from.x); });
+  const release = (e) => {
+    if (from) {
+      const moved = e.clientX - from.x;
+      track.classList.remove("is-dragging");
+      go(Math.max(0, Math.min(slides.length - 1, from.at + (Math.abs(moved) > 50 ? -Math.sign(moved) : 0))));
+      from = null;
+    }
+    hold(false);
+  };
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+  addEventListener("touchend", () => hold(false), { passive: true });
+  addEventListener("resize", () => track.scrollTo({ left: current * track.clientWidth }));
+  document.addEventListener("visibilitychange", () => hold(document.hidden));
+  show(0);
+})();
+
+const words = ["New arrivals", "Buy 2 get 1 free", "Mirror quality", "Value", "Aroma"];
+const run = () => words.map((w) => el("span", { textContent: w }));
+$(".marquee__row").append(...run(), ...run(), ...run(), ...run());
+
+// category row: a bar shows how far you are, and the pictures drift as the row moves
+const catRow = $(".cats__grid"), catBar = el("div", { className: "cats-bar", ariaHidden: "true" }, el("i"));
+catRow.after(catBar);
+const paintCats = () => {
+  const share = catRow.clientWidth / catRow.scrollWidth;
+  $("i", catBar).style.width = `${share * 100}%`;
+  $("i", catBar).style.transform = `translateX(${(catRow.scrollLeft / catRow.clientWidth) * 100}%)`;
+  for (const tile of $$(".cat", catRow)) {
+    const r = tile.getBoundingClientRect(), row = catRow.getBoundingClientRect();
+    const off = (r.left + r.width / 2 - (row.left + row.width / 2)) / row.width; // -1 .. 1
+    tile.style.setProperty("--drift", `${off * -8}%`);
+    tile.classList.toggle("is-near", Math.abs(off) < .3);
+  }
+};
+catRow.addEventListener("scroll", paintCats, { passive: true });
+addEventListener("resize", paintCats);
+requestAnimationFrame(paintCats);
+let catFrom = null;
+catRow.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") catFrom = e.clientX + catRow.scrollLeft; });
+addEventListener("pointermove", (e) => { if (catFrom !== null) { catRow.style.scrollSnapType = "none"; catRow.scrollLeft = catFrom - e.clientX; } });
+addEventListener("pointerup", () => { catFrom = null; catRow.style.scrollSnapType = ""; });
+catRow.addEventListener("dragstart", (e) => e.preventDefault());
+
+// category tiles: the picture leans toward the pointer
+for (const tile of $$(".cat")) {
+  tile.addEventListener("pointermove", (e) => {
+    if (!fine) return;
+    const r = tile.getBoundingClientRect();
+    tile.style.setProperty("--px", `${((e.clientX - r.left) / r.width - .5) * 2}`);
+    tile.style.setProperty("--py", `${((e.clientY - r.top) / r.height - .5) * 2}`);
+  });
+  tile.addEventListener("pointerleave", () => { tile.style.removeProperty("--px"); tile.style.removeProperty("--py"); });
+}
+
+
+// ---------- reviews: the customers' own WhatsApp messages, on a turning 3D ring ----------
+(function reviews() {
+  const REVIEWS = [
+    { img: "assets/reviews/1.webp", quote: "الحاجة حلوة جدا وعجبتني طبعا 👌 ولو الحاجة معجبتنيش لازم هتعجبني علشان منك 🥰 تسلم لزوقك وتعبك" },
+    { img: "assets/reviews/2.webp", quote: "الراجل وصل واستلمت. أنا كان عندي الأصلي منها، مفيش اختلاف بسم الله ماشاء الله ❤️ هي هي مفيش فرق، وشكرا على التعامل الراقي" },
+    { img: "assets/reviews/3.webp", quote: "شوفي كده وقوليلي رأيك 💕" },
+    { img: "assets/reviews/4.webp", quote: "التغليف والبرفانات خطيرة 😍 إن شاء الله هاكمل معاكو باقي أنواع عساف. انتم ناس محترمين جدا، شكرا جدا على الذوق والمصداقية والسرعة 🥰" },
+  ];
+  // a full ring needs enough faces: the messages repeat round it
+  const faces = [...REVIEWS, ...REVIEWS];
+  const spin = $(".ring__spin"), ring = $(".ring"), quote = $(".reviews__quote p");
+  const step = 360 / faces.length;
+  const cards = faces.map((r, i) => {
+    const c = el("figure", { className: "ring__card" }, el("img", { src: r.img, alt: "A customer's WhatsApp message to OVA", loading: "lazy", draggable: false }));
+    c.style.setProperty("--a", `${i * step}deg`);
+    spin.append(c);
+    return c;
+  });
+  const dots = REVIEWS.map((_, i) => {
+    const b = el("button", { type: "button", ariaLabel: `Review ${i + 1}` });
+    b.addEventListener("click", () => turnTo(i));
+    $(".reviews__dots").append(el("li", {}, b));
+    return b;
+  });
+  let angle = 0, target = 0, velocity = 0, dragging = null, front = -1, idle = 0;
+  const radius = () => Math.max(300, ring.clientWidth * (innerWidth < 700 ? .62 : .38));
+  const turnTo = (i) => { const k = Math.round((-target) / step); const base = k - (((k % REVIEWS.length) + REVIEWS.length) % REVIEWS.length); target = -(base + i) * step; idle = 0; };
+  for (const b of $$(".reviews__nav button")) b.addEventListener("click", () => { target -= Number(b.dataset.dir) * step; idle = 0; });
+  ring.addEventListener("pointerdown", (e) => { dragging = { x: e.clientX, start: target }; ring.setPointerCapture(e.pointerId); idle = 0; });
+  ring.addEventListener("pointermove", (e) => { if (dragging) target = dragging.start + (e.clientX - dragging.x) * .35; });
+  const drop = () => { if (!dragging) return; dragging = null; target = Math.round(target / step) * step; };
+  ring.addEventListener("pointerup", drop);
+  ring.addEventListener("pointercancel", drop);
+
+  let typing;
+  function show(i) {
+    if (i === front) return;
+    front = i;
+    const r = REVIEWS[i % REVIEWS.length];
+    dots.forEach((d, n) => d.setAttribute("aria-current", n === i % REVIEWS.length));
+    // the quote is typed in, word by word
+    clearInterval(typing);
+    const words = r.quote.split(" ");
+    quote.textContent = "";
+    let w = 0;
+    typing = setInterval(() => { quote.textContent = words.slice(0, ++w).join(" "); if (w >= words.length) clearInterval(typing); }, 70);
+  }
+
+  let seen = false;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(ring);
+  let last = performance.now(), lastScroll = scrollY;
+  (function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(50, now - last); last = now;
+    if (!seen) return;
+    // it turns by itself; the page scroll no longer pushes it, so scrolling past stays calm
+    if (!dragging && (idle += dt) > 3200) { target -= step; idle = 0; }
+    target -= velocity;
+    angle += (target - angle) * .08;
+    spin.style.transform = `translateZ(${-radius()}px) rotateY(${angle}deg)`;
+    const r = radius();
+    let best = 0, bestCos = -2;
+    cards.forEach((c, i) => {
+      const a = ((i * step + angle) % 360 + 360) % 360, cos = Math.cos((a * Math.PI) / 180);
+      c.style.transform = `rotateY(${i * step}deg) translateZ(${r}px) scale(${.82 + Math.max(0, cos) * .28})`;
+      c.style.opacity = .25 + Math.max(0, cos) * .75;
+      c.classList.toggle("is-front", cos > .96);
+      if (cos > bestCos) { bestCos = cos; best = i; }
+    });
+    show(best % REVIEWS.length);
+  })(last);
+})();
+
+// ---------- motion: decoration only, the page is complete without it ----------
+const kit = motionKit();
+if (kit) {
+  const { gsap, ScrollTrigger, letters, cards } = kit;
+  const intro = gsap.timeline({ paused: true })
+    .to(".loader__video", { scale: 1.08, opacity: 0, duration: .6, ease: "power2.in" })
+    .to(".loader", { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" }, "-=.25")
+    .set(".loader", { display: "none" })
+    .addLabel("page")
+    .from(".hero__track", { scale: .9, opacity: 0, duration: 1.4, ease: "expo.out", clearProps: "transform,opacity" }, "-=1")
+    .from(".announce", { yPercent: -100, duration: .9, ease: "expo.out" }, "-=1.6")
+    .from(".header", { opacity: 0, duration: .9, ease: "expo.out", clearProps: "opacity" }, "-=1.3")
+    .from(".header__nav a, .header__logo, .header__cta > *", { y: 20, opacity: 0, stagger: .06, duration: .8, ease: "expo.out", clearProps: "all" }, "-=.8")
+    .from(".hero__bar > *", { y: 40, opacity: 0, stagger: .12, duration: 1, ease: "expo.out", clearProps: "transform,opacity" }, "-=1");
+  const film = $(".loader__video");
+  let started = false;
+  const go = () => { if (!started) { started = true; intro.play(); } };
+  film.addEventListener("ended", go);
+  film.addEventListener("error", go, true);
+  // the film plays once per visit; coming back home goes straight to the page
+  if (document.documentElement.classList.contains("seen")) { started = true; intro.play("page"); }
+  else {
+    // Streaming made it stutter on phones (play, stall, play). The film is small, so it is
+    // downloaded whole first and only then played, which runs it smoothly start to finish.
+    const src = matchMedia("(orientation: portrait)").matches ? "assets/intro/intro-mobile.mp4" : "assets/intro/intro-desktop.mp4";
+    const giveUp = setTimeout(go, 6000); // a very slow connection skips the film rather than waiting on it
+    fetch(src).then((r) => r.blob()).then((blob) => {
+      if (started) return;
+      film.replaceChildren();
+      film.src = URL.createObjectURL(blob);
+      film.addEventListener("canplaythrough", () => {
+        clearTimeout(giveUp);
+        film.play().then(() => setTimeout(go, (film.duration || 2.4) * 1000 + 800)).catch(go);
+      }, { once: true });
+      film.load();
+    }).catch(go);
+  }
+  $(".loader").addEventListener("click", () => { go(); intro.progress(1); });
+
+  // marquees drift, and hurry with the scroll
+  // the marquee runs as a CSS animation on the compositor: no script work per frame
+
+  for (const title of $$(".section-title")) {
+    gsap.from(letters(title), { yPercent: 110, rotate: 10, opacity: 0, stagger: .035, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: title, start: "top 85%" } });
+  }
+
+  // Hero, as on thepinkroomeg.com: it stays in place while the page slides up over it.
+  // The picture eases closer, the buttons drift up and fade, and a dark shade falls on it.
+  const hero = $(".hero"), shade = el("div", { className: "hero__shade", ariaHidden: "true" });
+  hero.append(shade);
+  document.documentElement.classList.add("hero-stack");
+  const pinHero = () => { hero.style.top = `${Math.min(0, innerHeight - hero.offsetHeight)}px`; };
+  pinHero();
+  addEventListener("resize", pinHero);
+  const smooth = (p) => p * p * (3 - 2 * p);
+  ScrollTrigger.create({
+    trigger: ".marquee", start: "top bottom", end: () => `+=${hero.offsetHeight}`,
+    onUpdate: (self) => {
+      const p = self.progress, e = smooth(p);
+      $(".hero__track").style.transform = p ? `scale(${1 + e * .08})` : "";
+      const bar = $(".hero__bar");
+      bar.style.transform = p ? `translateY(${-e * hero.offsetHeight * .18}px) scale(${1 - e * .06})` : "";
+      bar.style.opacity = p ? Math.max(0, 1 - p * 1.6) : "";
+      shade.style.opacity = e * .72;
+    },
+  });
+  // the marquee leans with the speed of the scroll
+
+
+  // Categories, tied to the scroll as on vonder.ai / jeppesen.dev: each picture is uncovered from
+  // the bottom with rounded corners that straighten, the second one a beat behind the first.
+  // The pictures end whole and still, so nothing is cropped once they arrive.
+  // the tiles are uncovered from the bottom as they arrive; nothing moves outside its own box
+  gsap.fromTo(".cats__grid .cat", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.3, stagger: .15, ease: "expo.inOut", scrollTrigger: { trigger: ".cats__grid", start: "top 85%" } });
+  gsap.from(".cats .section-head > *", { y: 30, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".cats", start: "top 85%" } });
+  // the houses slide in from the right, one after another
+
+  // the line-up opens from a slit and the bottles pass by as you scroll
+  gsap.fromTo(".lineup__frame", { clipPath: "inset(8% 5% 8% 5% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: ".lineup", start: "top bottom", end: "center center", scrub: true } });
+  gsap.fromTo(".lineup img", { scale: 1.35, xPercent: 6 }, { scale: 1, xPercent: -6, ease: "none", scrollTrigger: { trigger: ".lineup", start: "top bottom", end: "bottom top", scrub: true } });
+
+  for (const house of $$(".house")) {
+    gsap.from($$(".house__head > *", house), { y: 30, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: house, start: "top 85%" } });
+  }
+}

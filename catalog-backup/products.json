@@ -1,0 +1,4019 @@
+[
+  {
+    "id": 1,
+    "name": "Chanel Chance Eau de Parfum Spray",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/chanel-chance-eau-de-parfum-spray-nordstrom.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Chanel Allure Homme Sport",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/parfum-homme-sephora.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Chanel Allure Homme Sport Eau Extreme",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/chanel-allure-homme-sport-eau-extreme-eau-de-parfum-3-4-oz.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Bleu de Chanel EDP",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/bleu-de-chanel-edp.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ],
+    "hidden": "duplicate of 136 (Bleu de Chanel EDP)"
+  },
+  {
+    "id": 5,
+    "name": "Bleu de Chanel Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/chanel-unisex-fragrance.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Bleu de Chanel L'Exclusif",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/bleu-de-chanel-edp.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Coco Chanel Perfume",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/coco-chanel-perfume.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Chanel Chance Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/chanel-chance-eau-de-parfum-79-liked-on.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ],
+    "hidden": "same bottle as 1 (Chanel Chance EDP)"
+  },
+  {
+    "id": 9,
+    "name": "Chanel Coco Noir Eau de Parfum Spray",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/chanel-coco-noir-eau-de-parfum-spray-3-4-oz.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Chanel Chance Eau Tendre",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/from-chanel.webp",
+      "images/brands/coco-chanel-logo-when-coco-chanel-returned-from.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Dior Homme Intense",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "dior"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/dior-dior-homme-dior-homme-intense-eau-de-parfum-intense-parfum.webp",
+      "images/site-assets/dior-homme-intense-2011-dior.webp"
+    ],
+    "details": {
+      "type": "Lavender / Iris / Vanilla",
+      "longevity": "8-10h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي فاخر يعكس الأناقة والرقي، مناسب للراجل اللي عايز يظهر بشخصية هادية لكنها مؤثرة.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>لافندر - آيرس - فانيليا - أخشاب</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - شتا - سهرات.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "J'adore",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "dior"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/dior-j-adore.webp",
+      "images/site-assets/jadore-notes.webp"
+    ],
+    "details": {
+      "type": "Floral / Musky / Soft Vanilla",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي كلاسيكي راقي يجمع بين الزهور الناعمة والإحساس بالفخامة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه خفيفة - ياسمين - ورد - مسك - فانيليا خفيفة</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> استخدام يومي - مناسبات.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Oud Ispahan",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "dior"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/maison-christian-dior-collection-oud-ispahan.webp",
+      "images/site-assets/oud-ispahan-dior-perfume.webp"
+    ],
+    "details": {
+      "type": "Rose / Oud / Incense",
+      "longevity": "10-12h",
+      "sillage": "Very high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي فاخر لعشاق العود، قوي ومميز ويعكس شخصية جريئة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>النوتس:</strong><br>ورد - عود - بخور - لابدانوم</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي جدًا.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - شتا - ليل.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Miss Dior Blooming Bouquet",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "dior"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/miss-dior-blooming-bouquet-is-a-refreshing-and.webp",
+      "images/site-assets/media-file-3.webp"
+    ],
+    "details": {
+      "type": "Fresh Floral / White Musk",
+      "longevity": "5-7h",
+      "sillage": "Light to moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر ناعم ومنعش يعكس الأنوثة والرقة، مثالي للبنات اللي بتحب الروائح الخفيفة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>برتقال - ورد - بيوني - مسك أبيض</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> من خفيف إلى متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - صيف.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Hypnotic Poison",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "dior"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/dior-hypnotic-poison-perfume.webp",
+      "images/site-assets/hypnotic-poison-dior.webp"
+    ],
+    "details": {
+      "type": "Almond / Vanilla / Musk",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر دافئ وجذاب جدًا بلمسة فانيليا مميزة، يعطي إحساس بالإغراء والفخامة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>لوز - ياسمين - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - شتا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Sauvage",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "dior"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/sauvage-eau-de-parfum.webp",
+      "images/site-assets/sauvage-notes.webp"
+    ],
+    "details": {
+      "type": "Bergamot / Pepper / Ambroxan",
+      "longevity": "8-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي منعش وقوي يجمع بين الفخامة والبساطة، ومن أشهر عطور العالم.</p>\n            <p><strong>النوع:</strong> رجالي</p>\n            <p><strong>النوتس:</strong><br>برجموت - فلفل - أمبروكسان</p>\n            <p><strong>الثبات:</strong> من 8 إلى 12 ساعة.</p>\n            <p><strong>الفوحان:</strong> عالي.</p>\n            <p><strong>الاستخدام:</strong> لكل الأوقات - يومي - مناسبات.</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Stronger With You (Original)",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/emporio-armani-eau-de-toilette-stronger-with-you-100-ml-transparent.webp",
+      "images/site-assets/armani-stronger-with-you.webp"
+    ],
+    "details": {
+      "type": "Sweet / Warm / Classic",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>العطر الأساسي في السلسلة، متوازن بين الحلاوة والدفء وينفع لكل الأوقات.</p>\n      <p><strong>النوتس:</strong><br>كارداموم - فلفل وردي - ميرمية - فانيليا - كستناء</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>كلاسيك شيك وآمن لأي مناسبة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Stronger With You Absolutely",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/emporio-armani-stronger-with-you-absolutely-3-4oz-edp-spray-in-white-box.webp",
+      "images/site-assets/stronger-with-you-absolutely-notes.webp"
+    ],
+    "details": {
+      "type": "Rum / Vanilla / Woody",
+      "longevity": "10-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة أفخم وأغنى من Intensely، وفيها لمسة فخامة ورجولة تقيلة.</p>\n      <p><strong>النوتس:</strong><br>روم - برجموت - لافندر - فانيليا - كستناء - خشب</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>اللي يميزه:</strong><br>فيه لمسة مشروب كحولي فخمة وجذاب جدًا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Stronger With You Intensely",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "armani"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/men/you-int.webp",
+      "images/site-assets/emporio-armani-stronger-with-you-intensely-giorgio.webp"
+    ],
+    "details": {
+      "type": "Sweet / Warm / Spicy",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي دافئ جدًا يجمع بين الفانيليا والتوفي مع لمسة توابل تعطيه طابع جذاب ومثير، مثالي للديت والسهرات.</p>\n            <p><strong>النوع:</strong> Sweet – Warm – Spicy</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> ديت – شتاء – سهرات</p>\n            <p><strong>اللي يميزه:</strong><br>من أقوى عطور الجاذبية الرجالي</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Stronger With You Freeze",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/armani-2.webp",
+      "images/site-assets/emporio-armani-stronger-with-you-freeze-sorbet.webp"
+    ],
+    "details": {
+      "type": "Fresh / Citrus / Light Vanilla",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر منعش وشبابي، مناسب للصيف والخروجات اليومية.</p>\n      <p><strong>النوتس:</strong><br>زنجبيل - ليمون - لافندر - فانيليا خفيفة</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>فريش ونضيف وسهل اللبس يوميًا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Stronger With You Tobacco",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/plus-fort-avec-vous-le-tabac-une-edition-limitee-chaude-epicee-et-fumee.webp",
+      "images/site-assets/media-file-4.webp"
+    ],
+    "details": {
+      "type": "Spicy / Tobacco / Vanilla",
+      "longevity": "9-11h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر تقيل جدًا وفخم، مناسب للي عايز حاجة مختلفة ومميزة.</p>\n      <p><strong>النوتس:</strong><br>فلفل - بهارات - تبغ - فانيليا - خشب</p>\n      <p><strong>الثبات:</strong> من 9 إلى 11 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>اللي يميزه:</strong><br>ريحة تبغ دافئة، راجل ناضج، وفخم جدًا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Armani My Way Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/giorgio-armani-my-way-eau-de-parfum-recharge.webp",
+      "images/site-assets/giorgio-armani-my-way.webp"
+    ],
+    "details": {
+      "type": "Floral / Vanilla / Musk",
+      "longevity": "8-10h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي عصري بيعبر عن الحرية والانطلاق، مناسب للبنت اللي بتحب التجديد وتسيب أثر مميز في أي مكان.</p>\n      <p><strong>النوتس:</strong><br>برجموت - زهر البرتقال - ياسمين - مسك الروم - فانيليا - مسك - خشب</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>اللي يميزه:</strong><br>نضيف وناعم وجذاب جدًا للديتات والخروجات.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Armani Sì Passione Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/armani-beauty-si-passione-eau-de-parfum.webp",
+      "images/site-assets/giorgio-armani-si-passione.webp"
+    ],
+    "details": {
+      "type": "Fruity / Floral / Vanilla",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جريء وأنثوي بيعبر عن الشغف والقوة، مناسب للبنت الواثقة اللي بتحب تبان وتلفت الانتباه.</p>\n      <p><strong>النوتس:</strong><br>كمثرى - كشمش أسود - ورد - ياسمين - فانيليا - خشب</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>فاكهي حلو وملفت ومثالي للمناسبات.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Armani Sì Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/si-by-giorgio-armani-edp-perfume-for-women-1-7-oz-50ml-original.webp",
+      "images/site-assets/gioergio-armani-si-notes-breakdown.webp"
+    ],
+    "details": {
+      "type": "Floral / Vanilla / Patchouli",
+      "longevity": "8-10h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر كلاسيكي أنثوي راقي، بيعبر عن الأناقة والبساطة، مناسب لكل يوم وكل مناسبة.</p>\n      <p><strong>النوتس:</strong><br>كشمش أسود - ورد - فريزيا - فانيليا - باتشولي</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>ناعم وشيك واختيار آمن لأي بنت.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Armani Sì (Original)",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/giorgio-armani-si-eau-de-parfum-available-at.webp",
+      "images/site-assets/gioergio-armani-si-notes-breakdown.webp"
+    ],
+    "details": {
+      "type": "Soft Fruity / Floral / Vanilla",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>النسخة الأصلية من سلسلة Si، عطر أنثوي متوازن بين الحلاوة والرقي، مناسب لكل الأعمار.</p>\n      <p><strong>النوتس:</strong><br>فواكه خفيفة - ورد - فانيليا - خشب</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>اللي يميزه:</strong><br>بسيط وأنثوي وينفع استخدام يومي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Eclaire",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/eclaire-by-lattafa-perfumes.webp",
+      "images/site-assets/lattafa-eclaire.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Caramel / Gourmand",
+      "longevity": "Medium to high",
+      "sillage": "Moderate",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر حلو مستوحى من الحلويات يجمع بين الفانيليا والكراميل في رائحة دافئة وجذابة تعطي إحساس بالراحة والدلع.</p>\n            <p><strong>النوع:</strong> فانيليا – كراميل – Gourmand</p>\n            <p><strong>الثبات:</strong> متوسط إلى عالي</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> خروجات – شتاء</p>\n            <p><strong>اللي يميزه:</strong><br>ريحة جذابة جدًا \"تتاكل\"</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Khamrah Classic",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [
+      "best-seller",
+      "best-seller-page"
+    ],
+    "images": [
+      "images/site-assets/lattafa-khamrah.webp",
+      "images/site-assets/khamrah-lattafa-perfumes.webp",
+      "خمره.jpg"
+    ],
+    "details": {
+      "type": "Vanilla / Cinnamon / Musk / Dates",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "5.0",
+      "detailsHtml": "\n            <p><strong>الريحة:</strong><br>فانيليا + قرفة + مسك + تمر<br>ريحة شرقي تقيل وسويت دافئ.</p>\n            <p><strong>الإحساس:</strong><br>فخم جدًا، دافي ومغري، وشبه برفانات غالية جدًا من فئة niche.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – مناسبات – شتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا.</p>\n            <p><strong>الفوحان:</strong> قوي وبيسيب أثر واضح.</p>\n            <p><strong>اللي يميزه:</strong><br>كلاسيك شرقي تقيل، مناسب للي عايز ريحة فخمة ومميزة.</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages",
+      "best-seller page"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Khamrah Qahwa",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/lattafa-khamrah-qahwa-eau-de-parfum-100ml.webp",
+      "images/site-assets/lattafa-khamrah-qahwa-notes-breakdown.webp"
+    ],
+    "details": {
+      "type": "Coffee / Vanilla / Spices",
+      "longevity": "High",
+      "sillage": "Moderate to strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الريحة:</strong><br>قهوة + فانيليا + توابل<br>سويت لكن فيه مرارة قهوة خفيفة ومميزة.</p>\n            <p><strong>الإحساس:</strong><br>مختلف جدًا، دافي وغامض، ويدي vibe تقيل ومثير.</p>\n            <p><strong>الاستخدام:</strong><br>شتوي – سهر – ديت.</p>\n            <p><strong>الثبات:</strong> عالي.</p>\n            <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n            <p><strong>اللي يميزه:</strong><br>أفضل اختيار لو عايز خُمرة بطابع قهوة أوضح ومود أدفى.</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Ameer Al Oud",
+    "price": 1100,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-ameer-al-oud-intense-oud-for-unisex-eau-de-parfum-spray-3-4-ounce.webp",
+      "images/site-assets/lattafa-ameer-al-oudh-intense-oud-for-men-3-4-oz-edp-spray.webp"
+    ],
+    "details": {
+      "type": "Oud / Woody / Warm",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي دافئ بلمسة فخمة من العود والفانيليا، بيدي إحساس بالهيبة والرقي ومناسب جدًا للشتا والمناسبات.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> عود - خشبي - دافئ</p>\n      <p><strong>النوتس:</strong><br>عود خفيف - خشب - سويت نوتس - سكر محروق - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Oud Mood",
+    "price": 1050,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/oud-mood-100ml-eau-de-parfum-unisexe-100ml.webp",
+      "images/site-assets/oud-mood-lattafa-perfumes-for-women-and-men.webp"
+    ],
+    "details": {
+      "type": "Oud / Sweet / Oriental",
+      "longevity": "9-12h",
+      "sillage": "Very high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي تقيل وفخم جدًا، مناسب للي عايز ريحة قوية تلفت الانتباه من أول مرة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> عود - سويت - شرقي</p>\n      <p><strong>النوتس:</strong><br>زعفران - توابل - عود - ورد - عنبر - فانيليا</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي جدًا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Asad",
+    "price": 1100,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/asad-power-passion-presence-2.webp",
+      "images/site-assets/lattafa-asad.webp"
+    ],
+    "details": {
+      "type": "Spicy / Vanilla / Warm",
+      "longevity": "10-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي جذاب وقوي جدًا، قريب من Sauvage Elixir، ومزيجه بين الفانيليا والتوابل طالع بشكل ملفت جدًا.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>الطابع:</strong> سبيسي - فانيليا - دافئ</p>\n      <p><strong>النوتس:</strong><br>فلفل - أناناس - قهوة - باتشولي - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Asad Bourbon",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-asad-bourbon-mens-perfume.webp",
+      "images/site-assets/lattafa-asad-bourbon.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Smoky / Warm",
+      "longevity": "9-11h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة أدفى وأنعم من أسد، فيها لمسة بربون وفانيليا تعطي إحساس فاخر ومختلف.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>الطابع:</strong> فانيليا - سموكي - دافئ</p>\n      <p><strong>النوتس:</strong><br>توابل - بربون - خشب - قرفة - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 9 إلى 11 ساعة.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Asad Zanzibar",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-collection-lattafa-asad-zanzibar-eau-de-parfum-spray-100-ml.webp",
+      "images/site-assets/asad-zanzibar-lattafa-perfumes.webp"
+    ],
+    "details": {
+      "type": "Fresh / Spicy / Tropical",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر منعش بلمسة استوائية مختلفة، مزيج بين التوابل والانتعاش مع إحساس صيفي جذاب.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>الطابع:</strong> فريش - سبيسي - استوائي</p>\n      <p><strong>النوتس:</strong><br>جوز هند - فواكه - توابل - خشب - عنبر</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Khamrah Dukhan",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-khamrah-dukhan-edp-for-men.webp",
+      "images/site-assets/khamrah-dukhan-edp-100ml-by-lattafa-perfumes-for-men.webp"
+    ],
+    "details": {
+      "type": "Smoky / Sweet / Oriental",
+      "longevity": "10-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة سموكي غامضة من خمره، فيها لمسة دخان مع حلاوة مميزة تخليها جذابة جدًا بالليل.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> سموكي - سويت - شرقي</p>\n      <p><strong>النوتس:</strong><br>توابل - قرفة - تمر - سويت نوتس - دخان - فانيليا</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Lattafa His Confession",
+    "price": 1100,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/unleash-the-mystery-lattafa-his-confession.webp",
+      "images/site-assets/his-confession-lattafa.webp"
+    ],
+    "details": {
+      "type": "Spicy / Amber / Vanilla",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر غامض وجذاب جدًا، مناسب للليل والمناسبات.</p>\n          <p><strong>النوتس:</strong><br>بهارات - عنبر - فانيليا</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>تقيل - سكسي - ملفت.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Lattafa Her Confession",
+    "price": 1100,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-her-confession-eau-de-parfum-100-ml-woman.webp",
+      "images/site-assets/her-confession-lattafa-perfumes.webp"
+    ],
+    "details": {
+      "type": "Sweet / Amber / Musk",
+      "longevity": "8-10h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي غامض وجذاب جدًا، معمول للبنت اللي بتحب تكون ملفتة ومميزة. ريحته دافئة وسكسي، مناسبة للمساء والديتات.</p>\n          <p><strong>النوتس:</strong><br>فواكه حلوة - لمسة منعشة - زهور - عنبر - فانيليا - مسك - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>جذاب جدًا - فيه حلاوة ناعمة - مناسب للسهرات والليل.</p>\n        "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Lattafa Musamam",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-musamam-eau-de-parfum.webp",
+      "images/site-assets/lattafa-musamam.webp"
+    ],
+    "details": {
+      "type": "Oud / Amber / Vanilla",
+      "longevity": "10-12h",
+      "sillage": "Very high",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شرقي فاخر وتقيل جدًا، مناسب للناس اللي بتحب الريحة القوية والفخمة اللي تفضل ثابتة طول اليوم.</p>\n          <p><strong>النوتس:</strong><br>بهارات - عود - عنبر - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>اللي يميزه:</strong><br>تقيل - شرقي - فخم جدًا.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Lattafa Musamam White",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-musamam-white-intense-eau-de-parfum.webp",
+      "images/site-assets/lattafa-musamam-white-intense.webp"
+    ],
+    "details": {
+      "type": "Fresh / Floral / Musk",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>نسخة أخف وأنعم من Musamam، بتجمع بين الفخامة والنعومة، مناسبة للاستخدام اليومي والمناسبات.</p>\n          <p><strong>النوتس:</strong><br>نوتات منعشة - زهور - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - شيك - أسهل في اللبس من النسخة الأصلية.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Berry on Top",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-give-me-gourmand-berry-on-top.webp",
+      "images/site-assets/berry-on-top-give-me-gourmand-de-lattafa-perfumes-edp-2-53oz.webp"
+    ],
+    "details": {
+      "type": "Fruity / Sweet / Musk",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فاكهي سكري منعش، مليان طاقة وأنوثة، مناسب للبنات اللي بتحب الروائح المرحة.</p>\n          <p><strong>النوتس:</strong><br>توت - فراولة - زهور خفيفة - سكر - مسك</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>منعش - كيوت - شبابي جدًا.</p>\n        "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Choco Overdose",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-choco-overdose-eau-de-parfum-75ml.webp",
+      "images/site-assets/choco-overdose-lattafa-perfumes.webp"
+    ],
+    "details": {
+      "type": "Chocolate / Vanilla / Caramel",
+      "longevity": "7-9h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شوكولاتة تقيل ودافي، مناسب للي بتحب الروائح الغنية والمميزة.</p>\n          <p><strong>النوتس:</strong><br>كاكاو - شوكولاتة - فانيليا - كراميل</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>دافي - تقيل - مغري جدًا.</p>\n        "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Cookie Crave",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-give-me-gourmand-la-collezione-2025-che.webp",
+      "images/site-assets/cookie-crave-lattafa-perfumes.webp"
+    ],
+    "details": {
+      "type": "Cookie / Vanilla / Creamy",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر حلو كريمي زي البسكويت، بيدي إحساس دافي ومريح جدًا.</p>\n          <p><strong>النوتس:</strong><br>بسكويت - فانيليا - سكر - زبدة</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>Comfort - Cozy vibes.</p>\n        "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Vanilla Freak",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/amazon-com-lattafa-vanilla-freak-eau-de-parfum-give-me-gourmand-collection-unisex-spray-form-75ml-vanilla-caramel-scent-woody-notes-long-lasting-beauty-personal-care.webp",
+      "images/site-assets/vanilla-freak-lattafa-perfumes.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Creamy / Musk",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فانيليا كريمي ناعم، بسيط لكنه جذاب جدًا، مناسب لكل يوم.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - كريمة - سكر - مسك</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - أنثوي - محبوب جدًا.</p>\n        "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Mallow Madness",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-give-me-gourmand-la-collezione-2025-che-1.webp",
+      "images/site-assets/mallow-madness-perfume-notes-strawberry-marshmallow-whipped-cream-scent.webp"
+    ],
+    "details": {
+      "type": "Sugar / Marshmallow / Vanilla",
+      "longevity": "5-7h",
+      "sillage": "Light to moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر سكري لطيف زي المارشميلو، مناسب للبنات اللي بتحب الروائح الكيوت الخفيفة.</p>\n          <p><strong>النوتس:</strong><br>سكر - مارشميلو - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> من خفيف إلى متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>كيوت جدًا - Girly vibes.</p>\n        "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Iman",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-emaan-long-lasting-eau-de-parfum-100ml.webp",
+      "images/site-assets/perfume-importado-eau-de-parfum-emaan-lattafa.webp"
+    ],
+    "details": {
+      "type": "Floral / Sweet / Soft",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي ناعم وهادي، مناسب للاستخدام اليومي بإحساس نظيف وجذاب.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> فلورال - سويت - ناعم</p>\n      <p><strong>النوتس:</strong><br>فواكه - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Haya",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-haya-eau-de-parfum-spray-for-women-3-4-ounce.webp",
+      "images/site-assets/lattafa-haya.webp"
+    ],
+    "details": {
+      "type": "Fruity / Sweet / Floral",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر بناتي منعش وسكري، بيدي إحساس بالحيوية والدلع.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> فواكه - سويت - فلورال</p>\n      <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Sakeena",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/the-sakeena-by-lattafa-edp-100ml-distinguished.webp",
+      "images/site-assets/lattafa-sakeena.webp"
+    ],
+    "details": {
+      "type": "Musk / Sweet / Clean",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي هادي وراقي، مناسب للبنات اللي بتحب الروائح الناعمة النظيفة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> مسك - سويت - نظيف</p>\n      <p><strong>النوتس:</strong><br>فواكه - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Yara",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/yara-lattafa-edp-feminino-100ml.webp",
+      "images/site-assets/yara-lattafa-perfumes-for-women.webp"
+    ],
+    "details": {
+      "type": "Sweet / Fruity / Creamy",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي كيوت وسكري، فيه لمسة استوائية جذابة بتمزج بين الفواكه والفانيليا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت - فواكه - كريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه استوائية - زهور - كريمي - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>مناسب:</strong><br>الجامعة - الخروجات - البنات الصغيرين.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Yara Candy",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/lattafa-yara-candy.webp",
+      "images/site-assets/yara-candy-by-lattafa-edp-3-4oz.webp"
+    ],
+    "details": {
+      "type": "Very Sweet / Candy / Fruity",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر سكر زيادة، ريحة حلوى وفواكه واضحة جدًا، مرح ومبهج جدًا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت جدًا - كاندي - فواكه</p>\n      <p><strong>النوتس:</strong><br>فواكه سكرية - كاندي - زهور - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>مناسب:</strong><br>خروجات النهار - اللي بتحب الريحة المسكرة الواضحة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Yara Elixir",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/yara-elixir-lattafa-perfumes-perfume-a-new.webp",
+      "images/site-assets/lattafa-yara-pink-elixir-100ml.webp"
+    ],
+    "details": {
+      "type": "Floral / Creamy / Warm",
+      "longevity": "7-9h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة أفخم وأعمق من يارا، أكثر نضجًا وأناقة مع لمسة كريمية جذابة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> فلورال - كريمي - دافئ</p>\n      <p><strong>النوتس:</strong><br>فواكه ناعمة - زهور بيضاء - فانيليا - عنبر</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>مناسب:</strong><br>المناسبات - البنات اللي عايزة ريحة شيك ومش طفولية.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Yara Moi",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/aceite-de-perfume-concentrado-puro-lattafa-yara-moi-de-0-67-onzas-liquidas-para-mujer.webp",
+      "images/site-assets/lattafa-yara-moi-unlocking-the-sweet-woody-notes.webp"
+    ],
+    "details": {
+      "type": "Creamy / Musk / Soft",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر كريمي ناعم جدًا، هادي وأنيق، وفيه إحساس نظيف ودافي في نفس الوقت.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> كريمي - مسك - ناعم</p>\n      <p><strong>النوتس:</strong><br>فواكه خفيفة - كريمي - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>مناسب:</strong><br>الاستخدام اليومي - اللي بتحب العطور الهادية النظيفة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Vanilla | 28",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/check-out-this-product-at-sephora-com-kayali.webp",
+      "images/site-assets/28.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Sweet / Warm",
+      "longevity": "8-10h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فانيليا دافئ ومغري جدًا، إحساسه زي الحلويات الفخمة مع لمسة أنثوية جذابة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> فانيليا - سويت - دافئ</p>\n      <p><strong>النوتس:</strong><br>Vanilla Orchid - Tonka - Brown Sugar - Amber - Musk - Patchouli</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>ميزة قوية:</strong><br>ينفع layering مع أي عطر تاني.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Vanilla Candy Rock Sugar | 42",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/kayali-vanilla-candy-rock-sugar.webp",
+      "images/site-assets/vanilla-candy-rock-sugar-42-kayali-fragrances.webp"
+    ],
+    "details": {
+      "type": "Very Sweet / Candy / Vanilla",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>ريحة سكر صريحة، عطر مرح وأنثوي جدًا، مناسب للي بتحب الريحة المسكرة الواضحة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت جدًا - كاندي - فانيليا</p>\n      <p><strong>النوتس:</strong><br>سكر - فواكه - كاندي - زهور - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Eden Juicy Apple | 01",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/kayali-eden-juicy-apple-01-50ml-no-colour.webp",
+      "images/site-assets/eden-juicy-apple-01-eau-de-parfum-kayali-fragrances.webp"
+    ],
+    "details": {
+      "type": "Fruity / Fresh / Sweet",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فريش سكري منعش جدًا، ريحة تفاح أحمر حلوة ومبهجة.</p>\n      <p><strong>النوع:</strong> حريمي وينفع يونيسكس خفيف</p>\n      <p><strong>الطابع:</strong> فواكه - فريش - سويت</p>\n      <p><strong>النوتس:</strong><br>تفاح أحمر - فواكه - زهور - مسك - فانيليا</p>\n      <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Cafe Oud | 19",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/oudgasm-cafe-oud-19-eau-de-parfum-intense.webp",
+      "images/site-assets/kayali-oudgasm-cafe-oud-19-oud-collection.webp"
+    ],
+    "details": {
+      "type": "Coffee / Oud / Warm",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>مزيج مميز بين القهوة والعود، عطر دافي وفخم جدًا لعشاق الروائح التقيلة.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> قهوة - عود - دافئ</p>\n      <p><strong>النوتس:</strong><br>قهوة - توابل - عود - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Oudgasm Smoky Oud | 07",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/oudgasm-smoky-oud-07-by-kayali-50-ml-edp-spray-express-shipping.webp",
+      "images/site-assets/kayali-oudgasm-smoky-oud-oud-collection.webp"
+    ],
+    "details": {
+      "type": "Smoky / Oud / Mysterious",
+      "longevity": "9-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر غامض وجذاب، فيه لمسة دخان مع عود تقيل تخليه مناسب جدًا للسهرات.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> سموكي - عود - غامض</p>\n      <p><strong>النوتس:</strong><br>دخان - توابل - عود - عنبر - مسك</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Vanilla Oud | 36",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/check-out-this-product-at-sephora-com-kayali-1.webp",
+      "images/site-assets/oudgasm-vanilla-oud-36-eau-de-parfum-intense-kayali-fragrances.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Oud / Oriental",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>مزيج فاخر بين حلاوة الفانيليا وقوة العود، توازن جامد بين السويت والتقيل.</p>\n      <p><strong>النوع:</strong> للجنسين</p>\n      <p><strong>الطابع:</strong> فانيليا - عود - شرقي</p>\n      <p><strong>النوتس:</strong><br>فانيليا - عود - عنبر - مسك</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Boujee Marshmallow | 81",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/hallo-klicke-auf-den-die-link-s-um-mehr-uber.webp",
+      "images/site-assets/yum-boujee-marshmallow-81-kayali-fragrances.webp"
+    ],
+    "details": {
+      "type": "Sweet / Creamy / Cute",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حلوى كيوت جدًا، ريحة مارشيميلو كريمي ناعم تخليكي مميزة جدًا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت - كريمي - كيوت</p>\n      <p><strong>النوتس:</strong><br>سكر - مارشيميلو - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Pistachio Gelato | 33",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "kayali"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/yum-pistachio-gelato-33-edp-intense-kayali.webp",
+      "images/site-assets/yum-pistachio-gelato-33-kayali-fragrances.webp"
+    ],
+    "details": {
+      "type": "Sweet / Nutty / Creamy",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>ريحة آيس كريم فستق، عطر مختلف ولذيذ جدًا ويخطف الانتباه.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>الطابع:</strong> سويت - نوتي - كريمي</p>\n      <p><strong>النوتس:</strong><br>فستق - كريمي - حلوى - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Le Male Elixir",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/men/la-male-elixir.webp",
+      "images/site-assets/le-male-elixir-notes.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Amber / Lavender",
+      "longevity": "8-12h",
+      "sillage": "Very strong",
+      "rating": "5.0",
+      "detailsHtml": "\n            <p><strong>الريحة:</strong><br>فانيليا + أمبر + لمسة لافندر<br>سويت تقيل مع سبايسي خفيف.</p>\n            <p><strong>الإحساس:</strong><br>جذاب جدًا، راجل واثق ومغناطيسي، ومن البرفانات اللي بتشد الانتباه جامد.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – ديت – شتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا وممكن يوصل من 8 لـ 12 ساعة.</p>\n            <p><strong>الفوحان:</strong> قوي جدًا وبيتلاحظ بسهولة.</p>\n            <p><strong>اللي يميزه:</strong><br>تقيل وفخم ويديك حضور واضح من أول رشة.</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Jean Paul Gaultier Le Male Le Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/men/le-male-eau-de-parfum-intense-200-ml.webp",
+      "images/site-assets/le-male-le-parfum-notes.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Spicy / Warm",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي فخم وقوي يجمع بين الفانيليا والتوابل مع لمسة خشبية دافئة، يعطي إحساس بالثقة والجاذبية العالية. مناسب للرجل اللي عايز يلفت الانتباه بدون مجهود.</p>\n            <p><strong>النوع:</strong> Vanilla – Spicy – Warm</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> سهرات – شتاء – ديت</p>\n            <p><strong>اللي يميزه:</strong><br>جذاب جدًا والبنات بتحبه</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Divine",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/gaultier-divine-white.webp",
+      "images/site-assets/gaultier-divine-notes.webp"
+    ],
+    "details": {
+      "type": "White Floral / Vanilla / Salty",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي فاخر يجسد القوة والنعومة في نفس الوقت، بمزيج متوازن من الزهور البيضاء والفانيليا مع لمسة ملحية خفيفة تعطيه طابع عصري ومميز.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>لمسة ملحية - زهور بيضاء - فانيليا ناعمة</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - خروجات رايقة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "La Belle Le Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/jean-paul-gaultier-1.webp",
+      "images/site-assets/jean-paul-gaultier-la-belle-le-parfum.webp"
+    ],
+    "details": {
+      "type": "Pear / Tonka / Vanilla",
+      "longevity": "8-12h",
+      "sillage": "High",
+      "rating": "4.9",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جريء ومثير يعبر عن أنوثة قوية، بتركيبة غنية من الفانيليا والتونكا مع لمسة كمثرى تضيف له حلاوة مغرية جدًا.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>كمثرى - تونكا - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - شتا - ديت.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Ultra Male",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/jean-paul-gaultier.webp",
+      "images/site-assets/jpg-ultramale-eau-de-toilette-100-ml.webp"
+    ],
+    "details": {
+      "type": "Pear / Cinnamon / Vanilla",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شبابي جذاب مليان حيوية، يجمع بين الفواكه الحلوة والتوابل الدافئة ويعطي إحساس بالثقة والجاذبية في كل ظهور.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>كمثرى - قرفة - لافندر - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - خروجات - شبابي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Scandal (Women)",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/jean-paul-gaultier-scandal-perfume.webp",
+      "images/site-assets/scandal-women-notes.webp"
+    ],
+    "details": {
+      "type": "Honey / Floral / Caramel",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جريء ومثير بلمسة حلوة غنية من العسل والكاراميل، يمنحك حضور لافت ويشد الانتباه من أول لحظة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>عسل - زهور - كراميل</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - ديت.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Scandal Absolu",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/scandal-absolu-by-jean-paul-gaultier-parfum-spray-2-7-oz-80-ml-authentic-spain.webp",
+      "images/site-assets/scandal-absolu-jean-paul-gaultier-parfum-concentre.webp"
+    ],
+    "details": {
+      "type": "Honey / Vanilla / Caramel",
+      "longevity": "10-12h",
+      "sillage": "Very strong",
+      "rating": "4.9",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>أفخم وأقوى إصدارات سكاندل، بتركيبة مكثفة من العسل والسكريات تمنحك جاذبية قوية جدًا وثبات استثنائي يدوم طول الليل.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>عسل مركز - زهور دافئة - فانيليا - كراميل</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> سهر تقيل - شتا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Scandal Le Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/media-file-5.webp",
+      "images/site-assets/gaultier-divine-le-parfum-scandal-le-parfum.webp"
+    ],
+    "details": {
+      "type": "Sweet / Floral / Vanilla",
+      "longevity": "9-11h",
+      "sillage": "High",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أنثوي غني ومكثف، يجمع بين الحلاوة والدفء ويعطي إحساس بالفخامة والجاذبية في كل مناسبة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>سويت نوتس - زهور - فانيليا</p>\n      <p><strong>الثبات:</strong> من 9 إلى 11 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - شتا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Scandal Pour Homme",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "jeanpaulgaultier"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/scandal-pour-homme-main.webp",
+      "images/site-assets/notes-scandal-pour-homme-jean-paul-gaultier.webp"
+    ],
+    "details": {
+      "type": "Caramel / Tonka / Fresh",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي جذاب وعصري، بمزيج مميز من الكراميل والتونكا يمنحك حضور قوي وأناقة واضحة.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>مكونات منعشة - كراميل - تونكا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهر - ديت.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Xerjoff Naxos",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "xerjoff"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/xerjoff-naxos-eau-de-parfum-3-4-oz.webp",
+      "images/site-assets/review-chi-tiet-xerjoff-naxos-mot-trong.webp"
+    ],
+    "details": {
+      "type": "Honey / Tobacco / Vanilla",
+      "longevity": "10-12h",
+      "sillage": "Very high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فاخر جدًا بيمزج بين العسل والتبغ ولمسة فانيليا دافئة، ويدي إحساس نظيف وحلو وفي نفس الوقت رجولي وجذاب جدًا.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Lavender - Bergamot - Lemon - Honey - Cinnamon - Cashmeran - Tobacco - Vanilla - Tonka Bean</p>\n      <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي جدًا.</p>\n      <p><strong>الاستخدام:</strong> شتاء - ديت - خروجات مهمة - Signature scent.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Xerjoff Alexandria II",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "xerjoff"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/alexandria-ii-eau-de-parfum-100ml.webp",
+      "images/site-assets/alexandria-ii-xerjoff-parfum-un-parfum-pour.webp"
+    ],
+    "details": {
+      "type": "Oud / Lavender / Woody",
+      "longevity": "12+h",
+      "sillage": "Very strong",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر ملكي فاخر جدًا، مزيج بين العود واللافندر ولمسة خشبية ناعمة، ومن أفخم عطور Xerjoff وبيحسسك بالرقي العالي.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Lavender - Apple - Cinnamon - Rose - Cedarwood - Oud - Amber - Vanilla - Musk</p>\n      <p><strong>الثبات:</strong> 12+ ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - شتاء - عطر فخم لناس heavy taste.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Xerjoff Torino21",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "xerjoff"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/xerjoff-torino21.webp",
+      "images/site-assets/torino-21-xerjoff.webp"
+    ],
+    "details": {
+      "type": "Fresh Citrus / Mint / Musk",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فريش منعش جدًا بلمسة نعناع ولمون، بيدي إحساس نظافة وطاقة عالية، ومثالي للصيف والجو الحر.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Lemon - Mint - Basil - Jasmine - Rosemary - Musk</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> صيف - يومي - جيم - خروجات خفيفة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Diamond Emerald Soul 200ml",
+    "price": 1050,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "best-seller",
+      "best-seller-hero",
+      "best-seller-page"
+    ],
+    "images": [
+      "images/site-assets/ibraheem-alqurashi-emerald-soul-diamond-unisex-100ml-experience-elevated-scent-ebay.webp",
+      "images/site-assets/emerald-soul-diamond-ibrahim-al-qurashi-for-women-and-men.webp",
+      "emerald diamond.webp"
+    ],
+    "details": {
+      "type": "Fresh / Aromatic / Woody",
+      "longevity": "Clean all day",
+      "sillage": "Soft elegant trail",
+      "rating": "4.9",
+      "detailsHtml": "\n          <p><strong>النوع:</strong> Fresh / Aromatic / Woody خفيف</p>\n          <p><strong>الفيب:</strong> نظيف – شيك – رايق</p>\n          <p><strong>التفاصيل:</strong><br>غالبًا فيه نوتات خضرا (Green Notes) + أخشاب خفيفة<br>ريحته قريبة من البرفانات الـ Fresh الراقية</p>\n          <p><strong>مناسب جدًا:</strong><br>الصبح<br>الشغل / الجامعة<br>الصيف</p>\n          <p><strong>اللي يميزه:</strong><br>هادي ومش مزعج<br>\"Clean smell\" تحس إنك نضيف طول اليوم<br>سيف اختيار لو عايز حاجة كلاسيك شيك</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages",
+      "best-seller page"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Nude Coral Diamond",
+    "price": 1350,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "best-seller",
+      "best-seller-hero",
+      "best-seller-page"
+    ],
+    "images": [
+      "images/site-assets/nude-coral-diamond.webp",
+      "images/site-assets/nude-coral-diamond-ibrahim-al-qurashi.webp",
+      "nude coral dimond.webp"
+    ],
+    "details": {
+      "type": "Sweet / Vanilla / Gourmand",
+      "longevity": "Warm long lasting",
+      "sillage": "Very noticeable",
+      "rating": "4.9",
+      "detailsHtml": "\n          <p><strong>النوع:</strong> Sweet / Vanilla / Gourmand</p>\n          <p><strong>الفيب:</strong> دافي – سكسي – ملفت</p>\n          <p><strong>التفاصيل:</strong><br>فيه فانيليا + كراميل + ممكن مسك<br>داخل في جو البرفانات الحلوة اللي بتشد</p>\n          <p><strong>مناسب لـ:</strong><br>خروجات بليل<br>ديت<br>شتاء / أماكن مكيفة</p>\n          <p><strong>اللي يميزه:</strong><br>ريحة \"تتاكل\" 🔥<br>ملفت جدًا وبيسيب أثر<br>حلو للبنات أكتر بس ينفع يونيسكس لو تقيل شوية</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages",
+      "best-seller page"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Lahab - Hersh",
+    "price": 1200,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "best-seller",
+      "best-seller-page"
+    ],
+    "images": [
+      "images/site-assets/lahab-by-hersh-alezz-3-4oz-edp-spray-long-lasting.webp",
+      "images/site-assets/hersh-lahab-100ml-edp-by-al-ezz-for-oud.webp",
+      "lahab.jpg"
+    ],
+    "details": {
+      "type": "Oriental / Spicy / Oud",
+      "longevity": "Heavy signature",
+      "sillage": "Strong royal trail",
+      "rating": "5.0",
+      "detailsHtml": "\n          <p><strong>النوع:</strong> Oriental / Spicy / Oud</p>\n          <p><strong>الفيب:</strong> فخم – تقيل – ملكي 👑</p>\n          <p><strong>التفاصيل:</strong><br>غالبًا فيه:<br>عود<br>عنبر<br>توابل<br>لمسة حلوة خفيفة</p>\n          <p><strong>مناسب لـ:</strong><br>السهرات<br>المناسبات<br>الشتاء</p>\n          <p><strong>اللي يميزه:</strong><br>فخم جدًا وريحتك تبان من بعيد<br>شخصية قوية<br>\"Signature scent\" تقيل</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages",
+      "best-seller page"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Musk Powder",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/misk-bawdar.webp"
+    ],
+    "details": {
+      "type": "Musk / Powder / Soft Vanilla",
+      "longevity": "6-8h",
+      "sillage": "Soft to moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر ناعم جدًا ونضيف، بيدي إحساس الباودر الكريمي مع لمسة مسك هادية، ومثالي للي يحب الريحة النظيفة الراقية.</p>\n      <p><strong>النوع:</strong> حريمي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>مسك - باودر - لمسة فانيليا</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> هادي إلى متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - صباحي - بعد الشاور.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Musk Al Khas",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/ibrahim-alqurashi-special-eau-de-parfum-unisex-musk.webp"
+    ],
+    "details": {
+      "type": "White Musk / Soft Woody",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>مسك نضيف وراقي جدًا، بيدي إحساس فخامة وبساطة في نفس الوقت، ومناسب لأي وقت وأي مكان.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>مسك أبيض - لمسة خشبية خفيفة</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - صلاة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Arabian Tobacco",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/media-file.webp",
+      "images/site-assets/arabian-tobacco-alt-2.webp"
+    ],
+    "details": {
+      "type": "Tobacco / Oud / Oriental",
+      "longevity": "9-12h",
+      "sillage": "Very strong",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>تبغ شرقي تقيل مع لمسة عود، عطر قوي جدًا وفخم لعشاق الروائح الشرقية.</p>\n          <p><strong>النوع:</strong> رجالي ويميل يونيسكس.</p>\n          <p><strong>الطابع:</strong> تبغ - عود - شرقي</p>\n          <p><strong>النوتس:</strong><br>توابل - تبغ - عود - عنبر - مسك</p>\n          <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>مناسب:</strong><br>مناسبات - شتاء - شخصية قوية.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Black Carbon",
+    "price": 1100,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/ibraq-ibraheem-al-qurashi-black-carbon-diamond-eau-de-parfum-150ml.webp",
+      "images/site-assets/black-carbon-notes.webp"
+    ],
+    "details": {
+      "type": "Woody / Smoky / Musk / Spicy",
+      "longevity": "8-10h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر غامق وسموكي، بيدي إحساس رجولي قوي وغموض جذاب.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>أخشاب - سموك - مسك - لمسة سبايسي</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> ليل - شتاء - خروجات.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Ibraq Balas Rose 150ml",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/Balas_Rose_Eau_de_Parfum___Ibraheem_Al_Qurashi___150ml_-_عطر_بالاس_روز___من_إبراهيم_القرشي__ابراق____150_مل-removebg-preview.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Pink Diamond Sakura 200ml",
+    "price": 850,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/pink-diamond-sakura-200ml.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Assaf Private Purple 200ml",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/80.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 81,
+    "name": "Assaf Arrogate Pink",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/81.webp"
+    ],
+    "details": {
+      "type": "Fruity / Sweet / Musk",
+      "longevity": "7-9h",
+      "sillage": "Moderate to high",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حريمي فاكهي حلو بلمسة مسك ناعمة، جذاب ومرح ومناسب للخروجات.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه - توت - فانيليا - مسك</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> خروجات - يومي - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>حلو وخفيف وبيدي إحساس دلع.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 82,
+    "name": "Assaf Arrogate Lipstick Perfume",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/82.webp"
+    ],
+    "details": {
+      "type": "Floral / Sweet / Powdery",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.7",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر بتصميم روج مميز، ريحة زهرية حلوة بودري ناعمة وسهل تحمله معاك في الشنطة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>ورد - فانيليا - بودرة - مسك أبيض</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - خروجات.</p>\n      <p><strong>اللي يميزه:</strong><br>شكله أنيق وريحته ناعمة ومناسبة لكل يوم.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 83,
+    "name": "Sherlock by Assaf",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/83.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 84,
+    "name": "Assaf Angel 200ml",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "best-seller",
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals-2026/assaf-angel.webp"
+    ],
+    "details": {
+      "type": "Sweet / Caramel / Vanilla",
+      "longevity": "7-9h",
+      "sillage": "Strong",
+      "rating": "4.8",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر دافئ ومغري بطابع حلو وفخم، مناسب للرجال والنساء خصوصًا في الأجواء الليلية.</p>\n          <p><strong>النوع:</strong> يونيسكس.</p>\n          <p><strong>المقدمة:</strong><br>فواكه - كراميل</p>\n          <p><strong>القلب:</strong><br>عسل - نوتات زهرية</p>\n          <p><strong>القاعدة:</strong><br>فانيليا - باتشولي</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> قوي.</p>\n          <p><strong>مناسب:</strong><br>سهرات - مناسبات.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Assaf Pink Lady 200ml",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "best-seller",
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/85.webp"
+    ],
+    "details": {
+      "type": "Fruity / Floral / Soft Musk",
+      "longevity": "5-6h",
+      "sillage": "Light to moderate",
+      "rating": "4.6",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر ناعم وخفيف مناسب للاستخدام اليومي، بإحساس لطيف ومرتب بدون ما يكون مزعج.</p>\n          <p><strong>النوع:</strong> يونيسكس.</p>\n          <p><strong>المقدمة:</strong><br>تفاح - توت</p>\n          <p><strong>القلب:</strong><br>ورد - بيوني</p>\n          <p><strong>القاعدة:</strong><br>مسك - فانيليا خفيفة</p>\n          <p><strong>الثبات:</strong> من 5 إلى 6 ساعات.</p>\n          <p><strong>الفوحان:</strong> من خفيف إلى متوسط.</p>\n          <p><strong>مناسب:</strong><br>جامعة - شغل.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 86,
+    "name": "Assaf Frankel Silver",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/86.webp"
+    ],
+    "details": {
+      "type": "Aromatic / Fresh / Woody",
+      "longevity": "7-9h",
+      "sillage": "Moderate to high",
+      "rating": "4.7",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي أنيق ونضيف، فريش من الأول بلمسة أروماتيك وقاعدة خشبية هادية بتديه رقي وثقة.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>برغموت - لافندر - أروماتيك - مسك أبيض - أخشاب</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> شغل - يومي - مناسبات نهارية.</p>\n      <p><strong>اللي يميزه:</strong><br>نضيف ورسمي جدًا وبيمشي مع أي وقت.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 87,
+    "name": "Assaf Frankel Aventus",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/87.webp"
+    ],
+    "details": {
+      "type": "Fruity / Smoky / Woody",
+      "longevity": "8-10h",
+      "sillage": "Strong",
+      "rating": "4.9",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر رجالي قوي وجذاب بمزيج أناناس فاكهي مع لمسة سموكي وقاعدة خشبية، من أكتر الريح اللي بتلفت الانتباه.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>أناناس - برغموت - سموك بيرش - مسك - أخشاب</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> خروجات - شغل - مناسبات.</p>\n      <p><strong>اللي يميزه:</strong><br>حضور طاغي وريحة بتتعرف من بعيد.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 88,
+    "name": "Assaf Frankel Imagination Intense",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/88.webp"
+    ],
+    "details": {
+      "type": "Fresh / Citrus / Amber",
+      "longevity": "8-10h",
+      "sillage": "Strong",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة إنتنس أقوى وأثبت، بتفتح فريش سيتروس وبتنزل على قاعدة عنبر دافئة تديك إحساس فخم.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>سيتروس - زنجبيل - عنبر - أخشاب دافئة</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - شتاء - خروجات.</p>\n      <p><strong>اللي يميزه:</strong><br>فريش من فوق ودافي من تحت، تركيبة متوازنة جدًا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 89,
+    "name": "Assaf Wild Colt",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/89.webp"
+    ],
+    "details": {
+      "type": "Fresh / Green / Aquatic",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.6",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر منعش وخفيف بطابع أخضر مائي، مريح جدًا في الجو الحر وبيدي إحساس نضافة وحيوية.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>نعناع - أخضر - نوتة مائية - مسك</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> صيف - يومي - شغل.</p>\n      <p><strong>اللي يميزه:</strong><br>منعش وخفيف على النفس ومناسب لكل يوم.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 90,
+    "name": "Assaf Wild Colt Bakhur",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/90.webp"
+    ],
+    "details": {
+      "type": "Oud / Bakhour / Spicy",
+      "longevity": "9-12h",
+      "sillage": "Very strong",
+      "rating": "4.9",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>نسخة البخور من وايلد كولت، عطر شرقي تقيل بعود وبخور وتوابل دافية، فخم جدًا وثابت.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>بخور - عود - توابل - عنبر - مسك</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> شتاء - مناسبات - سهرات.</p>\n      <p><strong>اللي يميزه:</strong><br>ريحة بخور أصيلة وفخامة عربية واضحة.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 91,
+    "name": "Assaf Arrogate Addict",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/91.webp"
+    ],
+    "details": {
+      "type": "Sweet / Amber / Woody",
+      "longevity": "8-10h",
+      "sillage": "Strong",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر سويت دافي وإدماني بجد، بيجمع بين الحلاوة والعنبر مع قاعدة خشبية بتخليه جذاب ومميز.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>فواكه حمراء - كراميل - عنبر - أخشاب - فانيليا</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - ديت - شتاء.</p>\n      <p><strong>اللي يميزه:</strong><br>حلو ومغري وبيفضل معاك طول اليوم.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 92,
+    "name": "Assaf Arrogate Comete",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/92.webp"
+    ],
+    "details": {
+      "type": "Green / Fresh / Woody",
+      "longevity": "7-9h",
+      "sillage": "Moderate to high",
+      "rating": "4.7",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر أخضر منعش بلمسة خشبية راقية، هادي وأنيق ومناسب جدًا للنهار والشغل.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>أخضر - برغموت - ياسمين - أخشاب - مسك</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>أنيق وهادي ومن غير أي تقل.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 93,
+    "name": "Assaf Gris Eris Luxury",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/93.webp"
+    ],
+    "details": {
+      "type": "Amber / Oud / Luxury",
+      "longevity": "9-12h",
+      "sillage": "Very strong",
+      "rating": "4.9",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر فخم بتركيبة عنبر وعود غنية، إحساسه لوكشري بجد وحضوره واضح من أول رشة.</p>\n      <p><strong>النوع:</strong> يونيسكس</p>\n      <p><strong>النوتس:</strong><br>زعفران - عنبر - عود - جلد - فانيليا</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> قوي جدًا.</p>\n      <p><strong>الاستخدام:</strong> مناسبات - سهرات - شتاء.</p>\n      <p><strong>اللي يميزه:</strong><br>أفخم عطر في التشكيلة وثباته ممتاز.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 94,
+    "name": "Assaf Miss Flora",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/94.webp"
+    ],
+    "details": {
+      "type": "Floral / Fruity / Sweet",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.7",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حريمي زهري فاكهي ناعم، مرح وأنثوي وبيدي إحساس خفة ورقة.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه - ورد - فل - بيوني - مسك ناعم</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - خروجات - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>ناعم وأنثوي وبيليق على كل المناسبات النهارية.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 95,
+    "name": "Assaf Miss Sakura",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/95.webp"
+    ],
+    "details": {
+      "type": "Floral / Powdery / Soft",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.7",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر مستوحى من زهر الساكورا، ناعم وبودري وبيدي إحساس نظافة ودلع.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>زهر الكرز - بيوني - بودرة - مسك أبيض</p>\n      <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - ربيع.</p>\n      <p><strong>اللي يميزه:</strong><br>ريحة ناعمة جدًا ومريحة وبتفضل ملتصقة باللبس.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 96,
+    "name": "Assaf Miss Arrogate",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/96.webp"
+    ],
+    "details": {
+      "type": "Sweet / Fruity / Vanilla",
+      "longevity": "7-9h",
+      "sillage": "Moderate to high",
+      "rating": "4.8",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر حريمي حلو وجذاب بمزيج فواكه وفانيليا، دافي ومناسب للخروجات والسهرات.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه حمراء - فانيليا - كراميل - مسك</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> خروجات - سهرات - شتاء.</p>\n      <p><strong>اللي يميزه:</strong><br>سويت ومغري وبيلفت الانتباه.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "soghaat.co.uk"
+  },
+  {
+    "id": 97,
+    "name": "Assaf Miss Arrogate Diva",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/97.webp"
+    ],
+    "details": {
+      "type": "Sweet / Amber / Intense",
+      "longevity": "8-10h",
+      "sillage": "Strong",
+      "rating": "4.9",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>النسخة الأقوى من ميس أروجيت، أحلى وأدفى وأثبت، لستات بتحب الحضور القوي.</p>\n      <p><strong>النوع:</strong> حريمي</p>\n      <p><strong>النوتس:</strong><br>فواكه - عنبر - فانيليا - أخشاب دافئة</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> قوي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - ديت - مناسبات.</p>\n      <p><strong>اللي يميزه:</strong><br>فخم وجذاب وثباته عالي جدًا.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 98,
+    "name": "Valentino Uomo Rendez-Vous Ivory",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "valentino"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/Born_In_Roma_Uomo_Rendez-Vous_Ivory_Eau_de_-removebg-preview.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Valentino Donna",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "valentino"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/valentino-donna-new.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Valentino Rendez-Vous Gold Donna",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "valentino"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/Valentino_Born_in_Roma_Rendez-Vous_The_Gold_Donna_Eau_de_Parfum-removebg-preview.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Valentino Donna Born In Roma Intense 30ml",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "valentino"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/Valentino_Donna_Born_In_Roma_Intense_1_0_Oz___30_Ml_Eau_De_Parfum_Spray_For_Women-removebg-preview.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Valentino Uomo Born In Roma Intense",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "valentino"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/best-seller/valentino-uomo-born-in-roma-intense.webp",
+      "images/site-assets/valentino-uomo-born-in-roma-extradose-for-men.webp"
+    ],
+    "details": {
+      "type": "Sweet / Amber / Warm",
+      "longevity": "High",
+      "sillage": "Moderate to strong",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي دافئ وجذاب يجمع بين الفانيليا والعنبر مع لمسة خشبية تعطيه طابع عصري وجريء.</p>\n            <p><strong>النوع:</strong> Sweet – Amber – Warm</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط إلى قوي</p>\n            <p><strong>الاستخدام:</strong> سهرات – ديت – شتاء</p>\n            <p><strong>اللي يميزه:</strong><br>شبابي وجذاب جدًا</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Valentino Donna Born in Roma",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "valentino"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/valentino-2.webp",
+      "images/site-assets/valentino-donna-born-in-roma.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Jasmine / Woody",
+      "longevity": "8-10h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي راقي جدًا، يجمع بين الفخامة والنعومة.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - ياسمين - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>Elegant - attractive.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "Afnan 9pm Night Out",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "afnan"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/9pm_Night_Out_Perfume_100ml_Extrait_de_Parfum_Afnan____eBay_UK-removebg-preview.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Laverne Sense Tassel Edition",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "laverne"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/new-arrivals/Sense_perfume_and_powder_only_-_سينس_عطر_سينس_و_الباودر_-_3_Ml_perfume_only-removebg-preview.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page",
+      "home"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "Laverne Sense",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "laverne"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/georgina-sense-perfume-by-laverne-75ml-perfume-powder-pack-perfume-bag-ebay.webp",
+      "images/site-assets/sense-laverne.webp"
+    ],
+    "details": {
+      "type": "Floral / Vanilla / Soft",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر ناعم وأنثوي، مناسب للاستخدام اليومي.</p>\n          <p><strong>النوتس:</strong><br>زهور - فانيليا</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - يومي.</p>\n        "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "Givenchy L'Interdit Eau de Parfum Rouge",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "givenchy"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/media-file.webp",
+      "images/brands/givenshyy-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "Givenchy Gentleman Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "givenchy"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/givenchy-gentleman-parfum.webp",
+      "images/brands/givenshyy-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Gentleman Boisee EDP Spray",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "givenchy"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/gentleman-boisee-100ml-edp-spray-for-men-by-givenchy.webp",
+      "images/brands/givenshyy-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Givenchy L'Interdit Eau de Toilette",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "givenchy"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/givenchy-irresistible-eau-de-parfum-80ml-lookfantastic.webp",
+      "images/brands/givenshyy-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Givenchy Irresistible Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "givenchy"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/givenchy-irresistible-eau-de-parfum-80ml-lookfantastic.webp",
+      "images/brands/givenshyy-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Versace Dylan Turquoise Pour Femme",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/versace-dylan-turquoise-pour-femme-3-4-oz-eau-de-toilette-spray.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Versace Pour Homme Oud Noir",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/versace-oud-revealed.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Versace Dylan Purple Pour Femme",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/versace-dylan-purple-pour-femme-eau-de-parfum-perfume-feminino-100ml.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 115,
+    "name": "Versace Yellow Diamond Eau de Toilette",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/monthly-supply-of-versace-bright-crystal-for-just.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 116,
+    "name": "Versace Eros Flame",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/perfume-versace.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ],
+    "hidden": "duplicate of 148 (Versace Eros Flame)"
+  },
+  {
+    "id": 117,
+    "name": "Versace Crystal Noir Eau de Toilette",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/versace-crystal-noir-eau-de-toilette-no-color.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 118,
+    "name": "Versace Eros Eau de Toilette 200ml",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/versace-eros-eau-de-toilette-200ml.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "Versace Eros Energy For Men Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/versace-eros-energy-for-men-eau-de-parfum-1-7oz.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "Versace Pour Femme Dylan Blue",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/versace-pour-femme-dylan-blue-by-versace-for-women-eau-de-parfum-100ml.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "Versace Bright Crystal",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/monthly-supply-of-versace-bright-crystal-for-just.webp",
+      "images/brands/versaaatshii-2.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 122,
+    "name": "Tom Ford Ombre Leather",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "tomford"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/tom-ford-ombre-leather-parfum-100ml.webp",
+      "images/site-assets/tom-ford-ombre-leather.webp"
+    ],
+    "details": {
+      "type": "Leather / Amber / Patchouli",
+      "longevity": "8-10h",
+      "sillage": "Moderate to high",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر جلدي قوي وجريء، بيديك إحساس بالفخامة والغموض، ومثالي للشخصية الواثقة اللي بتحب تبان مختلفة ومميزة.</p>\n      <p><strong>النوع:</strong> رجالي / يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Cardamom - Leather - Amber - Patchouli</p>\n      <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n      <p><strong>الفوحان:</strong> من متوسط إلى عالي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - خروجات ليلية - جو شتوي.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "Tom Ford Tobacco Vanille",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "tomford"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/tom-ford-private-blend-tobacco-vanille-eau-de-parfum-spray-nordstrom.webp",
+      "images/site-assets/tom-ford-tobacco-vanille.webp",
+      "images/site-assets/tom-ford-tobacco-vanille-2.webp"
+    ],
+    "details": {
+      "type": "Tobacco / Vanilla / Spicy",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "5.0",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر فاخر جدًا يمزج بين التبغ والفانيليا في تركيبة غنية ودافئة تعكس الفخامة والتميز.</p>\n            <p><strong>النوع:</strong> Tobacco – Vanilla – Spicy</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> شتاء – مناسبات</p>\n            <p><strong>اللي يميزه:</strong><br>عطر High Class تقيل وجذاب</p>\n          "
+    },
+    "foundIn": [
+      "brand page",
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "Tom Ford Black Orchid",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "tomford"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/tom-ford-black-orchid-edp-for-women-created-by.webp",
+      "images/site-assets/tom-ford-black-orchid-notes.webp"
+    ],
+    "details": {
+      "type": "Dark Floral / Vanilla / Incense",
+      "longevity": "9-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر غامض وجذاب جدًا، مزيج من الزهور الداكنة والشوكولاتة بيدي طابع أنثوي قوي وفخم.</p>\n      <p><strong>النوع:</strong> حريمي وينفع يونيسكس</p>\n      <p><strong>النوتس:</strong><br>Black Truffle - Ylang-Ylang - Black Orchid - Vanilla - Patchouli - Incense</p>\n      <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n      <p><strong>الفوحان:</strong> عالي.</p>\n      <p><strong>الاستخدام:</strong> سهرات - مناسبات - عطر لافت للنظر.</p>\n    "
+    },
+    "foundIn": [
+      "brand page",
+      "unisex page"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "Tom Ford Noir",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "tomford"
+    ],
+    "lists": [],
+    "images": [
+      "images/men/noir-eau-de-parfum-100ml.webp",
+      "images/site-assets/tom-ford-noir-pour-femme.webp"
+    ],
+    "details": {
+      "type": "Spicy / Amber / Vanilla",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n      <p><strong>الوصف:</strong><br>عطر شرقي متوازن بين التوابل والدفء، بيديك إحساس بالأناقة الكلاسيك والرقي.</p>\n      <p><strong>النوع:</strong> رجالي</p>\n      <p><strong>النوتس:</strong><br>Bergamot - Pink Pepper - Nutmeg - Floral Notes - Amber - Vanilla</p>\n      <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n      <p><strong>الفوحان:</strong> متوسط.</p>\n      <p><strong>الاستخدام:</strong> يومي - شغل - مواعيد رسمية.</p>\n    "
+    },
+    "foundIn": [
+      "brand page"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "Khamrah Waha",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [
+      "best-seller",
+      "best-seller-hero",
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/خمره_واحه-removebg-preview.webp",
+      "images/site-assets/خمره واحه نوت.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Amber / Dates / Musk",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الريحة:</strong><br>فانيليا + عنبر + تمر + مسك<br>نسخة أكثر رقة ونعومة من عائلة خُمرة، بحلاوة شرقية دافئة.</p>\n            <p><strong>الإحساس:</strong><br>فخم وناعم في نفس الوقت، إحساس واحة دافئة وسط أجواء شرقية غنية.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – مناسبات – خريفي وشتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا.</p>\n            <p><strong>الفوحان:</strong> قوي وبيسيب أثر واضح لساعات طويلة.</p>\n            <p><strong>اللي يميزه:</strong><br>توازن مثالي بين الحلاوة والدفء، اختيار مثالي لمحبي عائلة خُمرة اللي عايزين نفحة مختلفة وأرقى.</p>\n          "
+    },
+    "foundIn": [
+      "home"
+    ]
+  },
+  {
+    "id": 127,
+    "name": "Ibraq Tobacco Collection",
+    "price": 1850,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "best-seller",
+      "best-seller-hero",
+      "new-arrivals"
+    ],
+    "images": [
+      "images/site-assets/ibraqtobbacocollection-removebg-preview.webp",
+      "images/site-assets/توباكو_كوليكشن-removebg-preview.webp"
+    ],
+    "details": {
+      "type": "Tobacco / Spices / Amber / Oud",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الريحة:</strong><br>تبغ + توابل دافئة + عنبر + لمسة عود<br>ريحة شرقية غنية بطابع رجالي فخم.</p>\n            <p><strong>الإحساس:</strong><br>قوي وجذاب، إحساس بالثقة والفخامة من أول بخة.</p>\n            <p><strong>الاستخدام:</strong><br>سهر – مناسبات رسمية – شتوي.</p>\n            <p><strong>الثبات:</strong> عالي جدًا.</p>\n            <p><strong>الفوحان:</strong> قوي جدًا وبيسيب بصمة مميزة.</p>\n            <p><strong>اللي يميزه:</strong><br>علبة كوليكشن فاخرة وريحة تبغ دافئة تناسب الشخصية القوية والواثقة.</p>\n          "
+    },
+    "foundIn": [
+      "home"
+    ]
+  },
+  {
+    "id": 128,
+    "name": "Qissa Imperial Valley 200ml",
+    "price": 850,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "gissah"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/gissah-imperial-valley-perfume-premium-edp-200ml-pewangi-arab.webp",
+      "images/site-assets/imp-valley.webp"
+    ],
+    "details": {
+      "type": "Floral / Woody / Sweet",
+      "longevity": "High",
+      "sillage": "Moderate to strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر فاخر يونيسكس يجمع بين النعومة والفخامة في مزيج متوازن من الروائح الزهرية والخشبية مع لمسة حلوة خفيفة، مناسب لكل الأذواق.</p>\n            <p><strong>النوع:</strong> Floral – Woody – Sweet</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط إلى قوي</p>\n            <p><strong>الاستخدام:</strong> يومي – مناسبات</p>\n            <p><strong>اللي يميزه:</strong><br>حجم كبير + قيمة مقابل السعر</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 129,
+    "name": "Imagination",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "louisvuitton"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/products-by-louis-vuitton-imagination.webp",
+      "images/site-assets/imagination-notes.webp"
+    ],
+    "details": {
+      "type": "Fresh / Citrus / Clean",
+      "longevity": "Medium",
+      "sillage": "Moderate",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر منعش فاخر يجمع بين الحمضيات والروائح النظيفة مع لمسة شاي وأخشاب خفيفة، يعطي إحساس بالنظافة والرقي طوال اليوم.</p>\n            <p><strong>النوع:</strong> Fresh – Citrus – Clean</p>\n            <p><strong>الثبات:</strong> متوسط</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – صيف – شغل</p>\n            <p><strong>اللي يميزه:</strong><br>نظافة وفخامة في نفس الوقت</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 130,
+    "name": "Spicebomb Extreme",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "viktorrolf"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/spicebomb-extreme-eau-de-parfum-90-ml.webp",
+      "images/site-assets/viktor-rolf-spicebomb-extreme-eau-de-parfum-woody-spicy-cologne-for-men-with-notes-of-amber-vanilla-3-fl-oz.webp"
+    ],
+    "details": {
+      "type": "Spicy / Warm / Sweet",
+      "longevity": "Very high",
+      "sillage": "Strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر رجالي قوي يجمع بين التوابل الدافئة والفانيليا في مزيج جذاب يعكس القوة والرجولة.</p>\n            <p><strong>النوع:</strong> Spicy – Warm – Sweet</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي</p>\n            <p><strong>الاستخدام:</strong> شتاء – سهرات</p>\n            <p><strong>اللي يميزه:</strong><br>واحد من أقوى العطور الرجالي</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 131,
+    "name": "Baccarat Rouge Master Box Original",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "fragranceworld"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/amazon-com-fragrance-world-barakkat-rouge-540.webp",
+      "images/site-assets/maison-francis-kurkdjian-baccarat-rouge-540-extrait-de-parfum.webp",
+      "images/site-assets/baccarat-rouge-master-box-2.webp"
+    ],
+    "details": {
+      "type": "Amber / Woody / Sweet",
+      "longevity": "Very high",
+      "sillage": "Very strong",
+      "rating": "5.0",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>بوكس فاخر من عطر باكارات روج الشهير، يجمع بين الفخامة والجاذبية في رائحة مميزة من العنبر والأخشاب بلمسة حلوة راقية.</p>\n            <p><strong>النوع:</strong> Amber – Woody – Sweet</p>\n            <p><strong>الثبات:</strong> عالي جدًا</p>\n            <p><strong>الفوحان:</strong> قوي جدًا</p>\n            <p><strong>الاستخدام:</strong> مناسبات – هدايا</p>\n            <p><strong>اللي يميزه:</strong><br>أفخم اختيار ممكن تقدمه كهدية</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ],
+    "note": "الصورة الأساسية Barakkat Rouge 540 من Fragrance World"
+  },
+  {
+    "id": 132,
+    "name": "Burberry Her Box",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "burberry"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/burberry-her-eau-de-parfum-edp-3-3-oz-in-box-sealed.webp",
+      "images/site-assets/ori-burb-erry-her-edp-for-girls-100ml-long-lasting-8-10-hours.webp"
+    ],
+    "details": {
+      "type": "Fruity / Sweet",
+      "longevity": "Medium",
+      "sillage": "Moderate",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>بوكس أنثوي أنيق من بربري يجمع بين الفراولة والتوت في رائحة ناعمة وجذابة، مثالي كهدية مميزة.</p>\n            <p><strong>النوع:</strong> Fruity – Sweet</p>\n            <p><strong>الثبات:</strong> متوسط</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – هدايا</p>\n            <p><strong>اللي يميزه:</strong><br>بناتي جدًا وشيك</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 133,
+    "name": "Si Red (Armani Si)",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "armani"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/si-passione-eau-de-parfum.webp",
+      "images/site-assets/giorgio-armani-si-passione.webp"
+    ],
+    "details": {
+      "type": "Fruity / Floral / Sweet",
+      "longevity": "Medium to high",
+      "sillage": "Moderate",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر أنثوي راقي يجمع بين الفواكه والورد مع لمسة فانيليا ناعمة تعطي إحساس بالأنوثة والجاذبية.</p>\n            <p><strong>النوع:</strong> Fruity – Floral – Sweet</p>\n            <p><strong>الثبات:</strong> متوسط إلى عالي</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – خروجات</p>\n            <p><strong>اللي يميزه:</strong><br>ناعم وجذاب جدًا</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 134,
+    "name": "Gucci Bloom",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "gucci"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/gucci-gucci-bloom-edp-100ml.webp",
+      "images/site-assets/gucci-bloom-eau-de-toilette.webp"
+    ],
+    "details": {
+      "type": "Floral / White Flowers",
+      "longevity": "Medium",
+      "sillage": "Moderate",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر زهري أنثوي يعكس الطبيعة والجمال، يحتوي على مزيج غني من الزهور البيضاء يمنح إحساس بالنعومة والرقي.</p>\n            <p><strong>النوع:</strong> Floral – White Flowers</p>\n            <p><strong>الثبات:</strong> متوسط</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – صيف</p>\n            <p><strong>اللي يميزه:</strong><br>أنثوي ناعم وشيك جدًا</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 135,
+    "name": "Prada Paradoxe Intense",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "prada"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/best-seller/prada-paradoxe-intense-eau-de-parfum-spray-3-oz.webp",
+      "images/site-assets/prada-paradoxe-prada.webp"
+    ],
+    "details": {
+      "type": "Floral / Vanilla / Sweet",
+      "longevity": "High",
+      "sillage": "Moderate",
+      "rating": "4.8",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر أنثوي فاخر يجمع بين الزهور البيضاء والفانيليا في مزيج ناعم وقوي في نفس الوقت يعكس الأنوثة والجاذبية.</p>\n            <p><strong>النوع:</strong> Floral – Vanilla – Sweet</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط</p>\n            <p><strong>الاستخدام:</strong> يومي – خروجات – مناسبات</p>\n            <p><strong>اللي يميزه:</strong><br>أنثوي شيك وناعم</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 136,
+    "name": "Bleu de Chanel Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "chanel"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/best-seller/bleu-de-chanel-eau-de-parfum-spray-3-4-oz.webp",
+      "images/site-assets/chanel-bleu-de-chanel-eau-de-parfum.webp"
+    ],
+    "details": {
+      "type": "Fresh / Woody / Incense",
+      "longevity": "High",
+      "sillage": "Moderate to strong",
+      "rating": "4.9",
+      "detailsHtml": "\n            <p><strong>الوصف:</strong><br>عطر راقي يجمع بين الانتعاش والأناقة في مزيج من الحمضيات والأخشاب مع لمسة بخور خفيفة تعطيه طابع فخم.</p>\n            <p><strong>النوع:</strong> Fresh – Woody – Incense</p>\n            <p><strong>الثبات:</strong> عالي</p>\n            <p><strong>الفوحان:</strong> متوسط إلى قوي</p>\n            <p><strong>الاستخدام:</strong> يومي – رسمي – مقابلات</p>\n            <p><strong>اللي يميزه:</strong><br>كلاسيك شيك لأي وقت</p>\n          "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 137,
+    "name": "Diamond Pink Score 200ml",
+    "price": 1050,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [
+      "best-seller"
+    ],
+    "images": [
+      "images/site-assets/diamond-pink-score-main.webp",
+      "images/site-assets/diamond-pink-score-alt.webp"
+    ],
+    "details": {
+      "type": "Citrus / Floral / Amber",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.7",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شيك وفخم بلمسة كلاسيك راقية، مناسب للي يحب الستايل النضيف والرسمي.</p>\n          <p><strong>النوع:</strong> يونيسكس.</p>\n          <p><strong>المقدمة:</strong><br>حمضيات - فلفل وردي</p>\n          <p><strong>القلب:</strong><br>ورد - ياسمين</p>\n          <p><strong>القاعدة:</strong><br>مسك - عنبر</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>مناسبات - خروجات رسمية.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ],
+    "note": "الصور مكتوب عليها Pink Diamond Sakura، واللي هو منتج 79 بسعر 850",
+    "hidden": "photos are of 79 (Pink Diamond Sakura)"
+  },
+  {
+    "id": 138,
+    "name": "Pink Queen Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [
+      "new-arrivals"
+    ],
+    "images": [
+      "images/assaf/138.webp"
+    ],
+    "details": null,
+    "foundIn": [
+      "home"
+    ],
+    "imageSource": "emaratiscents.com"
+  },
+  {
+    "id": 139,
+    "name": "Wild Cold 200ml",
+    "price": 1050,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "assaf"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/wild-cold.webp",
+      "images/site-assets/wild-colt-alt-2.webp"
+    ],
+    "details": {
+      "type": "Leather / Oud / Smoky",
+      "longevity": "9-12h",
+      "sillage": "Very strong",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر جريء وقوي جدًا، فيه لمسة جلد وعود تخليه ملفت ومناسب للشخصية القوية.</p>\n          <p><strong>النوع:</strong> للجنسين ويميل رجالي.</p>\n          <p><strong>الطابع:</strong> جلد - عود - سموكي</p>\n          <p><strong>النوتس:</strong><br>توابل - جلد - عود - عنبر - دخان</p>\n          <p><strong>الثبات:</strong> من 9 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>مناسب:</strong><br>سهرات - خروجات ليل - شخصية جريئة.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ],
+    "note": "الزجاجة مكتوب عليها Wild Colt من Assaf، وفيه منتج 89 بنفس الاسم بسعر 1400",
+    "hidden": "same bottle as 89 (Assaf Wild Colt, 1400)"
+  },
+  {
+    "id": 140,
+    "name": "One & Only 200ml",
+    "price": 850,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "gissah"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/one-and-only-main-2.webp",
+      "images/site-assets/one-and-only-notes-2.webp"
+    ],
+    "details": {
+      "type": "Sweet / Musk / Soft",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر ناعم وجذاب، بسيط لكنه أنيق جدًا ويخلي اللي حواليك يحسوا بيك بدون مبالغة.</p>\n          <p><strong>النوع:</strong> للجنسين.</p>\n          <p><strong>الطابع:</strong> سويت - مسك - ناعم</p>\n          <p><strong>النوتس:</strong><br>فواكه خفيفة - زهور - مسك - فانيليا</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>يومي - جامعة - شغل.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 141,
+    "name": "La Luna 200ml",
+    "price": 850,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "gissah"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/la-luna-main-2.webp",
+      "images/site-assets/la-luna-notes-2.webp"
+    ],
+    "details": {
+      "type": "Floral / Sweet / Romantic",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي ساحر، مزيج بين الحلاوة والزهور بإحساس رومانسي هادي.</p>\n          <p><strong>النوع:</strong> حريمي.</p>\n          <p><strong>الطابع:</strong> فلورال - سويت - رومانسي</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>خروجات - ديت - مناسبات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 142,
+    "name": "Issey Miyake",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "isseymiyake"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/issey-miyake-main-2.webp",
+      "images/site-assets/issey-miyake-notes-2.webp"
+    ],
+    "details": {
+      "type": "Fresh / Watery / Clean",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فريش ونظيف جدًا، إحساسه زي نسمة هوا منعشة، مناسب للصيف والحر.</p>\n          <p><strong>النوع:</strong> رجالي.</p>\n          <p><strong>الطابع:</strong> فريش - مائي - نظيف</p>\n          <p><strong>النوتس:</strong><br>حمضيات - مائي - زهور - خشب خفيف</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>مناسب:</strong><br>صيف - يومي - جامعة.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 143,
+    "name": "Spanish Tobacco",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "rarescents"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/spanish-tobacco-main-2.webp"
+    ],
+    "details": {
+      "type": "Tobacco / Sweet / Warm",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر تبغ حلو ودافئ، مزيج بين الفانيليا والتبغ بشكل جذاب وفخم.</p>\n          <p><strong>النوع:</strong> للجنسين.</p>\n          <p><strong>الطابع:</strong> تبغ - سويت - دافئ</p>\n          <p><strong>النوتس:</strong><br>توابل - تبغ - فانيليا - عنبر</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>مناسب:</strong><br>شتاء - سهرات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 144,
+    "name": "Khamrah 40ml",
+    "price": 450,
+    "currency": "EGP",
+    "category": "unisex",
+    "brands": [
+      "lattafa"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/khamrah-40ml-main-2.webp",
+      "images/site-assets/khamrah-40ml-notes-2.webp"
+    ],
+    "details": {
+      "type": "Sweet / Spicy / Oriental",
+      "longevity": "10-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شرقي دافئ جدًا، مزيج بين القرفة والتمر والفانيليا يدي إحساس فاخر ومميز.</p>\n          <p><strong>النوع:</strong> للجنسين.</p>\n          <p><strong>الطابع:</strong> سويت - سبايسي - شرقي</p>\n          <p><strong>النوتس:</strong><br>قرفة - تمر - سويت - فانيليا - عنبر</p>\n          <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>مناسب:</strong><br>شتاء - سهرات - مناسبات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "unisex page",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 145,
+    "name": "Acqua di Giò Eau de Toilette",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "armani"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/acqua-di-gio-homme-eau-de-toilette-50ml.webp"
+    ],
+    "details": {
+      "type": "Fresh / Citrus / Watery",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر رجالي منعش جدًا مستوحى من البحر والطبيعة، مناسب للاستخدام اليومي وخصوصًا في الصيف.</p>\n          <p><strong>النوتس:</strong><br>ليمون - برجموت - ياسمين - نوتس مائية - مسك - خشب</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>نضيف - فريش - مريح جدًا.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 146,
+    "name": "Hugo Boss Bottled Elixir",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "hugoboss"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/hugo-boss-bottled-elixir-white.webp",
+      "images/site-assets/hugo-boss-bottled-elixir-notes.webp"
+    ],
+    "details": {
+      "type": "Incense / Patchouli / Woody",
+      "longevity": "10-12h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فاخر وقوي من Boss، بيعكس الرجولة والثقة، مناسب للشتا والمناسبات الرسمية.</p>\n          <p><strong>النوتس:</strong><br>بخور - كارداموم - باتشولي - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 10 إلى 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>فخم - تقيل - برفان VIP.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 147,
+    "name": "Versace Eros Eau de Toilette",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/versace-eros-eau-de-toilette-200ml.webp",
+      "images/site-assets/versace-eros-for-men-3-4-oz-eau-de-toilette-spray.webp"
+    ],
+    "details": {
+      "type": "Mint / Vanilla / Woody",
+      "longevity": "7-9h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر رجالي جذاب وشبابي جدًا، مثالي للديتات والخروجات والسهر.</p>\n          <p><strong>النوتس:</strong><br>نعناع - ليمون - تفاح - تونكا - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>ملفت جدًا - مغري - محبوب من البنات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ],
+    "note": "نفس صورة المنتج 118 (200ml) بسعر مختلف",
+    "hidden": "duplicate of 118 (Versace Eros EDT)"
+  },
+  {
+    "id": 148,
+    "name": "Versace Eros Flame",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "versace"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/versace-versace-eros-flame-for-men-eau-de-parfume.webp",
+      "images/site-assets/versace-eros-flame.webp"
+    ],
+    "details": {
+      "type": "Warm / Spicy / Vanilla",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>نسخة أدفى وأقوى من Eros، فيها طابع حار وجذاب جدًا.</p>\n          <p><strong>النوتس:</strong><br>ليمون - فلفل - ورد - بهارات - فانيليا - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>حار - جذاب - مناسب للشتا.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 149,
+    "name": "Dolce & Gabbana The One Eau de Parfum",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "men",
+    "brands": [
+      "dolcegabbana"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/dolce-gabbana-the-one-for-eau-de-parfum-5-oz-no-color.webp",
+      "images/site-assets/s-cak-bir-karizman-n-imzas-dolce-gabbana-the-one-for-men.webp"
+    ],
+    "details": {
+      "type": "Tobacco / Amber / Spicy",
+      "longevity": "6-8h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر رجالي كلاسيكي فاخر، مناسب للرجال اللي بتحب الأناقة والرقي.</p>\n          <p><strong>النوتس:</strong><br>جريب فروت - كزبرة - زنجبيل - هيل - تبغ - عنبر</p>\n          <p><strong>الثبات:</strong> من 6 إلى 8 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>شيك جدًا - هادي - مناسب للبدل والمناسبات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 150,
+    "name": "Hudson Valley Perfume",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "gissah"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/hudson-valley-by-gissah-fragrances-200ml-spray-free-express-shipping-original.webp",
+      "images/site-assets/hudson.webp"
+    ],
+    "details": {
+      "type": "Fruity / Floral / Woody",
+      "longevity": "8-10h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر فاخر وهادئ بلمسة نظيفة وراقية، مناسب للي عايز يبقى مختلف ومميز.</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - خشب</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>Elegant - مختلف.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 151,
+    "name": "Baccarat Rouge 540 40ml",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "mfk"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/baccarat-rouge-540-extrait-de-parfum-spray-70ml.webp",
+      "images/site-assets/baccarat-rouge-master-box-2.webp"
+    ],
+    "details": {
+      "type": "Saffron / Amber / Sweet",
+      "longevity": "12h+",
+      "sillage": "Very high",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>واحد من أفخم العطور في العالم، ريحته مميزة جدًا ومش شبه أي حاجة.</p>\n          <p><strong>النوتس:</strong><br>زعفران - ياسمين - عنبر - سكر</p>\n          <p><strong>الثبات:</strong> أكثر من 12 ساعة.</p>\n          <p><strong>الفوحان:</strong> عالي جدًا.</p>\n          <p><strong>اللي يميزه:</strong><br>Luxury - ملفت جدًا.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 152,
+    "name": "Amira Al Arab",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "asdaaf"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/amirat-al-arab.webp"
+    ],
+    "details": {
+      "type": "Oriental / Fruity / Vanilla",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر شرقي أنثوي جذاب، مناسب للناس اللي بتحب الريحة التقيلة الفخمة.</p>\n          <p><strong>النوتس:</strong><br>فواكه - ورد - فانيليا</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>شرقي - ملفت.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 153,
+    "name": "Carolina Herrera 212 VIP Rose",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "carolinaherrera"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/carolina-herrera-212-vip-rose-eau-de-parfum-80ml.webp",
+      "images/site-assets/basically-new-carolina-herrera-212-vip-rose-edp.webp"
+    ],
+    "details": {
+      "type": "Champagne / Rose / Musk",
+      "longevity": "7-9h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي فخم مناسب للسهرات والمناسبات.</p>\n          <p><strong>النوتس:</strong><br>شمبانيا - ورد - مسك</p>\n          <p><strong>الثبات:</strong> من 7 إلى 9 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>شيك - حفلات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 154,
+    "name": "Hugo Boss The Scent Elixir For Her",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "hugoboss"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/hugo-boss-boss-the-scent-for-her-elixir-parfum-intense-50ml.webp",
+      "images/site-assets/boss-the-scent-elixir-for-her-hugo-boss-edp.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Amber / Floral",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي قوي وجذاب، مناسب للمساء والجو الراقي.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - عنبر - زهور</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>جذاب - فخم.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 155,
+    "name": "Elie Saab Girl of Now",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "eliesaab"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/girl-of-now-by-elie-saab.webp",
+      "images/site-assets/girl-of-now-notes.webp"
+    ],
+    "details": {
+      "type": "Pistachio / Almond / Vanilla",
+      "longevity": "10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر حلو دافئ وفخم، مناسب للشتا.</p>\n          <p><strong>النوتس:</strong><br>فستق - لوز - فانيليا</p>\n          <p><strong>الثبات:</strong> حوالي 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>Gourmand - ملفت.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 156,
+    "name": "Paco Rabanne Olympea",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "pacorabanne"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/paco-rabanne-olympea-solar-eau-de-parfum-intense-spray.webp"
+    ],
+    "details": {
+      "type": "Vanilla / Salty / Floral",
+      "longevity": "8-10h",
+      "sillage": "High",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر قوي وأنثوي جدًا، ملفت ومميز.</p>\n          <p><strong>النوتس:</strong><br>فانيليا - ملح - زهور</p>\n          <p><strong>الثبات:</strong> من 8 إلى 10 ساعات.</p>\n          <p><strong>الفوحان:</strong> عالي.</p>\n          <p><strong>اللي يميزه:</strong><br>مختلف - جذاب.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 157,
+    "name": "Victoria's Secret Bombshell",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "victoriassecret"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/victorias-secret-bombshell-white.webp",
+      "images/site-assets/victorias-secret-bombshell-notes.webp"
+    ],
+    "details": {
+      "type": "Fresh / Fruity / Musk",
+      "longevity": "4-6h",
+      "sillage": "Light",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي منعش وشبابي جدًا، مناسب للبنات اللي بتحب الروائح الخفيفة والنضيفة للاستخدام اليومي.</p>\n          <p><strong>النوتس:</strong><br>فواكه حمضية - زهور - مسك خفيف</p>\n          <p><strong>الثبات:</strong> من 4 إلى 6 ساعات.</p>\n          <p><strong>الفوحان:</strong> خفيف.</p>\n          <p><strong>اللي يميزه:</strong><br>نضيف - فريش - مناسب للجامعة والخروجات.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 158,
+    "name": "Victoria's Secret Very Sexy",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "victoriassecret"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/very-sexy-perfume.webp",
+      "images/site-assets/very-sexy-victoria-s-secret.webp"
+    ],
+    "details": {
+      "type": "Fruity / Floral / Vanilla",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي جريء وجذاب، مناسب للسهرات والديتات، بيدي إحساس بالثقة والأنوثة.</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>جذاب - ملفت - سكسي.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  },
+  {
+    "id": 159,
+    "name": "Victoria's Secret Noir Tease",
+    "price": 1000,
+    "currency": "EGP",
+    "category": "women",
+    "brands": [
+      "victoriassecret"
+    ],
+    "lists": [],
+    "images": [
+      "images/site-assets/victorias-secret-noir-tease-white.webp",
+      "images/site-assets/victorias-secret-noir-tease-notes.webp"
+    ],
+    "details": {
+      "type": "Warm / Vanilla / Musk",
+      "longevity": "5-7h",
+      "sillage": "Moderate",
+      "rating": "4.0",
+      "detailsHtml": "\n          <p><strong>الوصف:</strong><br>عطر أنثوي دافئ ومغري، مناسب للمساء والمناسبات الخاصة.</p>\n          <p><strong>النوتس:</strong><br>فواكه - زهور - فانيليا - مسك</p>\n          <p><strong>الثبات:</strong> من 5 إلى 7 ساعات.</p>\n          <p><strong>الفوحان:</strong> متوسط.</p>\n          <p><strong>اللي يميزه:</strong><br>ناعم - سكسي - مناسب لليل.</p>\n        "
+    },
+    "foundIn": [
+      "home",
+      "men/women/all pages"
+    ]
+  }
+]
