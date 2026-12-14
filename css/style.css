@@ -1756,3 +1756,10 @@ body { font-family: var(--sans); font-weight: 400; }
   .announce svg { width: 14px; height: 14px; }
 }
 @media (max-width: 380px) { .announce__track p span { font-size: 9px; letter-spacing: .04em; } }
+
+/* v70 size buttons use the add-to-cart wine */
+.size { color: var(--wine); border-color: rgb(54 10 27 / .3); }
+.size::before { background: radial-gradient(circle at 30% 25%, #5a1830, var(--wine) 65%); }
+.size.is-on { border-color: var(--wine); box-shadow: 0 12px 28px -12px rgb(54 10 27 / .8), inset 0 0 0 3px rgb(251 243 239 / .2); }
+.size:not(:disabled):hover { box-shadow: 0 10px 24px -10px rgb(54 10 27 / .55); }
+.size:disabled { color: rgb(54 10 27 / .35); background: rgb(54 10 27 / .03); }

@@ -1,4 +1,4 @@
-import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit } from "./shop.js?v=69";
+import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit } from "./shop.js?v=70";
 
 // ---------- content ----------
 const arrivals = products.filter((p) => p.isNew);
