@@ -459,7 +459,7 @@ function creditLink() {
 }
 function socialTile(k) {
   const a = el("a", { className: "soc", href: STORE[k], target: "_blank", rel: "noopener noreferrer", ariaLabel: `OVA on ${SOCIAL_NAME[k]}` });
-  a.innerHTML = SOCIAL[k];
+  a.append(el("img", { src: `assets/social/${k}.png?v=1`, alt: "", width: 46, height: 46, decoding: "async" })); // the real marks, as given
   return a;
 }
 function footer() {

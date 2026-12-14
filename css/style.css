@@ -1726,3 +1726,5 @@ body { font-family: var(--sans); font-weight: 400; }
 .reviews > *:not(.silk-line) { position: relative; z-index: 1; }
 .rise { will-change: transform; transform-origin: 50% 0; }
 .foot__inner { background: linear-gradient(160deg, rgb(255 255 255 / .6), rgb(255 255 255 / .42)); } .foot__bar, .foot__bar p { color: var(--wine); }
+
+.soc img { width: 46px; height: 46px; display: block; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .18)); }
