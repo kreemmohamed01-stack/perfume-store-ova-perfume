@@ -11,7 +11,8 @@ export const phone = matchMedia("(max-width: 700px)").matches;
 export const money = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
 export const photo = (p) => p.image || `assets/products/${p.id}.webp?v=9`;
 export const thumb = (p) => p.image || `assets/thumbs/${p.id}.webp?v=9`;
-import { salePct, finalPrice, offerTotals } from "./pricing.js?v=1";
+import { salePct, finalPrice, offerTotals, SHIPPING } from "./pricing.js?v=2";
+export { SHIPPING };
 
 // the live catalog from the dashboard (cached at the edge for a minute); the static copy if the server is unreachable
 async function loadStore() {
@@ -209,12 +210,13 @@ export const cart = (() => {
   const tools = el("div", { className: "cart__tools" });
   const recs = el("div", { className: "cart__recs" }, el("h4", { textContent: "You may also like" }), el("ul"));
   const freeLine = el("div", { className: "cart__row cart__row--free" }, el("span", { textContent: `${offerName()} free` }), el("span"));
-  const subtotal = el("div", { className: "cart__row cart__row--total" }, el("h3", { textContent: "Subtotal" }), el("span"));
+  const shipLine = el("div", { className: "cart__row cart__row--ship" }, el("span", { textContent: "Delivery, any governorate" }), el("span", { textContent: money(SHIPPING) }));
+  const subtotal = el("div", { className: "cart__row cart__row--total" }, el("h3", { textContent: "Total" }), el("span"));
   const toast = el("p", { className: "cart__toast", role: "status" });
   const checkout = el("button", { className: "cart__btn cart__btn--accent", type: "button", textContent: "Check out" });
   const view = el("button", { className: "cart__btn", type: "button", textContent: "View cart" });
-  const bottom = el("div", { className: "cart__bottom" }, freeLine, subtotal,
-    el("p", { className: "cart__tax", textContent: "Taxes and shipping calculated at checkout" }), view, checkout, toast);
+  const bottom = el("div", { className: "cart__bottom" }, freeLine, shipLine, subtotal,
+    el("p", { className: "cart__tax", textContent: `Delivery ${money(SHIPPING)} to every governorate` }), view, checkout, toast);
   const scroll = el("div", { className: "cart__scroll" }, offer, list, empty, tools, recs);
   drawer.append(el("div", { className: "cart__panel" },
     el("div", { className: "cart__head" }, el("h3", { textContent: "Your cart" }), close), scroll, bottom));
@@ -297,7 +299,8 @@ export const cart = (() => {
     if (!offerOn) offer.hidden = true;
     freeLine.hidden = !t.free;
     $("span:last-child", freeLine).textContent = `- ${money(t.free)}`;
-    $("span", subtotal).replaceChildren(...(t.free ? [el("s", { textContent: money(t.gross) }), " "] : []), money(t.total));
+    $("span", subtotal).replaceChildren(...(t.free ? [el("s", { textContent: money(t.gross) }), " "] : []), money(t.total + (state.lines.length ? SHIPPING : 0)));
+    shipLine.hidden = !state.lines.length;
     noteField.value = state.note;
     $("input", giftField).checked = state.gift;
     codeField.value = state.code;

@@ -3,7 +3,7 @@
 import { createHmac, scryptSync, timingSafeEqual, randomBytes } from "node:crypto";
 import { q, ensure } from "./_lib/db.js";
 import webpush from "web-push";
-import { salePct, finalPrice, offerTotals, couponOff } from "../js/pricing.js";
+import { salePct, finalPrice, offerTotals, couponOff, SHIPPING } from "../js/pricing.js";
 
 // ---------- small http helpers ----------
 const send = (res, status, data, headers = {}) => {
@@ -106,7 +106,7 @@ async function priceOrder(items, code) {
     if (coupon && (coupon.expires && new Date(coupon.expires) < new Date(new Date().toDateString()) || coupon.max_uses != null && coupon.uses >= coupon.max_uses)) coupon = null;
     off = couponOff(coupon, t.total);
   }
-  return { lines, problems, totals: { gross: t.gross, gift: t.free, coupon: off, total: t.total - off }, coupon: off ? coupon.code : null, offer: set.offer };
+  return { lines, problems, totals: { gross: t.gross, gift: t.free, coupon: off, shipping: lines.length ? SHIPPING : 0, total: t.total - off + (lines.length ? SHIPPING : 0) }, coupon: off ? coupon.code : null, offer: set.offer };
 }
 
 // ---------- routes ----------

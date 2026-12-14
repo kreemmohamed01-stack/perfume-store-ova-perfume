@@ -8,6 +8,9 @@ export function salePct(product, size, site) {
 }
 export const finalPrice = (price, pct) => Math.round(price * (100 - Math.min(95, Math.max(0, pct))) / 100);
 
+// delivery to any governorate, added once per order
+export const SHIPPING = 80;
+
 // in every group of buy + get bottles, the cheapest `get` are free
 export function offerTotals(units, offer) {
   // units: [{ key, price }]

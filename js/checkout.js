@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice } from "./shop.js?v=76";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING } from "./shop.js?v=77";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";
@@ -35,7 +35,7 @@ for (const input of $$(".upload input")) input.addEventListener("change", async 
 
 // a coupon, checked by the server against the bag
 let coupon = { code: "", off: 0 };
-const grand = () => Math.max(0, cart.totals().total - coupon.off);
+const grand = () => Math.max(0, cart.totals().total - coupon.off) + (cart.lines().length ? SHIPPING : 0);
 function paint() {
   const lines = cart.lines(), t = cart.totals();
   const warn = (l) => (l.stock !== null && l.qty > l.stock ? el("em", { className: "co-warn", textContent: l.stock <= 0 ? "Out of stock: remove it from your bag" : `Only ${l.stock} left: lower the quantity` }) : null);
@@ -140,7 +140,7 @@ async function place() {
     if (!live) {
       // no database yet: the order is kept on this device and sent on WhatsApp, as before
       const t = cart.totals();
-      result = { id: `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`, items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.price })), totals: { gross: t.gross, gift: t.free, coupon: 0, total: t.total } };
+      result = { id: `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`, items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.price })), totals: { gross: t.gross, gift: t.free, coupon: 0, shipping: SHIPPING, total: t.total + SHIPPING } };
     } else {
     const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     result = await r.json();
@@ -164,6 +164,7 @@ async function place() {
     `Subtotal: ${money(t.gross)}`,
     t.gift ? `${offerName()} gift: -${money(t.gift)}` : null,
     t.coupon ? `Coupon ${payload.extras.code}: -${money(t.coupon)}` : null,
+    `Delivery: ${money(t.shipping ?? SHIPPING)}`,
     `*Total: ${money(t.total)}*`,
     "",
     "*Delivery*",
