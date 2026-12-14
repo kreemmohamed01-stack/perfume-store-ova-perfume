@@ -52,7 +52,7 @@ if (root && hero) {
   let W = 0, H = 0, mobile = false, bh = 0, bw = 0;
   const measure = () => {
     W = pin.clientWidth; H = pin.clientHeight; mobile = W < 760;
-    bh = H * (mobile ? .32 : .42); bw = bh * (335 / 587);
+    bh = H * (mobile ? .32 : .42); bw = bh * (600 / 750);
     bottle.style.height = `${bh}px`;
     // the pyramid outline: apex above the top notes, base under the base notes
     const svg = $(".anat__pyr", root);

@@ -121,13 +121,17 @@ function place() {
   const v = (n) => field(n).value.trim();
   const id = `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
   const text = [
-    `New order ${id}`,
+    `*OVA · New order ${id}*`,
+    new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }),
     "",
+    "*Items*",
     ...lines.map((l) => `• ${l.product.name} × ${l.qty} = ${money(l.product.price * l.qty)}`),
     "",
     `Subtotal: ${money(t.gross)}`,
     t.free ? `Buy 2 get 1 gift: -${money(t.free)}` : null,
-    `Total: ${money(t.total)}`,
+    `*Total: ${money(t.total)}*`,
+    "",
+    "*Delivery*",
     "",
     `Name: ${v("name")}`,
     `Phone: +20 ${v("phone")}`,
@@ -154,17 +158,8 @@ function place() {
     extras,
   };
   try { localStorage.setItem("ova-orders", JSON.stringify([...(JSON.parse(localStorage.getItem("ova-orders")) || []), order])); } catch { /* storage full or blocked */ }
-  $("#waOrder").href = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`;
-  $("#modalText").textContent = pre
-    ? `Order ${id}. Send it to us on WhatsApp and attach your transfer screenshot in the chat, then we confirm it.`
-    : `Order ${id}. Send it to us on WhatsApp and we confirm it with you right away.`;
-  $("#modalSum").replaceChildren(
-    el("div", {}, el("span", { textContent: "Items" }), el("b", { textContent: String(t.count) })),
-    t.free ? el("div", {}, el("span", { textContent: "Gift" }), el("b", { textContent: `- ${money(t.free)}` })) : "",
-    el("div", {}, el("span", { textContent: "Total" }), el("b", { textContent: money(t.total) })),
-    el("div", {}, el("span", { textContent: "Payment" }), el("b", { textContent: PAY[form.elements.pay.value] })));
-  $("#modal").hidden = false;
-  $("#waOrder").addEventListener("click", () => { cart.clear(); }, { once: true });
+  // the receipt page takes over: thank-you, full receipt, and the WhatsApp step
+  location.href = `order.html?id=${encodeURIComponent(id)}`;
 }
 
 paint();

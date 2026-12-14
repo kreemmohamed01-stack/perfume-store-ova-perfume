@@ -12,7 +12,7 @@ for (const a of [$(".pdp__brand"), $(".pdp__crumb-brand")]) { a.href = `category
 $(".pdp__crumbs b").textContent = product.name;
 $(".pdp__name").textContent = product.name;
 $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who}`;
-Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp 380w, ${photo(product)} 1100w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
+Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp?v=2 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
 $(".pdp__price").textContent = money(product.price);
 $(".pdp__badge").hidden = !product.isNew;
 

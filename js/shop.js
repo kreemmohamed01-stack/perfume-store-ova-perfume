@@ -9,8 +9,8 @@ export const el = (tag, props = {}, ...kids) => {
 export const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const phone = matchMedia("(max-width: 700px)").matches;
 export const money = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
-export const photo = (p) => `assets/products/${p.id}.webp`;
-export const thumb = (p) => `assets/thumbs/${p.id}.webp`;
+export const photo = (p) => `assets/products/${p.id}.webp?v=2`;
+export const thumb = (p) => `assets/thumbs/${p.id}.webp?v=2`;
 
 const data = await fetch("assets/catalog.json").then((r) => r.json());
 export const { brands, products } = data;
@@ -442,11 +442,12 @@ const STORE = {
   phone: "01099136720", whatsapp: "https://wa.me/201099136720", email: "A.salem8812@gmail.com",
   facebook: "https://www.facebook.com/share/1BQfQ7iagG/", instagram: "https://www.instagram.com/ova_store.11/", tiktok: "https://www.tiktok.com/@ova_store.11",
 };
+// the real brand marks, in their own colours
 const SOCIAL = {
-  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3.1a8.9 8.9 0 0 0-7.7 13.4L3 21l4.6-1.2A8.9 8.9 0 1 0 12 3.1z"/><path fill="currentColor" d="M9.1 7.5c-.2-.4-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.6 4 2.3.9 2.7.7 3.2.7s1.6-.7 1.8-1.3c.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3l-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.1-.3 0-.4.1-.5l.4-.5.3-.4v-.5z"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V8c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2z"/></svg>',
-  tiktok: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.7 5.6a4.4 4.4 0 0 1-1.1-2.9h-3.2v12.6a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.4a6 6 0 0 0-.8-.1 5.9 5.9 0 1 0 5.9 5.9V8.9a7.5 7.5 0 0 0 4.4 1.4V7.1a4.4 4.4 0 0 1-3.3-1.5z"/></svg>',
+  "instagram": "<svg viewBox=\"0 0 48 48\"><defs><radialGradient id=\"igA\" cx=\"30%\" cy=\"107%\" r=\"150%\"><stop offset=\"0\" stop-color=\"#fdf497\"/><stop offset=\".05\" stop-color=\"#fdf497\"/><stop offset=\".45\" stop-color=\"#fd5949\"/><stop offset=\".6\" stop-color=\"#d6249f\"/><stop offset=\".9\" stop-color=\"#285AEB\"/></radialGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#igA)\"/><rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" rx=\"7.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"24\" r=\"6.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><circle cx=\"31.6\" cy=\"16.4\" r=\"1.9\" fill=\"#fff\"/></svg>",
+  "whatsapp": "<svg viewBox=\"0 0 48 48\"><path fill=\"#25D366\" d=\"M24 3a21 21 0 0 0-18 31.8L3 45l10.5-2.8A21 21 0 1 0 24 3z\"/><path fill=\"#fff\" d=\"M34.6 29.7c-.5 1.4-2.7 2.6-3.8 2.7-1 .1-1.9.5-6.5-1.4-5.5-2.2-9-7.8-9.2-8.2-.3-.4-2.2-2.9-2.2-5.5s1.4-3.9 1.9-4.5c.5-.5 1.1-.7 1.4-.7h1c.3 0 .8-.1 1.2.9l1.7 4.1c.1.3.2.7 0 1.1l-.6 1-.9 1c-.3.3-.6.6-.3 1.2.3.5 1.5 2.4 3.2 3.9 2.2 1.9 4 2.5 4.6 2.8.6.3.9.2 1.2-.1l1.8-2.1c.4-.5.8-.4 1.3-.2l4 1.9c.6.3 1 .4 1.1.6.2.3.2 1.5-.3 2.9z\"/></svg>",
+  "facebook": "<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"#1877F2\"/><path fill=\"#fff\" d=\"M26.6 46V30.4h5.1l.8-6h-5.9v-3.8c0-1.7.5-2.9 3-2.9h3.2v-5.4c-.6-.1-2.4-.2-4.6-.2-4.5 0-7.6 2.8-7.6 7.8v4.5h-5.1v6h5.1V46z\"/></svg>",
+  "tiktok": "<svg viewBox=\"0 0 48 48\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"#010101\"/><path fill=\"#25F4EE\" d=\"M30.7 11.5a6.6 6.6 0 0 1-1.6-4.2h-4.6v18.9a4 4 0 1 1-4-4c.4 0 .8.1 1.2.2v-4.7a8.7 8.7 0 0 0-1.2-.1 8.7 8.7 0 1 0 8.7 8.7V17.8a11 11 0 0 0 6.5 2.1v-4.7a6.6 6.6 0 0 1-5-3.7z\" transform=\"translate(-1.2 -1)\"/><path fill=\"#FE2C55\" d=\"M30.7 11.5a6.6 6.6 0 0 1-1.6-4.2h-4.6v18.9a4 4 0 1 1-4-4c.4 0 .8.1 1.2.2v-4.7a8.7 8.7 0 0 0-1.2-.1 8.7 8.7 0 1 0 8.7 8.7V17.8a11 11 0 0 0 6.5 2.1v-4.7a6.6 6.6 0 0 1-5-3.7z\" transform=\"translate(1.2 1)\"/><path fill=\"#fff\" d=\"M30.7 11.5a6.6 6.6 0 0 1-1.6-4.2h-4.6v18.9a4 4 0 1 1-4-4c.4 0 .8.1 1.2.2v-4.7a8.7 8.7 0 0 0-1.2-.1 8.7 8.7 0 1 0 8.7 8.7V17.8a11 11 0 0 0 6.5 2.1v-4.7a6.6 6.6 0 0 1-5-3.7z\"/></svg>"
 };
 const SOCIAL_NAME = { instagram: "Instagram", whatsapp: "WhatsApp", facebook: "Facebook", tiktok: "TikTok" };
 // the real brand marks, cream on a burgundy tile

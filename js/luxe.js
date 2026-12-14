@@ -2,7 +2,7 @@
 import { $, $$, el, money, products, brandOf, cart } from "./shop.js";
 
 // the bottles cut out of their white backdrop, so they float on the page
-const cut = (p) => `assets/cut/${p.id}.webp`;
+const cut = (p) => `assets/cut/${p.id}.webp?v=2`;
 
 // ---------- gift box ----------
 (function giftBox() {
@@ -11,7 +11,10 @@ const cut = (p) => `assets/cut/${p.id}.webp`;
   const slots = $$(".gift__slot", root), list = $(".gift__list", root), box = $(".gift__box", root);
   const sum = $(".gift__sum", root), go = $(".gift__go", root), hint = $(".gift__hint", root);
   let chosen = [], filter = "all";
-  const byPop = [...products].sort((a, b) => (brandOf[b.brand]?.count || 0) - (brandOf[a.brand]?.count || 0) || b.price - a.price);
+  // the best-loved perfumes in the world first, then every other bottle by how much of its house we carry
+  const ICONS = [151, 16, 136, 145, 157, 27, 12, 7, 118, 17, 123, 63, 60, 64, 103, 102, 1, 135, 134, 22, 25, 47, 130, 120, 14, 124, 149, 68, 111, 158, 104, 29, 122, 15, 107, 51, 153, 156, 155];
+  const rank = (p) => { const i = ICONS.indexOf(p.id); return i < 0 ? 999 : i; };
+  const byPop = [...products].sort((a, b) => rank(a) - rank(b) || (brandOf[b.brand]?.count || 0) - (brandOf[a.brand]?.count || 0) || b.price - a.price);
 
   const paint = () => {
     slots.forEach((s, i) => {
