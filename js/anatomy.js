@@ -100,7 +100,7 @@ if (root && hero) {
       camera.position.set(0, 0, 12);
       scene.add(new THREE.HemisphereLight(0xfff6ec, 0x5a1a2a, 1.5));
       const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 4, 6); scene.add(key);
-      const gold = new THREE.DirectionalLight(0xffc98a, 1.3); gold.position.set(-4, -2, 3); scene.add(gold);
+      const gold = new THREE.DirectionalLight(0xffd9e0, 1.3); gold.position.set(-4, -2, 3); scene.add(gold);
       const labels = $(".anat__labels", root);
       const items = [];
       tiers.forEach((t, k) => t.notes.forEach((name, i) => {
