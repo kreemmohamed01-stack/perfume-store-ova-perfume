@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=89";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=90";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -18,9 +18,10 @@ Object.assign($("#photo"), { srcset: product.image ? "" : `assets/thumbs/${produ
 const ml = sizeOf(product).ml;
 const open = new Set((product.sizes || []).map((z) => z.ml));
 let chosen = ml;
+let withBox = false; // packaging choice
 // price, sale and stock follow the chosen size
 function paintSize() {
-  const pr = priceOf(product, chosen), left = stockOf(product, chosen), out = left !== null && left <= 0;
+  const base = priceOf(product, chosen), extra = withBox ? product.boxPrice || 0 : 0, pr = { ...base, now: base.now + extra, was: base.was ? base.was + extra : null }, left = stockOf(product, chosen), out = left !== null && left <= 0;
   $(".pdp__price").replaceChildren(...(pr.was ? [el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) }), el("em", { className: "pdp__off", textContent: `−${pr.pct}%` })] : [money(pr.now)]));
   $(".pdp__price").classList.toggle("is-sale", !!pr.was);
   const st = $(".pdp__stock");
@@ -48,6 +49,14 @@ for (const s of product.pieces ? [...open].sort((a, b) => b - a) : [30, 40, 50, 
   sizeBox.append(b);
 }
 $(".pdp__kind").textContent += ` · ${ml} ml`;
+// packaging: without box by default; with box only where the dashboard switched it on (gift sets always come boxed)
+
+if (product.box && !product.pieces) {
+  const pack = el("div", { className: "pack", role: "radiogroup", ariaLabel: "Packaging" });
+  const opt = (v, t, sub) => { const b = el("button", { type: "button", className: "pack__opt" + (v === withBox ? " is-on" : ""), role: "radio" }, el("b", { textContent: t }), el("small", { textContent: sub })); b.setAttribute("aria-checked", String(v === withBox)); b.addEventListener("click", () => { withBox = v; for (const x of pack.children) { const me = x === b; x.classList.toggle("is-on", me); x.setAttribute("aria-checked", String(me)); } paintSize(); }); return b; };
+  pack.append(opt(false, "Without box", "Bottle only"), opt(true, "With box", product.boxPrice ? `+ ${money(product.boxPrice)}` : "Same price"));
+  sizeBox.after(el("p", { className: "pdp__label", textContent: "Packaging" }), pack);
+}
 // a gift set: no size to choose, just what is inside
 if (product.pieces) { $(".pdp .ribbon") && ($(".pdp .ribbon").textContent = "Gift set"); if (open.size < 2) { sizeBox.hidden = true; $(".pdp__label").hidden = true; } else $(".pdp__label").textContent = "Choose your set"; $(".pdp__offer") && ($(".pdp__offer").hidden = true); $(".pdp__kind").textContent = `Mirror gift set · ${chosen} pieces`; }
 $(".pdp__badge").hidden = !product.isNew;
@@ -140,7 +149,7 @@ for (const b of $$(".pdp__qty .qty__btn")) b.addEventListener("click", () => {
   qty.value = Math.min(max, 20, Math.max(1, want));
 });
 qty.addEventListener("change", () => { const max = stockOf(product, chosen) ?? 20; if (Number(qty.value) > max) { notice(`Only ${max} left of this size`); qty.value = Math.max(1, max); } });
-const addAll = (from) => { const n = Math.max(1, Math.min(20, Number(qty.value) || 1)); for (let i = 0; i < n; i++) if (cart.add(product.id, i === 0 ? from : null, chosen) === false) return false; return true; };
+const addAll = (from) => { const n = Math.max(1, Math.min(20, Number(qty.value) || 1)); for (let i = 0; i < n; i++) if (cart.add(product.id, i === 0 ? from : null, chosen, withBox) === false) return false; return true; };
 $("#add").addEventListener("click", () => addAll($("#photo")));
 $("#buy").addEventListener("click", () => { if (addAll(null) !== false) setTimeout(() => { location.href = "checkout.html"; }, 300); });
 const fav = $(".pdp__fav");

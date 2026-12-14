@@ -45,8 +45,8 @@ export const offerName = (comma = "") => `Buy ${offer.buy}${comma} get ${offer.g
 // a size of a product, its price after any sale, and how many are left (null: not known)
 // the sizes the dashboard has on, as small boxes under the name
 // a gift set's options are counted in pieces, a perfume's in ml
-export const sizeLabel = (p, ml) => (p?.pieces ? `${ml} pieces` : `${ml} ml`);
-export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: "Gift set" })] : []), ...(p.sizes || []).map((z) => el("span", { textContent: sizeLabel(p, z.ml) })));
+export const sizeLabel = (p, ml, box) => (p?.pieces ? `${ml} pieces` : `${ml} ml${p?.box ? (box ? " · With box" : " · Without box") : ""}`);
+export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.pieces ? [el("span", { textContent: "Gift set" })] : []), ...(p.sizes || []).map((z) => el("span", { textContent: p.pieces ? `${z.ml} pieces` : `${z.ml} ml` })));
 export const sizeOf = (p, ml) => p.sizes?.find((z) => z.ml === ml) || p.sizes?.[0] || { ml: 100, price: p.price, stock: null, sale: 0 };
 export function priceOf(p, ml) {
   const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale), now = finalPrice(z.price, pct);
@@ -197,12 +197,16 @@ export const cart = (() => {
   try { state = { ...state, ...JSON.parse(localStorage.getItem("ova-cart")) }; } catch { /* first visit or storage blocked */ }
   state.lines = state.lines.filter((l) => byId[l.id]);
   for (const l of state.lines) l.ml ||= sizeOf(byId[l.id]).ml;
-  const keyOf = (l) => `${l.id}:${l.ml}`;
-  const left = (l) => stockOf(byId[l.id], l.ml); // null when not known
+  for (const l of state.lines) l.box = !!l.box && !!byId[l.id]?.box && !byId[l.id]?.pieces;
+  const keyOf = (l) => `${l.id}:${l.ml}:${l.box ? 1 : 0}`;
+  // stock is per size, shared by the boxed and unboxed lines of that size
+  const others = (l) => state.lines.filter((x) => x !== l && x.id === l.id && x.ml === l.ml).reduce((n, x) => n + x.qty, 0);
+  const left = (l) => { const s = stockOf(byId[l.id], l.ml); return s === null || s === undefined ? null : s - others(l); }; // null when not known
+  const linePrice = (l) => { const pr = priceOf(byId[l.id], l.ml), extra = l.box ? byId[l.id].boxPrice || 0 : 0; return { ...pr, now: pr.now + extra, was: pr.was ? pr.was + extra : null }; };
   const save = () => { try { localStorage.setItem("ova-cart", JSON.stringify(state)); } catch { /* storage blocked */ } };
   const units = () => state.lines.reduce((n, l) => n + l.qty, 0);
   // the offer: in every group of buy + get bottles, the cheapest are free (the same rules the order server uses)
-  const totals = () => offerTotals(state.lines.flatMap((l) => Array(l.qty).fill({ key: keyOf(l), price: priceOf(byId[l.id], l.ml).now, skip: !!byId[l.id]?.pieces })), offer);
+  const totals = () => offerTotals(state.lines.flatMap((l) => Array(l.qty).fill({ key: keyOf(l), price: linePrice(l).now, skip: !!byId[l.id]?.pieces })), offer);
 
   const drawer = el("dialog", { className: "cart", ariaLabel: "Your cart" });
   drawer.setAttribute("data-lenis-prevent", "");
@@ -276,13 +280,13 @@ export const cart = (() => {
     plus.addEventListener("click", () => setQty(line, line.qty + 1));
     const remove = el("button", { className: "cart__remove", type: "button", ariaLabel: `Remove ${p.name}` }, svg("trash"));
     remove.addEventListener("click", () => setQty(line, 0));
-    const pr = priceOf(p, line.ml);
+    const pr = linePrice(line);
     return el("li", { className: "cart__item" },
       el("a", { className: "cart__img", href: `product.html?id=${p.id}` }, el("img", { src: thumb(p), alt: "", loading: "lazy" })),
       el("div", { className: "cart__info" },
         el("a", { className: "cart__title", href: `product.html?id=${p.id}`, textContent: p.name }),
         el("p", { className: "cart__brand", textContent: brandOf[p.brand].title }),
-        el("p", { className: "cart__ml", textContent: p.pieces ? `Gift set · ${line.ml} pieces` : `Size · ${line.ml || mlOf(p)} ml` }),
+        el("p", { className: "cart__ml", textContent: p.pieces ? `Gift set · ${line.ml} pieces` : `Size · ${line.ml || mlOf(p)} ml${p.box ? (line.box ? " · With box" : " · Without box") : ""}` }),
         el("p", { className: "cart__price" }, pr.was ? el("span", { className: "is-sale" }, el("ins", { textContent: money(pr.now) }), " ", el("s", { textContent: money(pr.was) })) : money(pr.now), freeUnits ? el("span", { className: "cart__free", textContent: freeUnits === line.qty ? "Free" : `${freeUnits} free` }) : null),
         out || over ? el("p", { className: "cart__warn", textContent: out ? "Out of stock: remove it to check out" : `Only ${max} left: lower the quantity` }) : max !== null && max <= 3 ? el("p", { className: "cart__left", textContent: `Only ${max} left` }) : null,
         el("div", { className: "cart__actions" }, el("div", { className: "qty" }, minus, input, plus), remove)));
@@ -327,7 +331,7 @@ export const cart = (() => {
   drawer.addEventListener("cancel", (e) => { e.preventDefault(); api.close(); });
 
   const api = {
-    lines: () => state.lines.map((l) => { const pr = priceOf(byId[l.id], l.ml); return { ...l, key: keyOf(l), product: byId[l.id], price: pr.now, was: pr.was, stock: left(l) }; }),
+    lines: () => state.lines.map((l) => { const pr = linePrice(l); return { ...l, key: keyOf(l), product: byId[l.id], price: pr.now, was: pr.was, stock: left(l) }; }),
     // anything out of stock, or more than what is left, stops the checkout
     blocked: () => state.lines.some((l) => { const m = left(l); return m !== null && l.qty > m; }),
     // fresh stock from the server (the catalog can be a minute old)
@@ -355,17 +359,18 @@ export const cart = (() => {
       for (const s of $$(".cart__sheet", drawer)) shut(s);
       setTimeout(() => drawer.close(), 450);
     },
-    add(id, from, ml) {
+    add(id, from, ml, box) {
       ml ||= sizeOf(byId[id]).ml;
-      const line = state.lines.find((l) => l.id === id && l.ml === ml);
-      const max = stockOf(byId[id], ml), have = line?.qty || 0;
+      box = !!box && !!byId[id]?.box && !byId[id]?.pieces;
+      const line = state.lines.find((l) => l.id === id && l.ml === ml && !!l.box === box);
+      const max = stockOf(byId[id], ml), have = state.lines.filter((l) => l.id === id && l.ml === ml).reduce((n, l) => n + l.qty, 0);
       if (max !== null && have + 1 > max) {
         bump();
         notice(max <= 0 ? "Sorry, this size is out of stock" : `Only ${max} left of this size, and ${have === 1 ? "it is" : "they are"} in your bag`);
         return false;
       }
       if (line) line.qty = Math.min(20, line.qty + 1);
-      else state.lines.push({ id, qty: 1, ml });
+      else state.lines.push({ id, qty: 1, ml, box });
       save();
       paint();
       const done = () => bump(); // the cart opens only when the bag is tapped

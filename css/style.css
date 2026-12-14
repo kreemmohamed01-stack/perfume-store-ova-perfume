@@ -1814,3 +1814,11 @@ body { font-family: var(--sans); font-weight: 400; }
 
 /* "Check out" reads as two words */
 .cart__btn { word-spacing: .35em; }
+
+/* with box / without box */
+.pack { display: flex; gap: 10px; margin: 6px 0 18px; }
+.pack__opt { flex: 1; display: grid; gap: 3px; padding: 12px 14px; border: 1px solid rgba(124,15,44,.28); border-radius: 12px; background: #fff; color: #360a1b; text-align: left; cursor: pointer; transition: background .35s, color .35s, border-color .35s, transform .35s; }
+.pack__opt b { font: 600 14px/1.1 var(--sans); letter-spacing: .04em; }
+.pack__opt small { font-size: 11px; opacity: .7; }
+.pack__opt:hover { transform: translateY(-2px); }
+.pack__opt.is-on { background: #360a1b; color: #fff; border-color: #360a1b; }

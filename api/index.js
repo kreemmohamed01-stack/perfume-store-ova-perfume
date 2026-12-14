@@ -71,7 +71,7 @@ async function storeData() {
     return {
       id: p.id, name: p.name, brand: p.brand, gender: p.gender, origin: p.origin, notes: p.notes, pyramid: p.pyramid,
       longevity: p.longevity, sillage: p.sillage, isNew: p.is_new, image: p.image || undefined, media: p.media, sale: p.sale,
-      description: p.description || undefined, price: s[0].price, sizes: s, pieces: p.pieces || undefined, was: p.was || undefined,
+      description: p.description || undefined, price: s[0].price, sizes: s, pieces: p.pieces || undefined, was: p.was || undefined, box: p.box || undefined, boxPrice: p.box_price || 0,
     };
   });
   return {
@@ -85,7 +85,7 @@ async function priceOrder(items, code) {
   const ids = [...new Set(items.map((i) => int(i.id)))];
   if (!ids.length) throw fail(400, "Your bag is empty");
   const [prods, sizes, set] = await Promise.all([
-    q("select id, name, sale, active, pieces from products where id = any($1::int[])", [ids]),
+    q("select id, name, sale, active, pieces, box, box_price from products where id = any($1::int[])", [ids]),
     q("select product_id, ml, price, stock, sale, active from sizes where product_id = any($1::int[])", [ids]),
     settings(),
   ]);
@@ -93,13 +93,15 @@ async function priceOrder(items, code) {
   const lines = [], problems = [];
   for (const it of items) {
     const id = int(it.id), ml = int(it.ml), qty = Math.max(1, Math.min(20, int(it.qty, 1)));
+    const withBox = !!it.box && !!P[id]?.box; // only where the owner switched the box option on
     const p = P[id], s = sizes.find((x) => x.product_id === id && x.ml === ml && x.active);
     if (!p || !p.active || !s) { problems.push({ id, ml, stock: 0, name: p?.name || "A perfume" }); continue; }
-    if (s.stock < qty) problems.push({ id, ml, stock: s.stock, name: p.name });
+    const sameSize = items.filter((x) => int(x.id) === id && int(x.ml) === ml).reduce((n, x) => n + Math.max(1, Math.min(20, int(x.qty, 1))), 0);
+    if (s.stock < sameSize) problems.push({ id, ml, stock: s.stock, name: p.name });
     const pct = salePct(p, s, set.sale);
-    lines.push({ id, ml, qty, name: p.name, price: finalPrice(s.price, pct), was: pct ? s.price : undefined, set: p.pieces ? true : undefined });
+    lines.push({ id, ml, qty, name: p.name, price: finalPrice(s.price, pct) + (withBox ? p.box_price || 0 : 0), was: pct ? s.price + (withBox ? p.box_price || 0 : 0) : undefined, set: p.pieces ? true : undefined, box: withBox || undefined });
   }
-  const t = offerTotals(lines.flatMap((l) => Array(l.qty).fill({ key: `${l.id}:${l.ml}`, price: l.price, skip: !!l.set })), set.offer);
+  const t = offerTotals(lines.flatMap((l) => Array(l.qty).fill({ key: `${l.id}:${l.ml}:${l.box ? 1 : 0}`, price: l.price, skip: !!l.set })), set.offer);
   let coupon = null, off = 0;
   if (code) {
     [coupon] = await q("select * from coupons where upper(code) = upper($1)", [clean(code, 40)]);
@@ -139,7 +141,7 @@ const routes = {
     const priced = await priceOrder(b.items || [], b.extras?.code);
     if (priced.problems.length) return send(res, 409, { error: "Some items are no longer available in that quantity", problems: priced.problems });
     // take the stock; if another order got there first, give back what was taken and stop
-    const want = priced.lines.map((l) => ({ id: l.id, ml: l.ml, qty: l.qty }));
+    const want = Object.values(priced.lines.reduce((a, l) => { const k = `${l.id}:${l.ml}`; (a[k] ||= { id: l.id, ml: l.ml, qty: 0 }).qty += l.qty; return a; }, {}));
     const taken = await q(`update sizes s set stock = s.stock - w.qty from jsonb_to_recordset($1::jsonb) as w(id int, ml int, qty int)
       where s.product_id = w.id and s.ml = w.ml and s.active and s.stock >= w.qty returning s.product_id as id, s.ml, w.qty`, [JSON.stringify(want)]);
     if (taken.length !== want.length) {
@@ -365,13 +367,13 @@ const admin = {
     const media = (Array.isArray(b.media) ? b.media : []).slice(0, 12).map((m) => ({ type: m.type === "video" ? "video" : "image", url: clean(m.url, 400) })).filter((m) => m.url);
     const pyr = b.pyramid && typeof b.pyramid === "object" ? b.pyramid : {};
     const notes = (Array.isArray(b.notes) ? b.notes : []).map((n) => clean(n, 40)).filter(Boolean).slice(0, 8);
-    await q(`insert into products (id, name, brand, gender, origin, notes, pyramid, longevity, sillage, is_new, active, description, image, media, sale, pieces, was)
-      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+    await q(`insert into products (id, name, brand, gender, origin, notes, pyramid, longevity, sillage, is_new, active, description, image, media, sale, pieces, was, box, box_price)
+      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)
       on conflict (id) do update set name=excluded.name, brand=excluded.brand, gender=excluded.gender, origin=excluded.origin, notes=excluded.notes, pyramid=excluded.pyramid,
-        longevity=excluded.longevity, sillage=excluded.sillage, is_new=excluded.is_new, active=excluded.active, description=excluded.description, image=excluded.image, media=excluded.media, sale=excluded.sale, pieces=excluded.pieces, was=excluded.was`,
+        longevity=excluded.longevity, sillage=excluded.sillage, is_new=excluded.is_new, active=excluded.active, description=excluded.description, image=excluded.image, media=excluded.media, sale=excluded.sale, pieces=excluded.pieces, was=excluded.was, box=excluded.box, box_price=excluded.box_price`,
       [id, clean(b.name, 120), brand.key, ["men", "women", "unisex"].includes(b.gender) ? b.gender : "unisex", b.origin === "east" ? "east" : "designer",
         JSON.stringify(notes), JSON.stringify(pyr), clean(b.longevity, 40) || null, clean(b.sillage, 40) || null, !!b.isNew, b.active !== false,
-        clean(b.description, 2000) || null, clean(b.image, 400) || null, JSON.stringify(media), Math.max(0, Math.min(90, int(b.sale))), int(b.pieces) > 0 ? int(b.pieces) : null, int(b.was) > 0 ? int(b.was) : null]);
+        clean(b.description, 2000) || null, clean(b.image, 400) || null, JSON.stringify(media), Math.max(0, Math.min(90, int(b.sale))), int(b.pieces) > 0 ? int(b.pieces) : null, int(b.was) > 0 ? int(b.was) : null, !!b.box, Math.max(0, int(b.boxPrice))]);
     for (const s of Array.isArray(b.sizes) ? b.sizes : []) {
       const ml = int(s.ml);
       if (!ml) continue;

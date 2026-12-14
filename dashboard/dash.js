@@ -316,7 +316,7 @@ async function openOrder(id) {
       h("a", { class: "btn btn--sm btn--ghost", href: waLink(c.phone, `Hello ${c.name.split(" ")[0]}, this is OVA about your order ${o.id}.`), target: "_blank" }, ico("wa"), h("span", {}, "WhatsApp")),
       o.status !== "cancelled" ? h("button", { class: "btn btn--sm btn--danger", onclick: (e) => { if (confirm("Cancel this order? The bottles go back into stock.")) set({ status: "cancelled" }, e.currentTarget); } }, h("span", {}, "Cancel order")) : h("button", { class: "btn btn--sm btn--ghost", onclick: (e) => set({ status: "new" }, e.currentTarget) }, h("span", {}, "Restore order"))),
     h("div", { class: "card", style: "margin-bottom:14px" }, h("h2", {}, "Items"),
-      h("ul", { class: "list" }, o.items.map((i) => h("li", {}, h("img", { class: "thumb", src: `../assets/thumbs/${i.id}.webp?v=14`, alt: "" }), h("div", {}, h("b", {}, i.name), h("br"), h("small", { style: "color:var(--muted)" }, `${i.ml} ml · ${i.qty} × ${egp(i.price)}`), i.was ? h("small", { class: "price-was" }, egp(i.was)) : null), h("span", { class: "r" }, egp(i.qty * i.price))))),
+      h("ul", { class: "list" }, o.items.map((i) => h("li", {}, h("img", { class: "thumb", src: `../assets/thumbs/${i.id}.webp?v=14`, alt: "" }), h("div", {}, h("b", {}, i.name), h("br"), h("small", { style: "color:var(--muted)" }, `${i.ml} ${i.set ? "pieces" : "ml"}${i.box ? " · WITH BOX" : ""} · ${i.qty} × ${egp(i.price)}`), i.was ? h("small", { class: "price-was" }, egp(i.was)) : null), h("span", { class: "r" }, egp(i.qty * i.price))))),
       h("hr", { style: "border:0;border-top:1px solid var(--line);margin:14px 0" }),
       h("dl", { class: "kv" },
         h("dt", {}, "Subtotal"), h("dd", {}, egp(o.totals.gross)),
@@ -448,6 +448,7 @@ VIEWS.product = async (id) => {
   const notes = [...(p.notes || [])], top = [...(p.pyramid?.top || [])], mid = [...(p.pyramid?.middle || [])], base = [...(p.pyramid?.base || [])];
   const isNewArr = h("input", { type: "checkbox", checked: p.is_new }), live = h("input", { type: "checkbox", checked: p.active });
   const sale = h("input", { type: "number", min: 0, max: 90, value: p.sale || 0 });
+  const boxOn = h("input", { type: "checkbox", checked: !!p.box }), boxPrice = h("input", { type: "number", min: 0, value: p.box_price || 0 });
   const pieces = h("input", { type: "number", min: 0, value: p.pieces || "", placeholder: "Empty for a single perfume" }), was = h("input", { type: "number", min: 0, value: p.was || "", placeholder: "Optional" });
 
   const sizeRows = sizes.map((z) => {
@@ -470,7 +471,7 @@ VIEWS.product = async (id) => {
     const payload = {
       id: p.id, name: name.value.trim(), brand: brand.value, gender: gender.value, origin: origin.value, description: desc.value,
       notes, pyramid: top.length || mid.length || base.length ? { top, middle: mid, base } : p.pyramid?.all ? { all: p.pyramid.all } : {},
-      longevity: p.longevity, sillage: p.sillage, isNew: isNewArr.checked, active: live.checked, image, media, sale: Number(sale.value) || 0, pieces: Number(pieces.value) || 0, was: Number(was.value) || 0,
+      longevity: p.longevity, sillage: p.sillage, isNew: isNewArr.checked, active: live.checked, image, media, sale: Number(sale.value) || 0, pieces: Number(pieces.value) || 0, was: Number(was.value) || 0, box: boxOn.checked, boxPrice: Number(boxPrice.value) || 0,
       sizes: sizes.map((z) => z.read()),
     };
     if (!payload.sizes.some((z) => z.active)) throw new Error("Turn on at least one size");
@@ -493,6 +494,7 @@ VIEWS.product = async (id) => {
           f("Name", name),
           h("div", { class: "row2" }, f("Brand", brand), f("For", gender)),
           h("div", { class: "row2" }, f("Category", origin), h("div", { class: "f" }, h("span", {}, "Visibility"), h("div", { style: "display:flex;gap:18px;flex-wrap:wrap;padding-top:8px" }, h("label", { class: "switch" }, live, h("i"), "Live in store"), h("label", { class: "switch" }, isNewArr, h("i"), "New arrival")))),
+          h("div", { class: "row2" }, h("div", { class: "f" }, h("span", {}, "Box"), h("label", { class: "switch", style: "padding-top:8px" }, boxOn, h("i"), "Sell with box too"), h("small", { style: "color:var(--muted)" }, "Off: sold without box only. On: the customer chooses with or without box.")), f("Extra for the box (EGP)", boxPrice)),
           h("div", { class: "row2" }, f("Gift set: pieces inside", pieces), f("Old price shown crossed out (EGP)", was)),
           f("Description", desc)),
         h("div", { class: "card form" }, h("h2", {}, "Sizes, prices & stock", h("small", {}, "turn a size on to sell it")),

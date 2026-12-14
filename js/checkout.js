@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=89";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=90";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";
@@ -41,10 +41,10 @@ function paint() {
   const warn = (l) => (l.stock !== null && l.qty > l.stock ? el("em", { className: "co-warn", textContent: l.stock <= 0 ? "Out of stock: remove it from your bag" : `Only ${l.stock} left: lower the quantity` }) : null);
   const row = (l) => el("li", { className: l.stock !== null && l.qty > l.stock ? "is-out" : "" },
     el("img", { src: photo(l.product), alt: "" }),
-    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${sizeLabel(l.product, l.ml)} · Qty ${l.qty} × ${money(l.price)}` }), l.was ? el("s", { className: "co-was", textContent: money(l.was) }) : null, warn(l)),
+    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${sizeLabel(l.product, l.ml, l.box)} · Qty ${l.qty} × ${money(l.price)}` }), l.was ? el("s", { className: "co-was", textContent: money(l.was) }) : null, warn(l)),
     el("span", { className: "price", textContent: money(l.price * l.qty) }));
   $("#items").replaceChildren(...lines.map(row));
-  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${sizeLabel(l.product, l.ml)} × ${l.qty}`), el("span", { textContent: money(l.price * l.qty) }))));
+  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${sizeLabel(l.product, l.ml, l.box)} × ${l.qty}`), el("span", { textContent: money(l.price * l.qty) }))));
   $("#empty").hidden = lines.length > 0;
   $("#items").hidden = !lines.length;
   $("#itemCount").textContent = t.count;
@@ -130,7 +130,7 @@ async function place() {
   const payload = {
     sid: visitId(),
     customer: { name: v("name"), phone: v("phone"), address: v("address"), area: v("area"), city: v("city"), notes: v("notes") },
-    items: lines.map((l) => ({ id: l.id, ml: l.ml, qty: l.qty })),
+    items: lines.map((l) => ({ id: l.id, ml: l.ml, qty: l.qty, box: l.box })),
     payment: { method: pay, ...(pre ? { from: v(`${pre}From`), amount: v(`${pre}Amount`), screenshot: proofs[`${pre}Proof`] } : {}) },
     extras: { gift: extras.gift, note: extras.note, code: coupon.code || extras.code },
   };
@@ -140,7 +140,7 @@ async function place() {
     if (!live) {
       // no database yet: the order is kept on this device and sent on WhatsApp, as before
       const t = cart.totals();
-      result = { id: `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`, items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.price })), totals: { gross: t.gross, gift: t.free, coupon: 0, shipping: SHIPPING, total: t.total + SHIPPING } };
+      result = { id: `OVA-${Date.now().toString(36).toUpperCase().slice(-6)}`, items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.price, box: l.box })), totals: { gross: t.gross, gift: t.free, coupon: 0, shipping: SHIPPING, total: t.total + SHIPPING } };
     } else {
     const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     result = await r.json();
@@ -159,7 +159,7 @@ async function place() {
     new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }),
     "",
     "*Items*",
-    ...result.items.map((l) => `• ${l.name} (${l.set ? `${l.ml} pieces` : `${l.ml} ml`}) × ${l.qty} = ${money(l.price * l.qty)}`),
+    ...result.items.map((l) => `• ${l.name} (${l.set ? `${l.ml} pieces` : `${l.ml} ml${l.box ? ", with box" : ""}`}) × ${l.qty} = ${money(l.price * l.qty)}`),
     "",
     `Subtotal: ${money(t.gross)}`,
     t.gift ? `${offerName()} gift: -${money(t.gift)}` : null,
@@ -199,7 +199,7 @@ async function applyCoupon(code) {
   coupon = { code: "", off: 0 };
   if (!code) { paint(); return; }
   try {
-    const r = await fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, items: cart.lines().map((l) => ({ id: l.id, ml: l.ml, qty: l.qty })) }) }).then((x) => x.json());
+    const r = await fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, items: cart.lines().map((l) => ({ id: l.id, ml: l.ml, qty: l.qty, box: l.box })) }) }).then((x) => x.json());
     if (r.ok) { coupon = { code: r.code, off: r.totals.coupon }; msg.textContent = `${r.code} applied: you save ${money(r.totals.coupon)}`; msg.className = "co-coupon__msg is-ok"; }
     else { msg.textContent = "This code is not valid for your bag"; msg.className = "co-coupon__msg is-bad"; }
   } catch { msg.textContent = "Could not check the code, try again"; msg.className = "co-coupon__msg is-bad"; }
