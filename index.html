@@ -11,7 +11,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400&display=swap"></noscript>
   <link rel="preload" as="image" href="assets/hero/offer-mobile-sm.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" href="assets/catalog.json" as="fetch" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=50">
+  <link rel="stylesheet" href="css/style.css?v=51">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");try { if (sessionStorage.getItem("ova-intro")) document.documentElement.classList.add("seen"); sessionStorage.setItem("ova-intro", "1"); } catch (e) {}</script>
 </head>
 <body class="page-home">
@@ -115,6 +115,17 @@
       <ul class="logos__grid"></ul>
     </section>
 
+    <section class="finder" id="finder" aria-label="Find your scent">
+      <div class="finder__glow" aria-hidden="true"></div>
+      <header class="finder__head">
+        <p class="eyebrow">The OVA scent finder</p>
+        <h2 class="section-title">Find your scent</h2>
+        <p class="finder__sub">Three questions. One signature.</p>
+      </header>
+      <div class="finder__meter"><span class="finder__step">01 / 03</span><span class="finder__bar"><i></i></span></div>
+      <div class="finder__stage" aria-live="polite"></div>
+    </section>
+
     <section class="lineup" aria-label="The line-up">
       <div class="lineup__frame"><img src="assets/lineup.webp" srcset="assets/lineup-sm.webp 800w, assets/lineup.webp 1776w" sizes="100vw" width="1776" height="887" decoding="async" alt="Stronger With You, Khamrah, Valentino Born in Roma, Valentino Donna, 9pm Night Out, Wild Colt and Arrogate Addict side by side" loading="lazy"></div>
     </section>
@@ -125,6 +136,29 @@
         <h2 class="section-title">Brands</h2>
       </header>
       <div id="houses"></div>
+    </section>
+
+    <section class="gift" id="giftbox" aria-label="Build your gift box">
+      <header class="gift__head">
+        <p class="eyebrow">Buy 2, get 1 free</p>
+        <h2 class="section-title">Build your box</h2>
+        <p class="gift__hint">Choose three bottles, the third is on us</p>
+      </header>
+      <div class="gift__wrap">
+        <div class="gift__scene">
+          <div class="gift__box">
+            <div class="gift__lid" aria-hidden="true"><span class="gift__ribbon"></span><span class="gift__bow"><i></i><i></i></span><span class="gift__seal">OVA</span></div>
+            <div class="gift__base"><div class="gift__slot"></div><div class="gift__slot"></div><div class="gift__slot"></div></div>
+          </div>
+          <div class="gift__total"><p class="gift__sum"></p><button type="button" class="btn gift__go" disabled>Add the box to bag</button></div>
+        </div>
+        <div class="gift__shop">
+          <div class="gift__chips" role="group" aria-label="Filter">
+            <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="women" aria-pressed="false">For her</button><button type="button" data-f="men" aria-pressed="false">For him</button><button type="button" data-f="unisex" aria-pressed="false">Unisex</button>
+          </div>
+          <ul class="gift__list"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="reviews" id="reviews" aria-label="Customer reviews">
@@ -151,6 +185,7 @@
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=50"></script>
+  <script type="module" src="js/main.js?v=51"></script>
+  <script type="module" src="js/luxe.js?v=51"></script>
 </body>
 </html>
