@@ -1612,3 +1612,20 @@ body { font-family: var(--sans); font-weight: 400; }
 .gift__pick-img img { animation: float 5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1s); }
 .gift__pick-img::after { z-index: 0; }
 .gift__pick-img img { position: relative; z-index: 1; }
+
+/* ===== v57: the houses as names ===== */
+.logos__grid { gap: 0; padding-block: clamp(18px, 2.4vw, 30px); align-items: center; border-block: 1px solid rgb(54 10 27 / .12); }
+.logos__grid li { display: flex; align-items: center; }
+.logos__grid li::after { content: "✦"; margin: 0 clamp(18px, 2.4vw, 34px); font-size: 11px; color: #b98a4e; }
+.bname { position: relative; font: 500 clamp(22px, 2.4vw, 34px)/1 "Cinzel", var(--serif); letter-spacing: .08em; white-space: nowrap; color: var(--wine); transition: color .4s; }
+.bname::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #b98a4e; scale: 0 1; transform-origin: right; transition: scale .5s var(--out); }
+.bname:is(:hover, :focus-visible) { color: var(--wine-red); }
+.bname:is(:hover, :focus-visible)::after { scale: 1 1; transform-origin: left; }
+@media (max-width: 700px) { .bname { font-size: 20px; } .logos__grid li::after { margin: 0 16px; } }
+
+/* ===== v57: categories, a frame and a passing light once they have arrived ===== */
+.cats__grid.is-in .cat::before { clip-path: inset(0 0 0 0); transition-delay: calc(var(--n, 0) * .15s); }
+.cats__grid li:nth-child(2) .cat { --n: 1; } .cats__grid li:nth-child(3) .cat { --n: 2; } .cats__grid li:nth-child(4) .cat { --n: 3; }
+.anim .cats__grid.is-in .cat::after { animation: cat-light 6s ease-in-out infinite; animation-delay: calc(1s + var(--n, 0) * .6s); }
+@keyframes cat-light { 0% { background-position: 160% 0; } 30%, 100% { background-position: -60% 0; } }
+.cat img { transition: scale 1.2s var(--out), filter .8s; }

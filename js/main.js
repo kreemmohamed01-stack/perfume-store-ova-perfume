@@ -6,18 +6,13 @@ $("#count").textContent = arrivals.length;
 $("#grid").append(...arrivals.map(card));
 rail($("#grid"));
 
-// logo strip under the categories: the round house badges, best known and best stocked first,
-// drifting to the right on a loop (the list is doubled so the loop has no seam)
-const BADGES = ["chanel", "dior", "armani", "versace", "jeanpaulgaultier", "valentino", "kayali", "givenchy", "tomford", "xerjoff",
-  "victoriassecret", "hugoboss", "louisvuitton", "gucci", "prada", "burberry", "dolcegabbana", "carolinaherrera", "mfk",
-  "eliesaab", "pacorabanne", "viktorrolf", "isseymiyake"];
-const badge = (k, hidden) => {
-  const b = brandOf[k], title = b ? b.title : k;
-  return el("li", hidden ? { ariaHidden: "true" } : {}, el("a", { href: `category.html?b=${k}`, className: "badge", ariaLabel: title, tabIndex: hidden ? -1 : 0 },
-    el("img", { src: `assets/brands/ref/${k}.webp`, alt: "", loading: "lazy", decoding: "async", draggable: false, width: 300, height: 300 })));
-};
+// the houses under the categories, set as names: most stocked first, drifting to the right on a loop
+// (the list is doubled so the loop has no seam)
+const houseName = (b, hidden) => el("li", hidden ? { ariaHidden: "true" } : {},
+  el("a", { href: `category.html?b=${b.key}`, className: "bname", tabIndex: hidden ? -1 : 0, textContent: b.title }));
+const HOUSES = [...brands].sort((x, y) => y.count - x.count);
 const badgeRow = $(".logos__grid");
-badgeRow.append(...BADGES.map((k) => badge(k)), ...BADGES.map((k) => badge(k, true)));
+badgeRow.append(...HOUSES.map((b) => houseName(b)), ...HOUSES.map((b) => houseName(b, true)));
 // The row scrolls by hand (swipe, wheel, mouse drag) and drifts to the right by itself when left alone.
 // It holds two copies of the list, so when it reaches one end it jumps by one copy without a visible seam.
 (() => {
@@ -339,7 +334,11 @@ if (kit) {
   // the bottom with rounded corners that straighten, the second one a beat behind the first.
   // The pictures end whole and still, so nothing is cropped once they arrive.
   // the tiles are uncovered from the bottom as they arrive; nothing moves outside its own box
-  gsap.fromTo(".cats__grid .cat", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: .9, stagger: .08, ease: "expo.inOut", scrollTrigger: { trigger: ".cats__grid", start: "top 85%" } });
+  // categories: each tile opens from the bottom with soft corners, its picture settles from close up,
+  // then a frame draws round it and a light passes over every tile in turn
+  gsap.timeline({ scrollTrigger: { trigger: ".cats__grid", start: "top 85%" }, onComplete: () => $(".cats__grid").classList.add("is-in") })
+    .fromTo(".cats__grid .cat", { clipPath: "inset(100% 0% 0% 0% round 40px)", y: 60 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", y: 0, duration: 1.2, stagger: .12, ease: "expo.out" })
+    .fromTo(".cats__grid .cat img", { scale: 1.35, filter: "brightness(.6)" }, { scale: 1, filter: "brightness(1)", duration: 1.6, stagger: .12, ease: "expo.out", clearProps: "filter" }, 0);
   gsap.from(".cats .section-head > *", { y: 30, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".cats", start: "top 85%" } });
   // the houses slide in from the right, one after another
 
