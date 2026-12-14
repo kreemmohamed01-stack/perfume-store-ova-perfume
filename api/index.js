@@ -53,7 +53,7 @@ async function settings() {
 async function storeData() {
   const [brands, cats, prods, sizes, places, set] = await Promise.all([
     q("select key, title, origin, logo from brands order by pos, title"),
-    q("select key, title from categories order by pos"),
+    q("select c.key, c.title, c.image, c.custom, coalesce((select json_agg(product_id) from cat_items i where i.cat = c.key), '[]') as items from categories c order by pos"),
     q("select * from products where active order by id"),
     q("select product_id, ml, price, stock, sale from sizes where active order by ml"),
     q("select list, product_id from placements order by list, pos"),
@@ -355,8 +355,8 @@ const admin = {
     const title = clean(b.title, 60);
     if (title.length < 2) throw fail(400, "The brand needs a name");
     const key = clean(b.key, 60) || title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    await q(`insert into brands (key, title, origin, pos) values ($1,$2,$3,$4) on conflict (key) do update set title = excluded.title, origin = excluded.origin, pos = excluded.pos`,
-      [key, title, b.origin === "east" ? "east" : "designer", int(b.pos)]);
+    await q(`insert into brands (key, title, origin, pos, logo) values ($1,$2,$3,$4,$5) on conflict (key) do update set title = excluded.title, origin = excluded.origin, pos = excluded.pos, logo = coalesce(excluded.logo, brands.logo)`,
+      [key, title, b.origin === "east" ? "east" : "designer", int(b.pos), clean(b.logo, 400) || null]);
     send(res, 200, { key });
   },
   "POST brands-order": async (req, res) => {
@@ -365,10 +365,43 @@ const admin = {
     if (keys.length) await q("update brands set pos = t.ord from unnest($1::text[]) with ordinality as t(key, ord) where brands.key = t.key", [keys]);
     send(res, 200, { ok: true });
   },
-  "GET categories": async (req, res) => send(res, 200, await q("select * from categories order by pos")),
+  "GET categories": async (req, res) => send(res, 200, await q("select c.*, coalesce((select json_agg(product_id) from cat_items i where i.cat = c.key), '[]') as items from categories c order by pos")),
   "POST category": async (req, res) => {
     const b = await body(req);
-    await q("update categories set title = $2, pos = $3 where key = $1", [clean(b.key, 40), clean(b.title, 60), int(b.pos)]);
+    const title = clean(b.title, 60);
+    if (title.length < 2) throw fail(400, "The category needs a name");
+    let key = clean(b.key, 40);
+    const isNew = !key;
+    if (isNew) {
+      key = title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `c${Date.now().toString(36)}`;
+      if (["all", "men", "women", "designer", "east"].includes(key) || (await q("select 1 from categories where key = $1", [key])).length) key += `-${Date.now().toString(36).slice(-4)}`;
+    }
+    await q(`insert into categories (key, title, image, pos, custom) values ($1, $2, $3, $4, $5)
+      on conflict (key) do update set title = excluded.title, image = coalesce(excluded.image, categories.image), pos = excluded.pos`,
+      [key, title, clean(b.image, 400) || null, b.pos == null ? 99 : int(b.pos), isNew]);
+    send(res, 200, { key });
+  },
+  "POST category-delete": async (req, res) => {
+    const b = await body(req);
+    const key = clean(b.key, 40);
+    await q("delete from categories where key = $1 and custom", [key]);
+    await q("delete from cat_items where cat = $1", [key]);
+    await q("delete from placements where list = $1", [`cat:${key}`]);
+    send(res, 200, { ok: true });
+  },
+  "POST cat-items": async (req, res) => {
+    const b = await body(req);
+    const cat = clean(b.cat, 40), ids = (b.ids || []).map(Number).filter(Boolean);
+    await q("delete from cat_items where cat = $1", [cat]);
+    if (ids.length) await q("insert into cat_items (cat, product_id) select $1, unnest($2::int[]) on conflict do nothing", [cat, ids]);
+    send(res, 200, { ok: true });
+  },
+  "POST product-brand": async (req, res) => {
+    const b = await body(req);
+    const [brand] = await q("select key from brands where key = $1", [clean(b.brand, 60)]);
+    if (!brand) throw fail(400, "Unknown brand");
+    const ids = (b.ids || [b.id]).map(Number).filter(Boolean);
+    await q("update products set brand = $1 where id = any($2::int[])", [brand.key, ids]);
     send(res, 200, { ok: true });
   },
 

@@ -46,6 +46,9 @@ create table if not exists leads (sid text primary key, name text, phone text, c
 create table if not exists subscribers (email text primary key, created timestamptz not null default now());
 create table if not exists media (id text primary key, mime text not null, data bytea not null, created timestamptz not null default now());
 create table if not exists visits (sid text not null, day date not null, started timestamptz not null, ended timestamptz not null, pages jsonb not null, device text, ref text, primary key (sid, day));
+alter table categories add column if not exists image text;
+alter table categories add column if not exists custom boolean not null default false;
+create table if not exists cat_items (cat text not null, product_id int not null, primary key (cat, product_id));
 create index if not exists orders_created on orders (created desc);
 create index if not exists visits_day on visits (day);
 `;

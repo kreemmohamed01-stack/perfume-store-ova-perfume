@@ -319,3 +319,19 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @keyframes wiggle { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
 .btn.is-dirty { animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgb(54 10 27 / .15); } }
+
+.catgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.catcard { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--wine); isolation: isolate; transition: transform .5s var(--out), box-shadow .5s var(--out); }
+.catcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--out); }
+.catcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgb(11 5 6 / .75)); }
+.catcard span { position: absolute; left: 14px; bottom: 12px; z-index: 1; color: #fff; display: grid; }
+.catcard b { font: 700 17px var(--display); }
+.catcard small { opacity: .8; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.catcard:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgb(54 10 27 / .6); }
+.catcard:hover img { transform: scale(1.07); }
+.arrange__x { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--red); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; z-index: 2; }
+.picker { max-height: 60vh; overflow-y: auto; }
+.picker li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .25s, background .25s; }
+.picker li.is-on { border-color: var(--wine); background: var(--beige); }
+.picker__tick { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); color: transparent; }
+.picker li.is-on .picker__tick { background: var(--wine); color: #fff; border-color: var(--wine); }

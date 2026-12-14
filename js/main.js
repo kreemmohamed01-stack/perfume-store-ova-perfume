@@ -1,4 +1,4 @@
-import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, ordered, live } from "./shop.js?v=74";
+import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, ordered, live, categories, inCategory } from "./shop.js?v=75";
 
 // ---------- content ----------
 const arrivals = ordered(products.filter((p) => p.isNew), "home:arrivals");
@@ -176,11 +176,17 @@ addEventListener("pointermove", (e) => { if (catFrom !== null) { catRow.style.sc
 addEventListener("pointerup", () => { catFrom = null; catRow.style.scrollSnapType = ""; });
 catRow.addEventListener("dragstart", (e) => e.preventDefault());
 
+// collections made in the dashboard join the four tiles, and a new picture replaces the old one
+for (const c of categories) {
+  const tile = $(`.cats__grid .cat[href="category.html?c=${c.key}"]`);
+  if (tile && c.image) $("img", tile).src = c.image;
+  if (!tile && c.custom) $(".cats__grid").append(el("li", {}, el("a", { className: "cat cat--own", href: `category.html?c=${c.key}` },
+    el("img", { src: c.image || "assets/lineup-sm.webp", alt: c.title, loading: "lazy" }), el("span", { className: "cat__title", textContent: c.title }), el("span", { className: "cat__go", textContent: `Shop ${c.title}` }))));
+}
 // category tiles get a number, a count of bottles and an arrow laid over the picture
-const CAT_TEST = { men: (p) => p.gender !== "women", women: (p) => p.gender !== "men", designer: (p) => p.origin === "designer", east: (p) => p.origin === "east" };
 $$(".cats__grid .cat").forEach((tile, i) => {
   const key = new URL(tile.href).searchParams.get("c");
-  const n = products.filter(CAT_TEST[key] || (() => true)).length;
+  const n = products.filter((p) => inCategory(p, key)).length;
   // the pictures carry their own title, at the bottom (men, women) or the top (the other two): the marks take the other edge
   if (key === "designer" || key === "east") tile.classList.add("cat--low");
   tile.append(

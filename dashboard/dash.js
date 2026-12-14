@@ -108,6 +108,7 @@ function welcome(name) {
 $("#logout").addEventListener("click", async () => { await api("logout", {}).catch(() => {}); location.hash = ""; showGate(); });
 
 // ---------- shell ----------
+const NAV_ALIAS = { brand: "brands", category: "brands", product: "products" };
 const NAV = [
   ["overview", "Overview"], ["orders", "Orders"], ["products", "Products"], ["arrange", "Arrange"], ["inventory", "Inventory"], ["brands", "Brands & categories"], "-",
   ["discounts", "Sales & coupons"], ["customers", "Customers"], ["abandoned", "Abandoned checkouts"], ["subscribers", "Stay in the know"], ["analytics", "Analytics"], "-",
@@ -115,7 +116,7 @@ const NAV = [
 ];
 const badges = {};
 function nav() {
-  const here = (location.hash.slice(1) || "overview").split("/")[0];
+  const raw = (location.hash.slice(1) || "overview").split("/")[0], here = NAV_ALIAS[raw] || raw;
   $("#nav").replaceChildren(...NAV.map((n) => n === "-" ? h("hr") : h("a", { href: `#${n[0]}`, class: here === n[0] ? "is-on" : "" }, ico(n[0]), h("span", {}, n[1]), badges[n[0]] ? h("b", {}, badges[n[0]]) : null)));
 }
 let started = false;
@@ -587,29 +588,119 @@ VIEWS.inventory = async (show = "all") => {
 };
 
 // ---------- Brands & categories ----------
+const BUILT_IN = { men: (p) => p.gender !== "women", women: (p) => p.gender !== "men", designer: (p) => p.origin === "designer", east: (p) => p.origin === "east" };
+const CAT_IMG = { men: "../assets/categories/men.webp", women: "../assets/categories/women.webp", designer: "../assets/categories/designer.webp", east: "../assets/categories/east.webp" };
+const brandImg = (b) => b.logo ? (b.logo.startsWith("/") ? b.logo : `../${b.logo}`) : null;
+
+// a grid of bottles: tap one, tap another, they swap; optional remove button on each
+function swapGrid(items, { removable = () => false, onRemove } = {}) {
+  const save = h("button", { class: "btn" }, h("span", {}, "Save order"));
+  const tip = h("p", { class: "swap-tip" }, "Tap a bottle, then tap the one you want it to swap with.");
+  const ul = h("ul", { class: "arrange" }, items.map((p) => h("li", { "data-id": p.id, tabindex: 0 }, h("span"), h("img", { src: imgOf(p), alt: "" }), h("b", {}, p.name),
+    removable(p) ? h("button", { class: "arrange__x", type: "button", title: "Remove from here", onclick: (e) => { e.stopPropagation(); onRemove(p, e.currentTarget.closest("li")); } }, "×") : null)));
+  const number = () => $$("li", ul).forEach((li, i) => { $("span", li).textContent = i + 1; });
+  number();
+  let picked = null;
+  ul.addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    if (!picked) { picked = li; li.classList.add("is-picked"); ul.classList.add("is-picking"); tip.textContent = `Now tap the bottle to swap with ${$("b", li).textContent}`; return; }
+    if (picked !== li) {
+      const first = new Map([picked, li].map((x) => [x, x.getBoundingClientRect()]));
+      const mark = document.createComment("");
+      picked.replaceWith(mark); li.replaceWith(picked); mark.replaceWith(li);
+      for (const x of [picked, li]) { const was = first.get(x), now = x.getBoundingClientRect(); x.animate([{ transform: `translate(${was.left - now.left}px, ${was.top - now.top}px) scale(1.08)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.16,1,.3,1)" }); }
+      number(); save.classList.add("is-dirty");
+      tip.textContent = "Swapped. Tap Save order when you are done.";
+    } else tip.textContent = "Tap a bottle, then tap the one you want it to swap with.";
+    picked.classList.remove("is-picked"); ul.classList.remove("is-picking"); picked = null;
+  });
+  return { ul, tip, save, ids: () => $$("li", ul).map((li) => Number(li.dataset.id)), number };
+}
+const sortBy = (list, ids) => [...list].sort((a, b) => { const ia = ids.indexOf(a.id), ib = ids.indexOf(b.id); return (ia < 0 ? 1e6 + a.id : ia) - (ib < 0 ? 1e6 + b.id : ib); });
+
+// pick products from a list (search + tick), returns the chosen ids
+function picker(title, list, onDone) {
+  const chosen = new Set();
+  const search = h("input", { class: "pick", type: "search", placeholder: "Search products", style: "width:100%" });
+  const ul = h("ul", { class: "list picker" });
+  const paint = () => {
+    const q = search.value.trim().toLowerCase();
+    ul.replaceChildren(...list.filter((p) => !q || p.name.toLowerCase().includes(q)).slice(0, 80).map((p) => h("li", { class: chosen.has(p.id) ? "is-on" : "", onclick: (e) => { chosen.has(p.id) ? chosen.delete(p.id) : chosen.add(p.id); e.currentTarget.classList.toggle("is-on"); go.querySelector("span").textContent = `Add ${chosen.size || ""}`.trim(); } },
+      h("img", { class: "thumb", src: imgOf(p), alt: "" }), h("b", {}, p.name), h("span", { class: "r picker__tick" }, "✓"))));
+  };
+  search.addEventListener("input", paint);
+  const go = h("button", { class: "btn" }, h("span", {}, "Add"));
+  go.addEventListener("click", () => busy(go, async () => { if (!chosen.size) throw new Error("Tick at least one product"); await onDone([...chosen]); closeDrawer(); }));
+  drawer(h("div", { class: "form" }, h("div", { class: "drawer__head" }, h("h2", {}, title), h("button", { class: "icon-btn", onclick: closeDrawer }, ico("close"))), search, ul, h("div", { class: "savebar" }, go)));
+  paint();
+}
+
 VIEWS.brands = async () => {
   const [brands, cats] = await Promise.all([load("brands", "admin/brands", true), load("cats", "admin/categories", true)]);
-  const ul = h("ul", { class: "handle-list" }, brands.map((b) => h("li", { "data-key": b.key }, h("span", { class: "grip" }, ico("grip")), h("b", {}, b.title), h("small", { style: "color:var(--muted)" }, `${b.count} products · ${b.origin === "east" ? "Middle Eastern" : "Designer"}`),
-    h("button", { class: "btn btn--sm btn--ghost", style: "margin-left:auto", onpointerdown: (e) => e.stopPropagation(), onclick: () => editBrand(b) }, h("span", {}, "Edit")))));
-  sortable(ul);
-  const saveOrder = h("button", { class: "btn btn--ghost" }, h("span", {}, "Save brand order"));
-  saveOrder.addEventListener("click", () => busy(saveOrder, async () => { await api("admin/brands-order", { keys: $$("li", ul).map((li) => li.dataset.key) }); fresh(); toast("Brand order saved"); }));
-  const catRows = cats.map((c) => {
-    const input = h("input", { class: "pick", value: c.title, style: "flex:1" });
-    const save = h("button", { class: "btn btn--sm" }, h("span", {}, "Save"));
-    save.addEventListener("click", () => busy(save, async () => { await api("admin/category", { key: c.key, title: input.value, pos: c.pos }); fresh(); toast("Category renamed"); }));
-    return h("li", { style: "cursor:default" }, h("b", { style: "width:90px" }, c.key), input, save, h("a", { class: "btn btn--sm btn--ghost", href: `#arrange/cat:${c.key}` }, h("span", {}, "Arrange")));
-  });
-  return [head("Brands & categories", "The brands row on the home page follows this order", h("button", { class: "btn", onclick: () => editBrand() }, ico("plus"), h("span", {}, "Add brand")), saveOrder),
-    h("div", { class: "grid g21" }, h("div", { class: "card" }, h("h2", {}, "Brands", h("small", {}, "drag to reorder")), ul),
-      h("div", { class: "card" }, h("h2", {}, "Categories"), h("p", { style: "color:var(--muted);margin-bottom:12px;font-size:13px" }, "A product joins Men or Women by who it is for, and Designer or Middle Eastern by its category."), h("ul", { class: "handle-list" }, catRows)))];
+  const ul = h("ul", { class: "handle-list" }, brands.map((b) => h("li", { "data-key": b.key, style: "cursor:pointer", onclick: () => { location.hash = `brand/${b.key}`; } },
+    brandImg(b) ? h("img", { class: "thumb", src: brandImg(b), alt: "", style: "object-fit:contain" }) : h("span", { class: "side__avatar", style: "width:44px;height:44px" }, b.title[0]),
+    h("div", {}, h("b", {}, b.title), h("br"), h("small", { style: "color:var(--muted)" }, `${b.count} products · ${b.origin === "east" ? "Middle Eastern" : "Designer"}`)),
+    h("span", { class: "r", style: "color:var(--wine)" }, "Open →"))));
+  const catCards = cats.map((c) => h("a", { class: "catcard", href: `#category/${c.key}` },
+    h("img", { src: c.image || CAT_IMG[c.key] || "../assets/lineup.webp", alt: "" }), h("span", {}, h("b", {}, c.title), h("small", {}, c.custom ? "Your collection" : "Main category"))));
+  return [head("Brands & categories", "Open one to add products to it and arrange them",
+      h("button", { class: "btn btn--ghost", onclick: () => editCategory() }, ico("plus"), h("span", {}, "New category")),
+      h("button", { class: "btn", onclick: () => editBrand() }, ico("plus"), h("span", {}, "New brand"))),
+    h("div", { class: "card" }, h("h2", {}, "Categories"), h("div", { class: "catgrid" }, catCards)),
+    h("div", { class: "card", style: "margin-top:16px" }, h("h2", {}, "Brands", h("small", {}, `${brands.length} brands`)), ul)];
 };
-function editBrand(b = { key: "", title: "", origin: "designer", pos: 999 }) {
+
+VIEWS.brand = async (key) => {
+  const [brands, list, places] = await Promise.all([load("brands", "admin/brands", true), load("products", "admin/products", true), api("admin/placements")]);
+  const b = brands.find((x) => x.key === key);
+  if (!b) throw new Error("That brand was not found");
+  const mine = sortBy(list.filter((p) => p.brand === key && p.active), places.filter((x) => x.list === `brand:${key}`).map((x) => x.product_id));
+  const g = swapGrid(mine);
+  g.save.addEventListener("click", () => busy(g.save, async () => { await api("admin/placements", { list: `brand:${key}`, ids: g.ids() }); g.save.classList.remove("is-dirty"); toast("Order saved. The store updates within a minute."); }));
+  const add = h("button", { class: "btn btn--ghost", onclick: () => picker(`Move products to ${b.title}`, list.filter((p) => p.brand !== key && p.active), async (ids) => { await api("admin/product-brand", { brand: key, ids }); fresh(); toast(`${ids.length} moved to ${b.title}`); route(); }) }, ico("plus"), h("span", {}, "Add products"));
+  return [head(b.title, `${mine.length} products · tap two bottles to swap them`, h("a", { class: "btn btn--ghost", href: "#brands" }, h("span", {}, "← Back")), h("button", { class: "btn btn--ghost", onclick: () => editBrand(b) }, h("span", {}, "Edit name & logo")), add, g.save),
+    g.tip, mine.length ? g.ul : h("div", { class: "card empty" }, "No products yet. Tap Add products.")];
+};
+
+VIEWS.category = async (key) => {
+  const [cats, list, places] = await Promise.all([load("cats", "admin/categories", true), load("products", "admin/products", true), api("admin/placements")]);
+  const c = cats.find((x) => x.key === key);
+  if (!c) throw new Error("That category was not found");
+  const extra = new Set(c.items || []);
+  const live = list.filter((p) => p.active);
+  const test = (p) => (BUILT_IN[key]?.(p)) || extra.has(p.id);
+  const members = sortBy(live.filter(test), places.filter((x) => x.list === `cat:${key}`).map((x) => x.product_id));
+  const g = swapGrid(members, { removable: (p) => extra.has(p.id), onRemove: async (p, li) => { extra.delete(p.id); await api("admin/cat-items", { cat: key, ids: [...extra] }); li.remove(); g.number(); toast(`${p.name} removed`); } });
+  g.save.addEventListener("click", () => busy(g.save, async () => { await api("admin/placements", { list: `cat:${key}`, ids: g.ids() }); g.save.classList.remove("is-dirty"); toast("Order saved. The store updates within a minute."); }));
+  const add = h("button", { class: "btn btn--ghost", onclick: () => picker(`Add to ${c.title}`, live.filter((p) => !test(p)), async (ids) => { for (const id of ids) extra.add(id); await api("admin/cat-items", { cat: key, ids: [...extra] }); fresh(); toast(`${ids.length} added to ${c.title}`); route(); }) }, ico("plus"), h("span", {}, "Add products"));
+  const del = c.custom ? h("button", { class: "btn btn--danger", onclick: (e) => { if (confirm(`Delete the category ${c.title}?`)) busy(e.currentTarget, async () => { await api("admin/category-delete", { key }); fresh(); location.hash = "brands"; }); } }, h("span", {}, "Delete")) : null;
+  return [head(c.title, `${members.length} products · tap two bottles to swap them`, h("a", { class: "btn btn--ghost", href: "#brands" }, h("span", {}, "← Back")), h("button", { class: "btn btn--ghost", onclick: () => editCategory(c) }, h("span", {}, "Edit name & picture")), del, add, g.save),
+    BUILT_IN[key] ? h("p", { class: "note", style: "margin-bottom:12px" }, key === "men" || key === "women" ? "Products made for this audience (and unisex ones) are here by themselves. Add any other product with Add products." : "Products from this kind of house are here by themselves. Add any other product with Add products.") : null,
+    g.tip, members.length ? g.ul : h("div", { class: "card empty" }, "No products yet. Tap Add products.")];
+};
+
+function imageField(current, label) {
+  let url = current || null;
+  const img = h("img", { src: url || "", alt: "", style: `width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--beige);${url ? "" : "display:none"}` });
+  const input = h("input", { class: "file", type: "file", accept: "image/*" });
+  input.addEventListener("change", async () => { const f = input.files[0]; if (!f) return; try { toast("Uploading…"); url = await upload(f); img.src = url; img.style.display = ""; toast("Picture ready"); } catch (e) { toast(e.message, true); } });
+  return { node: h("div", { class: "f" }, h("span", {}, label), img, h("label", { class: "btn btn--ghost btn--sm", style: "width:max-content" }, ico("upload"), h("span", {}, url ? "Change picture" : "Upload picture"), input)), get: () => url };
+}
+function editBrand(b = { key: "", title: "", origin: "designer", pos: 999, logo: null }) {
   const title = h("input", { value: b.title }), origin = h("select", {}, [["designer", "Niche & Designer"], ["east", "Middle Eastern"]].map(([v, t]) => h("option", { value: v, selected: v === b.origin }, t)));
+  const logo = imageField(brandImg(b), "Logo (optional)");
   const save = h("button", { class: "btn" }, h("span", {}, "Save"));
-  save.addEventListener("click", () => busy(save, async () => { await api("admin/brand", { key: b.key, title: title.value, origin: origin.value, pos: b.pos }); fresh(); closeDrawer(); route(); toast("Brand saved"); }));
+  save.addEventListener("click", () => busy(save, async () => { const l = logo.get(); const r = await api("admin/brand", { key: b.key, title: title.value, origin: origin.value, pos: b.pos, logo: l && !l.startsWith("../") ? l : null }); fresh(); closeDrawer(); toast("Brand saved"); location.hash = `brand/${r.key}`; route(); }));
   drawer(h("div", { class: "form" }, h("div", { class: "drawer__head" }, h("h2", {}, b.key ? "Edit brand" : "New brand"), h("button", { class: "icon-btn", onclick: closeDrawer }, ico("close"))),
-    h("label", { class: "f" }, h("span", {}, "Name"), title), h("label", { class: "f" }, h("span", {}, "Category"), origin), save));
+    h("label", { class: "f" }, h("span", {}, "Name"), title), h("label", { class: "f" }, h("span", {}, "Category"), origin), logo.node, save));
+}
+function editCategory(c = { key: "", title: "", image: null, pos: 99 }) {
+  const title = h("input", { value: c.title, placeholder: "e.g. Summer picks" });
+  const pic = imageField(c.image || CAT_IMG[c.key], "Picture (shown on the home page)");
+  const save = h("button", { class: "btn" }, h("span", {}, "Save"));
+  save.addEventListener("click", () => busy(save, async () => { const i = pic.get(); const r = await api("admin/category", { key: c.key, title: title.value, image: i && !i.startsWith("../") ? i : null, pos: c.pos }); fresh(); closeDrawer(); toast("Category saved"); location.hash = `category/${r.key}`; route(); }));
+  drawer(h("div", { class: "form" }, h("div", { class: "drawer__head" }, h("h2", {}, c.key ? "Edit category" : "New category"), h("button", { class: "icon-btn", onclick: closeDrawer }, ico("close"))),
+    h("label", { class: "f" }, h("span", {}, "Name"), title), pic.node, save));
 }
 
 // ---------- Sales, the offer, coupons ----------

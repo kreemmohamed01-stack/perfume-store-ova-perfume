@@ -1,4 +1,4 @@
-import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, ordered } from "./shop.js?v=74";
+import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, ordered, catOf, inCategory } from "./shop.js?v=75";
 
 // ?c=men | women | designer | east | all     or     ?b=<brand key>
 const query = new URLSearchParams(location.search);
@@ -10,6 +10,10 @@ const SETS = {
   east: { title: "Middle Eastern", line: "Oud, amber and the art of Arabian perfumery", test: (p) => p.origin === "east" },
   all: { title: "All perfumes", line: "Every fragrance we carry", test: () => true },
 };
+// a name or a collection made in the dashboard
+for (const [k, v] of Object.entries(SETS)) { const c = catOf(k); if (c && c.title) v.title = c.title; v.test = ((t) => (p) => t(p) || inCategory(p, k))(v.test); }
+const own = catOf(query.get("c"));
+if (own?.custom) SETS[own.key] = { title: own.title, line: "A collection chosen by OVA", test: (p) => inCategory(p, own.key) };
 const set = house
   ? { title: house.title, line: `${house.count} ${house.count === 1 ? "fragrance" : "fragrances"} from the house`, test: (p) => p.brand === house.key }
   : SETS[query.get("c")] ?? SETS.all;

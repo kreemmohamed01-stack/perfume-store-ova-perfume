@@ -28,6 +28,11 @@ async function loadStore() {
 const data = await loadStore();
 export const { brands, products } = data;
 export const live = data.live;
+// categories from the dashboard: the four main ones (by audience and kind of house) plus your own collections
+export const categories = data.categories || [];
+const BUILT_IN = { men: (p) => p.gender !== "women", women: (p) => p.gender !== "men", designer: (p) => p.origin === "designer", east: (p) => p.origin === "east", all: () => true };
+export const catOf = (key) => categories.find((c) => c.key === key);
+export const inCategory = (p, key) => !!(BUILT_IN[key]?.(p) || catOf(key)?.items?.includes(p.id));
 export const settings = { offer: { on: true, buy: 2, get: 1 }, sale: { on: false, pct: 0 }, ...Object.fromEntries(Object.entries(data.settings || {}).filter(([, v]) => v)) };
 export const offer = settings.offer;
 export const offerOn = offer.on !== false;
@@ -498,8 +503,8 @@ export function chrome({ isStuck = () => true } = {}) {
   const found = products.map((p) => {
     const button = el("button", { type: "button" },
       el("img", { src: thumb(p), alt: "", loading: "lazy" }),
-      el("b", {}, p.name, el("small", { textContent: brandOf[p.brand].title })),
-      el("span", { textContent: money(p.price) }));
+      el("b", {}, p.name, el("small", { textContent: brandOf[p.brand]?.title || "" })),
+      el("span", {}, priceTag(p), soldOut(p, sizeOf(p).ml) ? el("em", { className: "search__out", textContent: "Out of stock" }) : null));
     button.addEventListener("click", () => {
       search.close();
       const onPage = $(`#p-${p.id}`);
@@ -507,7 +512,7 @@ export function chrome({ isStuck = () => true } = {}) {
       onPage.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
       onPage.classList.add("is-on");
     });
-    return { item: el("li", {}, button), text: `${p.name} ${brandOf[p.brand].title} ${p.notes.join(" ")}`.toLowerCase() };
+    return { item: el("li", {}, button), text: `${p.name} ${brandOf[p.brand]?.title || ""} ${(p.notes || []).join(" ")} ${p.isNew ? "new" : ""} ${priceOf(p).pct ? "sale offer" : ""}`.toLowerCase() };
   });
   let built = false;
   const filter = () => {
@@ -547,7 +552,7 @@ function creditLink() {
 }
 function socialTile(k) {
   const a = el("a", { className: "soc", href: STORE[k], target: "_blank", rel: "noopener noreferrer", ariaLabel: `OVA on ${SOCIAL_NAME[k]}` });
-  a.append(el("img", { src: `assets/social/${k}.png?v=1`, alt: "", width: 46, height: 46, decoding: "async" })); // the real marks, as given
+  a.append(el("img", { src: `assets/social/${k}.webp?v=1`, alt: "", loading: "lazy", width: 46, height: 46, decoding: "async" })); // the real marks, as given
   return a;
 }
 function footer() {
