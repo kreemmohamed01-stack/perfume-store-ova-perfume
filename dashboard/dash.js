@@ -137,11 +137,32 @@ function start(name) {
 }
 let watching = false;
 // a bar that keeps asking until this device rings for new orders
+// what this phone or laptop needs before it can ring, in plain steps
+function alertBlocker() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (ios && !standalone) return "On iPhone, alerts only work from the Home Screen app: tap the Share button in Safari, choose \u201cAdd to Home Screen\u201d, open OVA from the new icon, sign in, then tap Turn on alerts.";
+  if (ios && !("PushManager" in window)) return "This iPhone needs iOS 16.4 or newer for alerts: update it from Settings \u2192 General \u2192 Software Update.";
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return /FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent) ? "This in-app browser can't show alerts: open the dashboard in Chrome or Safari." : "This browser can't show alerts: open the dashboard in Chrome (Android, laptop) or as a Home Screen app (iPhone).";
+  if (Notification.permission === "denied") return ios ? "Notifications were blocked: open iPhone Settings \u2192 Notifications \u2192 OVA, turn on Allow Notifications and Sounds, then come back and tap Turn on alerts." : "Notifications were blocked for this site: tap the lock icon next to the address \u2192 Permissions (Site settings) \u2192 Notifications \u2192 Allow, then tap Turn on alerts.";
+  return "";
+}
 async function alertNudge() {
   if ($("#nudge") || await alertsState().catch(() => false)) return;
   const go = h("button", { class: "btn btn--cream", type: "button" }, h("span", {}, "Turn on alerts"));
-  const bar = h("div", { class: "nudge", id: "nudge" }, h("p", {}, h("b", {}, "New order alerts are off on this device. "), "Turn them on to get a loud notification for every order, even with the dashboard closed."), go);
-  go.addEventListener("click", () => busy(go, async () => { await alertsOn(); bar.remove(); toast("Alerts are on. Every new order will ring here."); }));
+  const msg = h("p", {}), x = h("button", { class: "nudge__x", type: "button", "aria-label": "Hide", onclick: () => bar.remove() }, "\u00d7");
+  const bar = h("div", { class: "nudge", id: "nudge" }, msg, go, x);
+  const paint = (err) => {
+    const why = err || alertBlocker();
+    msg.replaceChildren(h("b", {}, "New order alerts are off on this device. "), why ? h("span", { class: "nudge__why" }, why) : "Turn them on to get a loud notification for every order, even with the dashboard closed.");
+  };
+  paint();
+  go.addEventListener("click", async () => {
+    go.disabled = true; go.classList.add("is-busy");
+    try { await alertsOn(); bar.remove(); toast("Alerts are on. Every new order will ring here."); }
+    catch (e) { paint(alertBlocker() || `It did not work: ${e.message || e}. Send this message to your developer.`); }
+    finally { go.disabled = false; go.classList.remove("is-busy"); }
+  });
   document.body.append(bar);
 }
 async function refreshBadges() {
@@ -891,8 +912,10 @@ async function watchOrders() {
 }
 const b64 = (s) => Uint8Array.from(atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 async function alertsOn() {
-  if (!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error(/iPhone|iPad/.test(navigator.userAgent) ? "On iPhone: Share → Add to Home Screen, open the dashboard from there, then turn alerts on" : "This browser can't receive alerts");
-  if (await Notification.requestPermission() !== "granted") throw new Error("Alerts were blocked: allow notifications for this site in the browser settings");
+  const block = alertBlocker();
+  if (block && window.Notification?.permission !== "denied") throw new Error(block);
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") throw new Error(alertBlocker() || "Notifications were not allowed. Tap Turn on alerts again and choose Allow.");
   const reg = await navigator.serviceWorker.register("sw.js", { scope: "./" });
   await navigator.serviceWorker.ready;
   const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
