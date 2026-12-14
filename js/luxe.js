@@ -1,5 +1,8 @@
 // The gift box builder on the home page: pick three bottles, the lid closes, the third is the gift.
-import { $, $$, el, money, photo, products, brandOf, cart } from "./shop.js";
+import { $, $$, el, money, products, brandOf, cart } from "./shop.js";
+
+// the bottles cut out of their white backdrop, so they float on the page
+const cut = (p) => `assets/cut/${p.id}.webp`;
 
 // ---------- gift box ----------
 (function giftBox() {
@@ -17,7 +20,7 @@ import { $, $$, el, money, photo, products, brandOf, cart } from "./shop.js";
       s.classList.toggle("is-full", !!p);
       s.classList.toggle("is-gift", i === 2);
       if (p) {
-        s.append(el("img", { src: photo(p), alt: p.name }), el("button", { type: "button", className: "gift__x", ariaLabel: `Remove ${p.name}`, textContent: "×", onclick: () => toggle(p) }));
+        s.append(el("img", { src: cut(p), alt: p.name }), el("button", { type: "button", className: "gift__x", ariaLabel: `Remove ${p.name}`, textContent: "×", onclick: () => toggle(p) }));
       } else s.append(el("span", { textContent: i === 2 ? "Gift" : `0${i + 1}` }));
     });
     for (const li of $$("li", list)) li.classList.toggle("is-on", chosen.some((p) => String(p.id) === li.dataset.id));
@@ -44,9 +47,10 @@ import { $, $$, el, money, photo, products, brandOf, cart } from "./shop.js";
     const items = byPop.filter((p) => filter === "all" || p.gender === filter);
     list.replaceChildren(...items.map((p) => {
       const li = el("li", { className: "gift__pick" }, el("button", { type: "button", onclick: () => toggle(p), ariaLabel: `Choose ${p.name}` },
-        el("span", { className: "gift__pick-img" }, el("img", { src: photo(p), alt: "", loading: "lazy", decoding: "async" }), el("i", { textContent: "✓" })),
+        el("span", { className: "gift__pick-img" }, el("img", { src: cut(p), alt: "", loading: "lazy", decoding: "async" }), el("i", { textContent: "✓" })),
         el("small", { textContent: brandOf[p.brand].title }), el("b", { textContent: p.name }), el("span", { textContent: money(p.price) })));
       li.dataset.id = p.id;
+      li.style.setProperty("--d", (Math.random() * 5).toFixed(2)); // each bottle floats on its own beat
       return li;
     }));
     list.scrollLeft = 0;
