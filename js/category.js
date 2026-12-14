@@ -1,4 +1,4 @@
-import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit } from "./shop.js?v=71";
+import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit } from "./shop.js?v=72";
 
 // ?c=men | women | designer | east | all     or     ?b=<brand key>
 const query = new URLSearchParams(location.search);
