@@ -52,8 +52,8 @@ const ago = (d) => {
   return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: new Date(d).getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
 };
 const when = (d) => new Date(d).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-const imgOf = (p) => p.image || `../assets/thumbs/${p.id}.webp?v=9`;
-const bigOf = (p) => p.image || `../assets/products/${p.id}.webp?v=9`;
+const imgOf = (p) => p.image || `../assets/thumbs/${p.id}.webp?v=10`;
+const bigOf = (p) => p.image || `../assets/products/${p.id}.webp?v=10`;
 const waLink = (phone, text = "") => `https://wa.me/20${String(phone || "").replace(/\D/g, "").replace(/^0/, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 const STATUS = { new: "New", confirmed: "Confirmed", shipped: "On its way", delivered: "Delivered", cancelled: "Cancelled" };
 const SIZES = [30, 40, 50, 100, 150, 200];
@@ -271,11 +271,11 @@ VIEWS.overview = async (range = "30") => {
         d.recent.length ? h("div", { class: "table-wrap", style: "border:0" }, h("table", {}, h("tbody", {}, d.recent.map((o) =>
           h("tr", { class: "is-link", onclick: () => openOrder(o.id) }, h("td", {}, h("b", {}, o.id), h("br"), h("small", { style: "color:var(--muted)" }, ago(o.created))), h("td", {}, o.name), h("td", {}, pill(o.status)), h("td", { class: "num money" }, egp(o.total))))))) : h("p", { class: "empty" }, "No orders yet")),
       h("div", { class: "card" }, h("h2", {}, "Best sellers"),
-        d.top.length ? h("ul", { class: "list" }, d.top.map((t, i) => h("li", {}, h("span", { class: "rank" }, i + 1), h("img", { class: "thumb", src: `../assets/thumbs/${t.id}.webp?v=9`, alt: "" }), h("div", {}, h("b", {}, t.name), h("br"), h("small", { style: "color:var(--muted)" }, `${t.qty} sold`)), h("span", { class: "r money" }, egp(t.revenue))))) : h("p", { class: "empty" }, "Nothing sold in this period"))),
+        d.top.length ? h("ul", { class: "list" }, d.top.map((t, i) => h("li", {}, h("span", { class: "rank" }, i + 1), h("img", { class: "thumb", src: `../assets/thumbs/${t.id}.webp?v=10`, alt: "" }), h("div", {}, h("b", {}, t.name), h("br"), h("small", { style: "color:var(--muted)" }, `${t.qty} sold`)), h("span", { class: "r money" }, egp(t.revenue))))) : h("p", { class: "empty" }, "Nothing sold in this period"))),
     h("div", { class: "grid g2", style: "margin-top:16px" },
       h("div", { class: "card" }, h("h2", {}, "Visitors per day"), barChart(labels, d.byDay.map((r) => r.visitors))),
       h("div", { class: "card" }, h("h2", {}, "Low stock", h("small", {}, h("a", { href: "#inventory" }, "Inventory →"))),
-        d.lowStock.length ? h("ul", { class: "list" }, d.lowStock.map((s) => h("li", {}, h("img", { class: "thumb", src: `../assets/thumbs/${s.id}.webp?v=9`, alt: "" }), h("div", {}, h("b", {}, s.name), h("br"), h("small", {}, `${s.ml} ml`)), h("span", { class: `r pill ${s.stock ? "s-confirmed" : "s-out"}` }, s.stock ? `${s.stock} left` : "Out of stock")))) : h("p", { class: "empty" }, "Every bottle is well stocked"))),
+        d.lowStock.length ? h("ul", { class: "list" }, d.lowStock.map((s) => h("li", {}, h("img", { class: "thumb", src: `../assets/thumbs/${s.id}.webp?v=10`, alt: "" }), h("div", {}, h("b", {}, s.name), h("br"), h("small", {}, `${s.ml} ml`)), h("span", { class: `r pill ${s.stock ? "s-confirmed" : "s-out"}` }, s.stock ? `${s.stock} left` : "Out of stock")))) : h("p", { class: "empty" }, "Every bottle is well stocked"))),
   ];
 };
 
@@ -316,7 +316,7 @@ async function openOrder(id) {
       h("a", { class: "btn btn--sm btn--ghost", href: waLink(c.phone, `Hello ${c.name.split(" ")[0]}, this is OVA about your order ${o.id}.`), target: "_blank" }, ico("wa"), h("span", {}, "WhatsApp")),
       o.status !== "cancelled" ? h("button", { class: "btn btn--sm btn--danger", onclick: (e) => { if (confirm("Cancel this order? The bottles go back into stock.")) set({ status: "cancelled" }, e.currentTarget); } }, h("span", {}, "Cancel order")) : h("button", { class: "btn btn--sm btn--ghost", onclick: (e) => set({ status: "new" }, e.currentTarget) }, h("span", {}, "Restore order"))),
     h("div", { class: "card", style: "margin-bottom:14px" }, h("h2", {}, "Items"),
-      h("ul", { class: "list" }, o.items.map((i) => h("li", {}, h("img", { class: "thumb", src: `../assets/thumbs/${i.id}.webp?v=9`, alt: "" }), h("div", {}, h("b", {}, i.name), h("br"), h("small", { style: "color:var(--muted)" }, `${i.ml} ml · ${i.qty} × ${egp(i.price)}`), i.was ? h("small", { class: "price-was" }, egp(i.was)) : null), h("span", { class: "r" }, egp(i.qty * i.price))))),
+      h("ul", { class: "list" }, o.items.map((i) => h("li", {}, h("img", { class: "thumb", src: `../assets/thumbs/${i.id}.webp?v=10`, alt: "" }), h("div", {}, h("b", {}, i.name), h("br"), h("small", { style: "color:var(--muted)" }, `${i.ml} ml · ${i.qty} × ${egp(i.price)}`), i.was ? h("small", { class: "price-was" }, egp(i.was)) : null), h("span", { class: "r" }, egp(i.qty * i.price))))),
       h("hr", { style: "border:0;border-top:1px solid var(--line);margin:14px 0" }),
       h("dl", { class: "kv" },
         h("dt", {}, "Subtotal"), h("dd", {}, egp(o.totals.gross)),
