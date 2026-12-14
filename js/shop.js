@@ -22,7 +22,7 @@ async function loadStore() {
     if (r.ok) return { ...(await r.json()), live: true };
   } catch { /* offline or no database yet */ }
   const d = await fetch("assets/catalog.json").then((r) => r.json());
-  for (const p of d.products) p.sizes = [{ ml: Number(/(\d+)\s*ml/i.exec(p.name)?.[1]) || 100, price: p.price, stock: null, sale: 0 }];
+  for (const p of d.products) p.sizes = [{ ml: p.ml || Number(/(\d+)\s*ml/i.exec(p.name)?.[1]) || 100, price: p.price, stock: null, sale: 0 }];
   return { ...d, placements: {}, settings: {}, live: false };
 }
 const data = await loadStore();
@@ -41,6 +41,8 @@ export const group = (Number(offer.buy) || 2) + (Number(offer.get) || 1);
 export const offerName = (comma = "") => `Buy ${offer.buy}${comma} get ${offer.get}`;
 
 // a size of a product, its price after any sale, and how many are left (null: not known)
+// the sizes the dashboard has on, as small boxes under the name
+export const mlChips = (p) => el("div", { className: "ml-chips" }, ...(p.sizes || []).map((z) => el("span", { textContent: `${z.ml} ml` })));
 export const sizeOf = (p, ml) => p.sizes?.find((z) => z.ml === ml) || p.sizes?.[0] || { ml: 100, price: p.price, stock: null, sale: 0 };
 export function priceOf(p, ml) {
   const z = sizeOf(p, ml), pct = salePct(p, z, settings.sale);
@@ -91,7 +93,7 @@ export function card(p) {
   const add = el("button", { className: "add" + (out ? " is-out" : ""), type: "button", textContent: out ? "Out of stock" : "Add to bag", ariaLabel: out ? `${p.name} is out of stock` : `Add ${p.name} to bag`, disabled: out });
   add.addEventListener("click", () => cart.add(p.id, $("img", body)));
   const item = el("li", { className: "card", id: `p-${p.id}` }, body, el("div", { className: "card__info" },
-    el("div", {}, el("small", { className: "card__brand", textContent: brandOf[p.brand].title }), el("h3", {}, el("a", { href: `product.html?id=${p.id}`, textContent: p.name })), el("p", {}, priceTag(p))), add));
+    el("div", {}, el("small", { className: "card__brand", textContent: brandOf[p.brand].title }), el("h3", {}, el("a", { href: `product.html?id=${p.id}`, textContent: p.name })), mlChips(p), el("p", {}, priceTag(p))), add));
   // the picture opens the product, unless a row was being dragged
   body.addEventListener("click", () => { if (!body.closest(".is-dragging")) location.href = `product.html?id=${p.id}`; });
   wire(item);
@@ -183,7 +185,7 @@ const ICON = {
 const svg = (name) => { const s = el("span", { className: "ico" }); s.innerHTML = ICON[name]; return s; };
 
 // bottle size in ml: from the name (200ml, 40ml...), 100 when the name has none
-export const mlOf = (p) => Number(/(\d+)\s*ml/i.exec(p?.name || "")?.[1]) || 100;
+export const mlOf = (p) => p?.sizes?.[0]?.ml || p?.ml || Number(/(\d+)\s*ml/i.exec(p?.name || "")?.[1]) || 100;
 
 export const cart = (() => {
   let state = { lines: [], note: "", gift: false, code: "" };

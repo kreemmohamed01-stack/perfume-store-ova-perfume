@@ -74,7 +74,7 @@ export function ensure() {
     // every bottle gets the six sizes; only its own size is on, with 5 in stock
     await q(`insert into sizes (product_id, ml, active, price, stock) select product_id, ml, active, price, stock from jsonb_to_recordset($1::jsonb)
       as t(product_id int, ml int, active boolean, price int, stock int) on conflict do nothing`,
-      J(cat.products.flatMap((p) => SIZES.map((ml) => ({ product_id: p.id, ml, active: ml === mlOf(p.name), price: p.price, stock: ml === mlOf(p.name) ? 5 : 0 })))));
+      J(cat.products.flatMap((p) => SIZES.map((ml) => ({ product_id: p.id, ml, active: ml === (p.ml || mlOf(p.name)), price: p.price, stock: ml === (p.ml || mlOf(p.name)) ? 5 : 0 })))));
     await q(`insert into categories (key, title, pos) values ('men','Men',0),('women','Women',1),('designer','Designer',2),('east','Middle Eastern',3) on conflict do nothing`);
     await q(`insert into settings (key, value) values ('offer', '{"on":true,"buy":2,"get":1}'), ('sale', '{"on":false,"pct":0}') on conflict do nothing`);
   })().catch((e) => { ready = null; throw e; });
