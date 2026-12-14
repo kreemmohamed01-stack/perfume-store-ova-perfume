@@ -132,7 +132,7 @@ function start(name) {
   }
   route();
   refreshBadges();
-  if (!watching) { watching = true; watchOrders(); setInterval(watchOrders, 20000); addEventListener("visibilitychange", watchOrders); navigator.serviceWorker?.register("sw.js", { scope: "./" }).catch(() => {}); }
+  if (!watching) { watching = true; watchOrders(); setInterval(watchOrders, 60000); addEventListener("visibilitychange", watchOrders); navigator.serviceWorker?.register("sw.js", { scope: "./" }).catch(() => {}); }
 }
 let watching = false;
 async function refreshBadges() {

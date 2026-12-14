@@ -1,4 +1,4 @@
-import { $, $$, chrome, motionKit } from "./shop.js?v=90";
+import { $, $$, chrome, motionKit } from "./shop.js?v=91";
 
 chrome({ isStuck: () => true });
 

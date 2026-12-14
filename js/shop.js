@@ -293,7 +293,7 @@ export const cart = (() => {
   }
 
   function paint() {
-    const t = totals(), n = t.count;
+    const t = totals(), n = units(), k = t.count; // n: everything in the bag; k: bottles that count toward the offer (gift sets do not)
     list.replaceChildren(...state.lines.map((l) => row(l, t.freeBy[keyOf(l)] || 0)));
     const blocked = api.blocked();
     checkout.disabled = view.disabled = false;
@@ -301,10 +301,10 @@ export const cart = (() => {
     empty.hidden = n > 0;
     for (const node of [list, tools, recs, bottom, offer]) node.hidden = n === 0;
     $("p", offer).innerHTML = "";
-    $("p", offer).append(...offerLine(n, t.free));
-    $(".cart__progress i", offer).style.width = `${offerProgress(n) * 100}%`;
-    offer.classList.toggle("is-done", n > 0 && n % group === 0);
-    if (!offerOn) offer.hidden = true;
+    $("p", offer).append(...offerLine(k, t.free));
+    $(".cart__progress i", offer).style.width = `${offerProgress(k) * 100}%`;
+    offer.classList.toggle("is-done", k > 0 && k % group === 0);
+    if (!offerOn || !k) offer.hidden = true;
     freeLine.hidden = !t.free;
     $("span:last-child", freeLine).textContent = `- ${money(t.free)}`;
     $("span", subtotal).replaceChildren(...(t.free ? [el("s", { textContent: money(t.gross) }), " "] : []), money(t.total + (state.lines.length ? SHIPPING : 0)));

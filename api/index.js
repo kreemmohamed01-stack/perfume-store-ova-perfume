@@ -114,7 +114,7 @@ async function priceOrder(items, code) {
 // ---------- routes ----------
 const routes = {
   // public
-  "GET store": async (req, res) => send(res, 200, await storeData(), { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" }),
+  "GET store": async (req, res) => send(res, 200, await storeData(), { "Cache-Control": "public, max-age=0, s-maxage=120, stale-while-revalidate=86400" }),
 
   "GET stock": async (req, res, url) => {
     const ids = (url.searchParams.get("ids") || "").split(",").map(Number).filter(Boolean).slice(0, 60);

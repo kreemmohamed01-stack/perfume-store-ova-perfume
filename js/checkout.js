@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=90";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=91";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";
@@ -47,7 +47,7 @@ function paint() {
   $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${sizeLabel(l.product, l.ml, l.box)} × ${l.qty}`), el("span", { textContent: money(l.price * l.qty) }))));
   $("#empty").hidden = lines.length > 0;
   $("#items").hidden = !lines.length;
-  $("#itemCount").textContent = t.count;
+  $("#itemCount").textContent = lines.reduce((n, l) => n + l.qty, 0);
   $("#subtotal").textContent = money(t.gross);
   $("#sideSub").textContent = money(t.gross);
   $("#discountRow").hidden = $("#sideDiscRow").hidden = !t.free;
