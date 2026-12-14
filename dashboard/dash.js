@@ -885,7 +885,8 @@ async function watchOrders() {
   try {
     const o = await api("admin/latest");
     if (o.id && lastOrder && o.id !== lastOrder) alarm({ ...o, title: egp(o.total), body: o.name });
-    if (o.id) { lastOrder = o.id; localStorage.setItem("ova-last-order", o.id); }
+    lastOrder = o.id || "none"; // "none": no orders yet, so the very first one rings too
+    localStorage.setItem("ova-last-order", lastOrder);
   } catch { /* try again next round */ }
 }
 const b64 = (s) => Uint8Array.from(atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
