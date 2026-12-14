@@ -1,8 +1,8 @@
 // The gift box builder on the home page: pick three bottles, the lid closes, the third is the gift.
-import { $, $$, el, money, products, brandOf, cart } from "./shop.js?v=63";
+import { $, $$, el, money, products, brandOf, cart } from "./shop.js?v=64";
 
 // the bottles cut out of their white backdrop, so they float on the page
-const cut = (p) => `assets/cut/${p.id}.webp?v=3`;
+const cut = (p) => `assets/cut/${p.id}.webp?v=4`;
 
 // ---------- gift box ----------
 (function giftBox() {
