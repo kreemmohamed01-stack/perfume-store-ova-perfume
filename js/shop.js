@@ -130,6 +130,9 @@ const ICON = {
 };
 const svg = (name) => { const s = el("span", { className: "ico" }); s.innerHTML = ICON[name]; return s; };
 
+// bottle size in ml: from the name (200ml, 40ml...), 100 when the name has none
+export const mlOf = (p) => Number(/(\d+)\s*ml/i.exec(p?.name || "")?.[1]) || 100;
+
 export const cart = (() => {
   let state = { lines: [], note: "", gift: false, code: "" };
   try { state = { ...state, ...JSON.parse(localStorage.getItem("ova-cart")) }; } catch { /* first visit or storage blocked */ }
@@ -217,6 +220,7 @@ export const cart = (() => {
       el("div", { className: "cart__info" },
         el("a", { className: "cart__title", href: `product.html?id=${p.id}`, textContent: p.name }),
         el("p", { className: "cart__brand", textContent: brandOf[p.brand].title }),
+        el("p", { className: "cart__ml", textContent: `Size · ${line.ml || mlOf(p)} ml` }),
         el("p", { className: "cart__price" }, money(p.price), freeUnits ? el("span", { className: "cart__free", textContent: freeUnits === line.qty ? "Free" : `${freeUnits} free` }) : null),
         el("div", { className: "cart__actions" }, el("div", { className: "qty" }, minus, input, plus), remove)));
   }
@@ -256,7 +260,7 @@ export const cart = (() => {
   drawer.addEventListener("cancel", (e) => { e.preventDefault(); api.close(); });
 
   const api = {
-    lines: () => state.lines.map((l) => ({ ...l, product: byId[l.id] })),
+    lines: () => state.lines.map((l) => ({ ...l, ml: l.ml || mlOf(byId[l.id]), product: byId[l.id] })),
     totals,
     extras: () => ({ note: state.note, gift: state.gift, code: state.code }),
     clear() { state = { lines: [], note: "", gift: false, code: "" }; save(); paint(); },
@@ -272,10 +276,10 @@ export const cart = (() => {
       for (const s of $$(".cart__sheet", drawer)) shut(s);
       setTimeout(() => drawer.close(), 450);
     },
-    add(id, from) {
+    add(id, from, ml) {
       const line = state.lines.find((l) => l.id === id);
-      if (line) line.qty = Math.min(20, line.qty + 1);
-      else state.lines.push({ id, qty: 1 });
+      if (line) { line.qty = Math.min(20, line.qty + 1); if (ml) line.ml = ml; }
+      else state.lines.push({ id, qty: 1, ml: ml || mlOf(byId[id]) });
       save();
       paint();
       const done = () => bump(); // the cart opens only when the bag is tapped

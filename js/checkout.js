@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine } from "./shop.js?v=70";
+import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine } from "./shop.js?v=71";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201099136720";
@@ -37,10 +37,10 @@ function paint() {
   const lines = cart.lines(), t = cart.totals();
   const row = (l) => el("li", {},
     el("img", { src: photo(l.product), alt: "" }),
-    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `Qty ${l.qty} × ${money(l.product.price)}` })),
+    el("div", {}, el("b", { textContent: l.product.name }), el("span", { className: "qtyline", textContent: `${l.ml} ml · Qty ${l.qty} × ${money(l.product.price)}` })),
     el("span", { className: "price", textContent: money(l.product.price * l.qty) }));
   $("#items").replaceChildren(...lines.map(row));
-  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `× ${l.qty}`), el("span", { textContent: money(l.product.price * l.qty) }))));
+  $("#sideItems").replaceChildren(...lines.map((l) => el("li", {}, el("img", { src: photo(l.product), alt: "" }), el("div", {}, el("b", { textContent: l.product.name }), `${l.ml} ml × ${l.qty}`), el("span", { textContent: money(l.product.price * l.qty) }))));
   $("#empty").hidden = lines.length > 0;
   $("#items").hidden = !lines.length;
   $("#itemCount").textContent = t.count;
@@ -125,7 +125,7 @@ function place() {
     new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }),
     "",
     "*Items*",
-    ...lines.map((l) => `• ${l.product.name} × ${l.qty} = ${money(l.product.price * l.qty)}`),
+    ...lines.map((l) => `• ${l.product.name} (${l.ml} ml) × ${l.qty} = ${money(l.product.price * l.qty)}`),
     "",
     `Subtotal: ${money(t.gross)}`,
     t.free ? `Buy 2 get 1 gift: -${money(t.free)}` : null,
@@ -152,7 +152,7 @@ function place() {
   const order = {
     id, at: new Date().toISOString(), status: "new", text,
     customer: { name: v("name"), phone: v("phone"), address: v("address"), area: v("area"), city: v("city"), notes: v("notes") },
-    items: lines.map((l) => ({ id: l.id, name: l.product.name, qty: l.qty, price: l.product.price })),
+    items: lines.map((l) => ({ id: l.id, name: l.product.name, ml: l.ml, qty: l.qty, price: l.product.price })),
     totals: { gross: t.gross, gift: t.free, total: t.total },
     payment: { method: PAY[pay], ...(pre ? { from: v(`${pre}From`), amount: v(`${pre}Amount`), screenshot: proofs[`${pre}Proof`] } : {}) },
     extras,

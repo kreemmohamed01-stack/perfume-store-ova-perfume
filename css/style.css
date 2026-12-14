@@ -1763,3 +1763,7 @@ body { font-family: var(--sans); font-weight: 400; }
 .size.is-on { border-color: var(--wine); box-shadow: 0 12px 28px -12px rgb(54 10 27 / .8), inset 0 0 0 3px rgb(251 243 239 / .2); }
 .size:not(:disabled):hover { box-shadow: 0 10px 24px -10px rgb(54 10 27 / .55); }
 .size:disabled { color: rgb(54 10 27 / .35); background: rgb(54 10 27 / .03); }
+
+/* v71 size in the cart */
+.cart__ml { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: var(--wine); color: #fbf3ef; font-size: 10px; letter-spacing: .1em; vertical-align: 1px; }
+.cart__ml { display: inline-block; margin: 4px 0 2px; padding: 3px 10px; font-weight: 600; opacity: 1; }

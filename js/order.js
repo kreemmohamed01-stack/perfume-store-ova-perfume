@@ -1,6 +1,6 @@
 // The page a customer lands on once the order is placed: a thank-you, the full receipt,
 // where the order stands, and the WhatsApp step that confirms it with the shop.
-import { $, el, money, cart, chrome, motionKit } from "./shop.js?v=70";
+import { $, el, money, cart, chrome, motionKit } from "./shop.js?v=71";
 
 const SHOP_WHATSAPP = "201099136720";
 const id = new URLSearchParams(location.search).get("id");
@@ -28,7 +28,7 @@ if (!order) {
 
   $("#rcItems").append(...order.items.map((it) => el("li", {},
     el("span", { className: "rc-item__img" }, el("img", { src: `assets/cut/${it.id}.webp?v=7`, alt: "", loading: "lazy" })),
-    el("div", {}, el("b", { textContent: it.name }), el("span", { textContent: `${money(it.price)} × ${it.qty}` })),
+    el("div", {}, el("b", { textContent: it.name }), el("span", { textContent: `${it.ml ? it.ml + " ml · " : ""}${money(it.price)} × ${it.qty}` })),
     el("strong", { textContent: money(it.price * it.qty) }))));
 
   const row = (k, v, cls = "") => el("div", { className: cls }, el("dt", { textContent: k }), el("dd", { textContent: v }));

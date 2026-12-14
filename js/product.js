@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine } from "./shop.js?v=70";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, mlOf } from "./shop.js?v=71";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -15,7 +15,7 @@ $(".pdp__kind").textContent = `Mirror Eau de Parfum ${who}`;
 Object.assign($("#photo"), { srcset: `assets/thumbs/${product.id}.webp?v=7 380w, ${photo(product)} 1000w`, sizes: "(max-width: 860px) 300px, 540px", src: photo(product), alt: `${product.name} by ${house.title}`, fetchPriority: "high" });
 $(".pdp__price").textContent = money(product.price);
 // bottle sizes: the bottle's own size is open, the rest wait until the dashboard switches them on (product.sizes)
-const ml = Number(/(\d+)\s*ml/i.exec(product.name)?.[1]) || 100;
+const ml = mlOf(product);
 const open = new Set(product.sizes || [ml]);
 let chosen = ml;
 const sizeBox = $(".sizes");
@@ -98,7 +98,7 @@ $(".pdp__facts").append(...facts.map(([d, k, v]) => el("div", {}, icon(d), el("d
 // quantity, cart, buy now, wishlist
 const qty = $(".pdp__qty input");
 for (const b of $$(".pdp__qty .qty__btn")) b.addEventListener("click", () => { qty.value = Math.min(20, Math.max(1, Number(qty.value) + Number(b.dataset.step))); });
-const addAll = (from) => { const n = Math.max(1, Math.min(20, Number(qty.value) || 1)); for (let i = 0; i < n; i++) cart.add(product.id, i === 0 ? from : null); };
+const addAll = (from) => { const n = Math.max(1, Math.min(20, Number(qty.value) || 1)); for (let i = 0; i < n; i++) cart.add(product.id, i === 0 ? from : null, chosen); };
 $("#add").addEventListener("click", () => addAll($("#photo")));
 $("#buy").addEventListener("click", () => addAll(null));
 const fav = $(".pdp__fav");
