@@ -829,7 +829,7 @@ function prettyPath(p = "") {
 VIEWS.settings = async () => {
   const set = await api("admin/settings");
   const s = set.store || {};
-  const fields = { name: h("input", { value: s.name || "OVA Perfume" }), whatsapp: h("input", { value: s.whatsapp || "201099136720" }), instapay: h("input", { value: s.instapay || "" }), wallet: h("input", { value: s.wallet || "" }) };
+  const fields = { name: h("input", { value: s.name || "OVA Perfume" }), whatsapp: h("input", { value: s.whatsapp || "201151446372" }), instapay: h("input", { value: s.instapay || "" }), wallet: h("input", { value: s.wallet || "" }) };
   const save = h("button", { class: "btn" }, h("span", {}, "Save settings"));
   save.addEventListener("click", () => busy(save, async () => { await api("admin/settings", { store: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.value])) }); toast("Settings saved"); }));
   const f = (l, i) => h("label", { class: "f" }, h("span", {}, l), i);

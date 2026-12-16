@@ -546,7 +546,7 @@ export function chrome({ isStuck = () => true } = {}) {
 // ---------- footer, the same on every page ----------
 // The details are the ones the old site's footer carried; the shop links follow the new categories.
 const STORE = {
-  phone: "01099136720", whatsapp: "https://wa.me/201099136720", email: "A.salem8812@gmail.com",
+  phone: "01151446372", whatsapp: "https://wa.me/201151446372", email: "A.salem8812@gmail.com",
   facebook: "https://www.facebook.com/share/1BQfQ7iagG/", instagram: "https://www.instagram.com/ova_store.11/", tiktok: "https://www.tiktok.com/@ova_store.11",
 };
 // the real brand marks, in their own colours
