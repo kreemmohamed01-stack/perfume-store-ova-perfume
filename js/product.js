@@ -1,4 +1,4 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=92";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=93";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -99,7 +99,7 @@ else {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./notes3d.js?v=92").then(({ mountNotes }) => { mountNotes($(".notes3d"), layers); $(".notes3d").classList.add("is-3d"); }).catch(() => { /* no WebGL: the text list stays */ });
+    import("./notes3d.js?v=93").then(({ mountNotes }) => { mountNotes($(".notes3d"), layers); $(".notes3d").classList.add("is-3d"); }).catch(() => { /* no WebGL: the text list stays */ });
   }, { rootMargin: "600px 0px" });
   // only once the visitor starts moving through the page: a page that is just opened stays light
   const arm = () => { removeEventListener("scroll", arm); removeEventListener("pointerdown", arm); io.observe($(".notes3d")); };
