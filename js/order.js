@@ -27,7 +27,7 @@ if (!order) {
   $("#rcDate").textContent = at.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
   $("#rcItems").append(...order.items.map((it) => el("li", {},
-    el("span", { className: "rc-item__img" }, el("img", { src: `assets/cut/${it.id}.webp?v=14`, alt: "", loading: "lazy" })),
+    el("span", { className: "rc-item__img" }, el("img", { src: `assets/cut/${it.id}.webp?v=15`, alt: "", loading: "lazy" })),
     el("div", {}, el("b", { textContent: it.name }), el("span", { textContent: `${it.ml ? it.ml + (it.set ? " pieces · " : it.box ? " ml · with box · " : " ml · ") : ""}${money(it.price)} × ${it.qty}` })),
     el("strong", { textContent: money(it.price * it.qty) }))));
 
