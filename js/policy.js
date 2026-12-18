@@ -1,6 +1,7 @@
-import { $, $$, chrome, motionKit } from "./shop.js?v=95";
+import { $, $$, chrome, motionKit, breathe } from "./shop.js?v=96";
 
 chrome({ isStuck: () => true });
+await breathe();
 
 // the contents list follows you down the page
 const links = $$(".policy__toc a");

@@ -1,4 +1,4 @@
-import { $, $$, el, money, photo, cart, chrome, motionKit, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=95";
+import { $, $$, el, money, photo, cart, chrome, motionKit, breathe, offerLine, offerProgress, offerName, live, visitId, notice, SHIPPING, sizeLabel } from "./shop.js?v=96";
 
 // Orders reach the shop on WhatsApp: there is no order server yet.
 const SHOP_WHATSAPP = "201151446372";
@@ -226,6 +226,7 @@ form.addEventListener("input", () => {
 cart.sync().then(paint);
 paint();
 chrome({ isStuck: () => true });
+await breathe();
 const kit = motionKit();
 if (kit) {
   const { gsap, letters } = kit;

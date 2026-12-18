@@ -6,6 +6,8 @@ export const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter((k) => k != null));
   return node;
 };
+// hand the browser back control, so start-up runs as short steps instead of one long freeze
+export const breathe = () => new Promise((r) => setTimeout(r, 0));
 export const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const phone = matchMedia("(max-width: 700px)").matches;
 const NUM = new Intl.NumberFormat("en-US"); // toLocaleString builds a new formatter on every call
@@ -499,7 +501,9 @@ export function chrome({ isStuck = () => true } = {}) {
   addEventListener("scroll", () => { if (open && !menu.matches(":hover")) menu.style.top = `${header.getBoundingClientRect().bottom + 8}px`; }, { passive: true });
   const here = (location.pathname.split("/").pop() || "index.html") + location.search;
   for (const a of $$("a", menu)) if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
-  let lastY = scrollY;
+  let lastY = 0; // read in the first frame: reading scrollY now would force a full layout mid start-up
+  requestAnimationFrame(() => { lastY = scrollY; });
+  header.classList.add("is-stuck");
   const paintHeader = () => {
     // one navbar on every page: same colour, same icons, all the time
     header.classList.add("is-stuck");
@@ -509,7 +513,6 @@ export function chrome({ isStuck = () => true } = {}) {
   };
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);
-  paintHeader();
 
   for (const bag of $$(".bag")) bag.addEventListener("click", (e) => { e.preventDefault(); cart.open(); });
 

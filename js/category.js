@@ -1,4 +1,4 @@
-import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, ordered, catOf, inCategory } from "./shop.js?v=95";
+import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, breathe, ordered, catOf, inCategory } from "./shop.js?v=96";
 
 // ?c=men | women | designer | east | all     or     ?b=<brand key>
 const query = new URLSearchParams(location.search);
@@ -77,6 +77,7 @@ function paint(animate) {
 }
 
 chrome({ isStuck: () => true });
+await breathe();
 const kit = motionKit();
 paint(false);
 

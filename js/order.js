@@ -1,6 +1,6 @@
 // The page a customer lands on once the order is placed: a thank-you, the full receipt,
 // where the order stands, and the WhatsApp step that confirms it with the shop.
-import { $, el, money, cart, chrome, motionKit, offerName } from "./shop.js?v=95";
+import { $, el, money, cart, chrome, motionKit, breathe, offerName } from "./shop.js?v=96";
 
 const SHOP_WHATSAPP = "201151446372";
 const id = new URLSearchParams(location.search).get("id");
@@ -8,6 +8,7 @@ let order = null;
 try { order = (JSON.parse(localStorage.getItem("ova-orders")) || []).find((o) => o.id === id) || null; } catch { /* storage blocked */ }
 
 chrome({ isStuck: () => true });
+await breathe();
 
 if (!order) {
   $(".rc-hero").hidden = true; $(".rc-track").hidden = true; $(".rc-paper").hidden = true;

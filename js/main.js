@@ -1,7 +1,5 @@
-import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, ordered, live, categories, inCategory } from "./shop.js?v=95";
+import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, breathe, ordered, live, categories, inCategory } from "./shop.js?v=96";
 
-// hand the browser back control between sections, so start-up never freezes the page in one long task
-const breathe = () => new Promise((r) => setTimeout(r, 0));
 // ---------- content ----------
 const arrivals = ordered(products.filter((p) => p.isNew), "home:arrivals");
 $("#count").textContent = arrivals.length;
@@ -65,6 +63,7 @@ new IntersectionObserver(([e], io) => {
 }, { rootMargin: "1200px 0px" }).observe($("#houses"));
 
 chrome({ isStuck: () => $(".marquee").getBoundingClientRect().top < 90 });
+await breathe();
 
 // snow over the winter scene
 for (const sky of $$(".snow")) {
