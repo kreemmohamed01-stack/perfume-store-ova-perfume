@@ -8,7 +8,8 @@ export const el = (tag, props = {}, ...kids) => {
 };
 export const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const phone = matchMedia("(max-width: 700px)").matches;
-export const money = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
+const NUM = new Intl.NumberFormat("en-US"); // toLocaleString builds a new formatter on every call
+export const money = (n) => `${NUM.format(Math.round(n))} EGP`;
 export const photo = (p) => p.image || `assets/products/${p.id}.webp?v=15`;
 export const thumb = (p) => p.image || `assets/thumbs/${p.id}.webp?v=15`;
 import { salePct, finalPrice, offerTotals, SHIPPING } from "./pricing.js?v=3";
@@ -514,7 +515,8 @@ export function chrome({ isStuck = () => true } = {}) {
 
   // search across the whole catalog, by name, house or note
   const search = $(".search"), field = $("input", search);
-  const found = products.map((p) => {
+  let found = [];
+  const build = () => products.map((p) => {
     const button = el("button", { type: "button" },
       el("img", { src: thumb(p), alt: "", loading: "lazy" }),
       el("b", {}, p.name, el("small", { textContent: brandOf[p.brand]?.title || "" })),
@@ -537,7 +539,7 @@ export function chrome({ isStuck = () => true } = {}) {
   };
   field.addEventListener("input", filter);
   $(".header__search").addEventListener("click", () => {
-    if (!built) { built = true; $(".search__list").append(...found.map((f) => f.item)); }
+    if (!built) { built = true; found = build(); $(".search__list").append(...found.map((f) => f.item)); } // built on first open, not on every page load
     field.value = ""; filter(); search.showModal(); field.focus();
   });
   $(".search__close").addEventListener("click", () => search.close());

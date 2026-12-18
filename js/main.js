@@ -1,5 +1,7 @@
-import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, ordered, live, categories, inCategory } from "./shop.js?v=94";
+import { $, $$, el, fine, brands, products, brandOf, logo, card, rail, chrome, motionKit, ordered, live, categories, inCategory } from "./shop.js?v=95";
 
+// hand the browser back control between sections, so start-up never freezes the page in one long task
+const breathe = () => new Promise((r) => setTimeout(r, 0));
 // ---------- content ----------
 const arrivals = ordered(products.filter((p) => p.isNew), "home:arrivals");
 $("#count").textContent = arrivals.length;
@@ -73,6 +75,7 @@ for (const sky of $$(".snow")) {
   }));
 }
 
+await breathe();
 // ---------- hero carousel: swipe it, or it moves on every five seconds ----------
 (function carousel() {
   const hero = $(".hero"), track = $(".hero__track"), slides = $$(".slide", track);
@@ -207,6 +210,7 @@ for (const tile of $$(".cat")) {
 }
 
 
+await breathe();
 // ---------- reviews: the customers' own WhatsApp messages, on a turning 3D ring ----------
 (function reviews() {
   const REVIEWS = [
@@ -280,6 +284,7 @@ for (const tile of $$(".cat")) {
   })(last);
 })();
 
+await breathe();
 // ---------- motion: decoration only, the page is complete without it ----------
 const kit = motionKit();
 if (kit) {
@@ -322,6 +327,7 @@ if (kit) {
   // marquees drift, and hurry with the scroll
   // the marquee runs as a CSS animation on the compositor: no script work per frame
 
+  await breathe();
   for (const title of $$(".section-title")) {
     gsap.from(letters(title), { yPercent: 110, rotate: 10, opacity: 0, stagger: .035, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: title, start: "top 85%" } });
   }
@@ -349,6 +355,7 @@ if (kit) {
   // the marquee leans with the speed of the scroll
 
 
+  await breathe();
   // Categories, tied to the scroll as on vonder.ai / jeppesen.dev: each picture is uncovered from
   // the bottom with rounded corners that straighten, the second one a beat behind the first.
   // The pictures end whole and still, so nothing is cropped once they arrive.
@@ -370,6 +377,7 @@ if (kit) {
   gsap.fromTo(".lineup__frame", { clipPath: "inset(8% 5% 8% 5% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: ".lineup", start: "top bottom", end: "center center", scrub: true } });
   gsap.fromTo(".lineup img", { scale: 1.35, xPercent: 6 }, { scale: 1, xPercent: -6, ease: "none", scrollTrigger: { trigger: ".lineup", start: "top bottom", end: "bottom top", scrub: true } });
 
+  await breathe();
   // Sections arrive the way they do on flyward.com: each one grows from a rounded card to full
   // width as it rises into view, tied to the scroll.
   for (const sec of $$(".arrivals, .lineup, .gift, .reviews")) {

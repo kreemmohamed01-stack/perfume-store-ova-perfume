@@ -1,7 +1,7 @@
 // "The anatomy of a scent": one bottle in the middle of a pinned stage. As the page scrolls, its
 // pyramid opens tier by tier: the top notes rise above it, the heart spreads to its sides and the
 // base settles below, each note a small 3D object that flies out of the bottle.
-import { $, $$, el, money, products, brandOf, cart } from "./shop.js?v=94";
+import { $, $$, el, money, products, brandOf, cart } from "./shop.js?v=95";
 
 const root = $("#anatomy");
 const HERO_ID = 27; // Khamrah
@@ -88,7 +88,7 @@ if (root && hero) {
   let three = null;
   const startThree = async () => {
     try {
-      const { THREE, build, kindOf } = await import("./notes3d.js?v=94");
+      const { THREE, build, kindOf } = await import("./notes3d.js?v=95");
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(mobile ? 1.5 : 2, devicePixelRatio));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -155,13 +155,14 @@ if (root && hero) {
   };
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); startThree(); } }, { rootMargin: "1200px 0px" }).observe(root);
 
-  let lastP = -1;
-  (function frame() {
+  // the frame loop runs only while the section is on screen; off screen it costs nothing
+  let lastP = -1, near = false, looping = false;
+  function frame() {
+    if (!near) { looping = false; return; }
     requestAnimationFrame(frame);
-    const r = root.getBoundingClientRect();
-    if (r.bottom < -50 || r.top > innerHeight + 50) return;
     const p = progress();
     if (p !== lastP) { paintHtml(p); lastP = p; }
     three?.();
-  })();
+  }
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !looping) { looping = true; requestAnimationFrame(frame); } }, { rootMargin: "50px 0px" }).observe(root);
 }

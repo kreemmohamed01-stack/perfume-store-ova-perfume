@@ -1,5 +1,5 @@
 // The gift box builder on the home page: pick three bottles, the lid closes, the third is the gift.
-import { $, $$, el, money, products, brandOf, cart, offer, offerOn, group, priceOf, soldOut, sizeOf, offerName } from "./shop.js?v=94";
+import { $, $$, el, money, products, brandOf, cart, offer, offerOn, group, priceOf, soldOut, sizeOf, offerName } from "./shop.js?v=95";
 
 // the bottles cut out of their white backdrop, so they float on the page
 const cut = (p) => `assets/cut/${p.id}.webp?v=15`;
@@ -83,5 +83,8 @@ const cut = (p) => `assets/cut/${p.id}.webp?v=15`;
   addEventListener("pointerup", () => { if (from?.moved) list.addEventListener("click", (e) => e.stopPropagation(), { capture: true, once: true }); from = null; });
   list.addEventListener("dragstart", (e) => e.preventDefault());
   $(".gift__head .eyebrow", root).textContent = `${offerName(",")} free`;
-  fill();
+  paint();
+  // the row of bottles is built only when the box comes near the screen, not during page load
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fill(); } }, { rootMargin: "1000px 0px" });
+  io.observe(root);
 })();
