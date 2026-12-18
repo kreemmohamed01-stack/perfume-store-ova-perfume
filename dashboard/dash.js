@@ -133,7 +133,7 @@ function start(name) {
   route();
   refreshBadges();
   alertNudge();
-  if (!watching) { watching = true; watchOrders(); setInterval(watchOrders, 60000); addEventListener("visibilitychange", watchOrders); navigator.serviceWorker?.register("sw.js", { scope: "./" }).catch(() => {}); }
+  if (!watching) { watching = true; watchOrders(); setInterval(watchOrders, 300000); addEventListener("visibilitychange", watchOrders); navigator.serviceWorker?.register("sw.js", { scope: "./" }).catch(() => {}); }
 }
 let watching = false;
 // a bar that keeps asking until this device rings for new orders

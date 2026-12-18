@@ -64,10 +64,15 @@ create index if not exists visits_day on visits (day);
 const SIZES = [30, 40, 50, 100, 150, 200];
 export const mlOf = (name) => Number(/(\d+)\s*ml/i.exec(name || "")?.[1]) || 100;
 
+// Bump when SCHEMA changes. A cold start then costs one tiny query instead of ~30.
+const SCHEMA_V = "2026-12-18";
 let ready;
 export function ensure() {
   ready ||= (async () => {
+    const v = await q("select value #>> '{}' as v from settings where key = 'schema_v'").catch(() => []);
+    if (v[0]?.v === SCHEMA_V) return;
     for (const stmt of SCHEMA.split(";").map((s) => s.trim()).filter(Boolean)) await q(stmt);
+    await q("insert into settings (key, value) values ('schema_v', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(SCHEMA_V)]);
     const [{ n }] = await q("select count(*)::int as n from products");
     if (n) return;
     const cat = JSON.parse(readFileSync(join(process.cwd(), "assets/catalog.json"), "utf8"));

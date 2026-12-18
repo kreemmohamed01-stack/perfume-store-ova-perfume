@@ -114,7 +114,7 @@ async function priceOrder(items, code) {
 // ---------- routes ----------
 const routes = {
   // public
-  "GET store": async (req, res) => send(res, 200, await storeData(), { "Cache-Control": "public, max-age=0, s-maxage=120, stale-while-revalidate=86400" }),
+  "GET store": async (req, res) => send(res, 200, await storeData(), { "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" }),
 
   "GET stock": async (req, res, url) => {
     const ids = (url.searchParams.get("ids") || "").split(",").map(Number).filter(Boolean).slice(0, 60);
@@ -552,7 +552,7 @@ export default async function handler(req, res) {
   const url = new URL(req.url, "http://x");
   const route = (url.searchParams.get("r") || url.pathname.replace(/^\/api\/?/, "")).replace(/^admin\//, "admin:").replace(/\/$/, "");
   try {
-    await ensure();
+    if (!/^(GET me|POST logout)$/.test(`${req.method} ${route}`)) await ensure(); // these two never touch the database
     const isAdmin = route.startsWith("admin:");
     const key = `${req.method} ${isAdmin ? route.slice(6) : route}`;
     const fn = isAdmin ? admin[key] : routes[key];
