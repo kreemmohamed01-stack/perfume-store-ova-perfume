@@ -564,11 +564,11 @@ const crm = {
     if (status) { args.push(status); where.push(`status = $${args.length}`); }
     if (since && !Number.isNaN(Date.parse(since))) { args.push(new Date(since).toISOString()); where.push(`created >= $${args.length}`); }
     args.push(limit, offset);
-    const rows = await q(`select id, created, status, paid, customer, items, totals, payment, coupon from orders ${where.length ? "where " + where.join(" and ") : ""} order by created asc limit $${args.length - 1} offset $${args.length}`, args);
+    const rows = await q(`select id, created, status, paid, customer, items, totals, payment, extras, coupon from orders ${where.length ? "where " + where.join(" and ") : ""} order by created asc limit $${args.length - 1} offset $${args.length}`, args);
     send(res, 200, { count: rows.length, limit, offset, orders: rows });
   },
   "GET v1/order": async (req, res, url) => {
-    const [o] = await q("select id, created, status, paid, customer, items, totals, payment, coupon from orders where id = $1", [clean(url.searchParams.get("id"), 40)]);
+    const [o] = await q("select id, created, status, paid, customer, items, totals, payment, extras, coupon from orders where id = $1", [clean(url.searchParams.get("id"), 40)]);
     if (!o) throw fail(404, "No such order");
     send(res, 200, o);
   },
@@ -592,13 +592,14 @@ export default async function handler(req, res) {
   const url = new URL(req.url, "http://x");
   const route = (url.searchParams.get("r") || url.pathname.replace(/^\/api\/?/, "")).replace(/^admin\//, "admin:").replace(/\/$/, "");
   try {
-    if (!/^(GET me|POST logout)$/.test(`${req.method} ${route}`)) await ensure(); // these two never touch the database
     if (route.startsWith("v1/")) {
-      crmAuth(req);
+      crmAuth(req); // checked before the database is touched, so a wrong key costs nothing
+      await ensure();
       const f = crm[`${req.method} ${route}`];
       if (!f) return send(res, 404, { error: "Not found" });
       return await f(req, res, url);
     }
+    if (!/^(GET me|POST logout)$/.test(`${req.method} ${route}`)) await ensure(); // these two never touch the database
     const isAdmin = route.startsWith("admin:");
     const key = `${req.method} ${isAdmin ? route.slice(6) : route}`;
     const fn = isAdmin ? admin[key] : routes[key];
