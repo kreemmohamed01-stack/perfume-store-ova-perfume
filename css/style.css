@@ -735,7 +735,9 @@ a:hover .roll > span, button:hover .roll > span { translate: 0 -1.4em; }
 /* ===== Product page: laid out like the reference, one picture per bottle ===== */
 .pdp { background: #fff; color: var(--wine); padding: 18px var(--pad) 0; max-width: 1280px; margin: 0 auto; }
 .pdp svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.pdp__crumbs { justify-content: flex-start; margin: 0 0 18px; color: rgb(54 10 27 / .6); }
+.pdp__crumbs { justify-content: flex-start; margin: 0 0 18px; color: rgb(54 10 27 / .6); white-space: nowrap; min-width: 0; } /* one line always: a long name filled in later must not push the page down */
+.pdp__crumbs > * { flex: none; }
+.pdp__crumbs b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .pdp__top { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: start; }
 .pdp__media { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid rgb(54 10 27 / .1); }
 .pdp__media img { width: 82%; height: 82%; object-fit: contain; transition: scale 1s var(--out); }
