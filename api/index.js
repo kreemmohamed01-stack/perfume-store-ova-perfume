@@ -548,11 +548,57 @@ const admin = {
   },
 };
 
+// ---------- partner API for the owner's CRM: /api/v1/*, protected by a secret key (CRM_API_KEY) ----------
+function crmAuth(req) {
+  const want = process.env.CRM_API_KEY;
+  if (!want || want.length < 16) throw fail(503, "The CRM API is not switched on yet");
+  const h = String(req.headers["x-api-key"] || String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""));
+  const a = createHmac("sha256", "crm").update(h).digest(), b = createHmac("sha256", "crm").update(want).digest();
+  if (!timingSafeEqual(a, b)) throw fail(401, "Invalid API key");
+}
+const crm = {
+  "GET v1/orders": async (req, res, url) => {
+    const status = clean(url.searchParams.get("status"), 20), since = clean(url.searchParams.get("since"), 40);
+    const limit = Math.max(1, Math.min(500, int(url.searchParams.get("limit"), 100))), offset = Math.max(0, int(url.searchParams.get("offset")));
+    const where = [], args = [];
+    if (status) { args.push(status); where.push(`status = $${args.length}`); }
+    if (since && !Number.isNaN(Date.parse(since))) { args.push(new Date(since).toISOString()); where.push(`created >= $${args.length}`); }
+    args.push(limit, offset);
+    const rows = await q(`select id, created, status, paid, customer, items, totals, payment, coupon from orders ${where.length ? "where " + where.join(" and ") : ""} order by created asc limit $${args.length - 1} offset $${args.length}`, args);
+    send(res, 200, { count: rows.length, limit, offset, orders: rows });
+  },
+  "GET v1/order": async (req, res, url) => {
+    const [o] = await q("select id, created, status, paid, customer, items, totals, payment, coupon from orders where id = $1", [clean(url.searchParams.get("id"), 40)]);
+    if (!o) throw fail(404, "No such order");
+    send(res, 200, o);
+  },
+  "GET v1/products": async (req, res) => {
+    const [prods, sizes] = await Promise.all([q("select id, name, brand, gender, origin, active from products order by id"), q("select product_id, ml, price, stock, sale, active from sizes order by ml")]);
+    const by = {};
+    for (const s of sizes) (by[s.product_id] ||= []).push({ ml: s.ml, price: s.price, stock: s.stock, sale: s.sale, active: s.active });
+    send(res, 200, { products: prods.map((p) => ({ ...p, sizes: by[p.id] || [] })) });
+  },
+  "GET v1/stock": async (req, res) => send(res, 200, { stock: await q("select s.product_id as id, p.name, s.ml, s.stock, s.price, s.active from sizes s join products p on p.id = s.product_id order by s.product_id, s.ml") }),
+  "GET v1/customers": async (req, res) => send(res, 200, { customers: await q(`select customer->>'phone' as phone, max(customer->>'name') as name, max(customer->>'city') as city,
+      count(*)::int as orders, coalesce(sum((totals->>'total')::int) filter (where status <> 'cancelled'),0)::int as spent, max(created) as last
+    from orders group by 1 order by last desc limit 1000`) }),
+  // body: { "id": 17, "ml": 100, "stock": 25 }
+  "POST v1/stock": (req, res, url) => admin["POST stock"](req, res, url),
+  // body: { "id": "<order id>", "status": "confirmed|shipped|delivered|cancelled", "paid": true }
+  "POST v1/order-status": (req, res, url) => admin["POST order-status"](req, res, url),
+};
+
 export default async function handler(req, res) {
   const url = new URL(req.url, "http://x");
   const route = (url.searchParams.get("r") || url.pathname.replace(/^\/api\/?/, "")).replace(/^admin\//, "admin:").replace(/\/$/, "");
   try {
     await ensure();
+    if (route.startsWith("v1/")) {
+      crmAuth(req);
+      const f = crm[`${req.method} ${route}`];
+      if (!f) return send(res, 404, { error: "Not found" });
+      return await f(req, res, url);
+    }
     const isAdmin = route.startsWith("admin:");
     const key = `${req.method} ${isAdmin ? route.slice(6) : route}`;
     const fn = isAdmin ? admin[key] : routes[key];
