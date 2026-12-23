@@ -2,13 +2,17 @@
 // /api/<route> is rewritten here as ?r=<route> by vercel.json.
 import { createHmac, scryptSync, timingSafeEqual, randomBytes } from "node:crypto";
 import { q, ensure } from "./_lib/db.js";
+import { cdnCache, purgeStore } from "./_lib/cdn.js";
+import { createQueue } from "./_lib/track-queue.js";
 import webpush from "web-push";
 import { salePct, finalPrice, offerTotals, couponOff, SHIPPING } from "../js/pricing.js";
 
 // ---------- small http helpers ----------
 const send = (res, status, data, headers = {}) => {
   res.statusCode = status;
-  for (const [k, v] of Object.entries({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers })) res.setHeader(k, v);
+  const base = { "Content-Type": "application/json; charset=utf-8" };
+  if (!res.hasHeader("Vercel-CDN-Cache-Control")) base["Cache-Control"] = "no-store"; // unless cdnCache() was called
+  for (const [k, v] of Object.entries({ ...base, ...headers })) res.setHeader(k, v);
   res.end(typeof data === "string" || Buffer.isBuffer(data) ? data : JSON.stringify(data));
 };
 const fail = (status, message) => Object.assign(new Error(message), { status });
@@ -111,14 +115,31 @@ async function priceOrder(items, code) {
   return { lines, problems, totals: { gross: t.gross, gift: t.free, coupon: off, shipping: lines.length ? SHIPPING : 0, total: t.total - off + (lines.length ? SHIPPING : 0) }, coupon: off ? coupon.code : null, offer: set.offer };
 }
 
+// ---------- visits: saved in batches, so visitors don't keep the database awake ----------
+// (recent ones can reach the dashboard up to 30 minutes late)
+const visits = createQueue(async (rows) => {
+  await ensure();
+  const by = new Map(); // several page beacons of one visit become one row
+  for (const v of rows) {
+    const k = `${v.sid}|${v.day}`, o = by.get(k);
+    if (!o) by.set(k, { ...v });
+    else { o.pages = [...o.pages, ...v.pages]; if (v.started < o.started) o.started = v.started; if (v.ended > o.ended) o.ended = v.ended; }
+  }
+  await q(`insert into visits (sid, day, started, ended, pages, device, ref)
+    select sid, day, started, ended, pages, device, ref
+    from jsonb_to_recordset($1::jsonb) as t(sid text, day date, started timestamptz, ended timestamptz, pages jsonb, device text, ref text)
+    on conflict (sid, day) do update set ended = greatest(visits.ended, excluded.ended), pages = (visits.pages || excluded.pages)`, [JSON.stringify([...by.values()])]);
+});
+
 // ---------- routes ----------
 const routes = {
   // public
-  "GET store": async (req, res) => send(res, 200, await storeData(), { "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" }),
+  "GET store": async (req, res) => { const data = await storeData(); cdnCache(res, { fallback: 600 }); send(res, 200, data); },
 
   "GET stock": async (req, res, url) => {
     const ids = (url.searchParams.get("ids") || "").split(",").map(Number).filter(Boolean).slice(0, 60);
     const rows = ids.length ? await q("select product_id as id, ml, stock, active from sizes where product_id = any($1::int[])", [ids]) : [];
+    cdnCache(res, { fallback: 0 }); // every order and stock edit clears the CDN copy
     send(res, 200, rows);
   },
 
@@ -193,9 +214,7 @@ const routes = {
     const pages = (Array.isArray(b.pages) ? b.pages : []).slice(0, 60).map((p) => ({ p: clean(p.p, 120), t: int(p.t) }));
     if (!sid || !pages.length) return send(res, 204, "");
     const start = new Date(Math.min(...pages.map((p) => p.t || Date.now()))), end = new Date();
-    await q(`insert into visits (sid, day, started, ended, pages, device, ref) values ($1, $2::date, $3, $4, $5, $6, $7)
-      on conflict (sid, day) do update set ended = excluded.ended, pages = (visits.pages || excluded.pages)`,
-      [sid, start.toISOString().slice(0, 10), start.toISOString(), end.toISOString(), JSON.stringify(pages), clean(b.device, 10), clean(b.ref, 120)]);
+    await visits.push({ sid, day: start.toISOString().slice(0, 10), started: start.toISOString(), ended: end.toISOString(), pages, device: clean(b.device, 10), ref: clean(b.ref, 120) });
     send(res, 204, "");
   },
 
@@ -588,6 +607,15 @@ const crm = {
   "POST v1/order-status": (req, res, url) => admin["POST order-status"](req, res, url),
 };
 
+// a successful save clears the shop's CDN copy before the answer goes out
+async function withPurge(on, res, run) {
+  if (!on) return run();
+  const end = res.end.bind(res);
+  let done;
+  res.end = (d) => { done = (res.statusCode < 400 ? purgeStore() : Promise.resolve()).then(() => end(d)); return res; };
+  try { await run(); await done; } finally { res.end = end; }
+}
+
 export default async function handler(req, res) {
   const url = new URL(req.url, "http://x");
   const route = (url.searchParams.get("r") || url.pathname.replace(/^\/api\/?/, "")).replace(/^admin\//, "admin:").replace(/\/$/, "");
@@ -597,15 +625,16 @@ export default async function handler(req, res) {
       await ensure();
       const f = crm[`${req.method} ${route}`];
       if (!f) return send(res, 404, { error: "Not found" });
-      return await f(req, res, url);
+      return await withPurge(req.method === "POST", res, () => f(req, res, url));
     }
-    if (!/^(GET me|POST logout)$/.test(`${req.method} ${route}`)) await ensure(); // these two never touch the database
+    if (!/^(GET me|POST logout|POST track)$/.test(`${req.method} ${route}`)) await ensure(); // these don't touch the database (track saves later)
     const isAdmin = route.startsWith("admin:");
     const key = `${req.method} ${isAdmin ? route.slice(6) : route}`;
     const fn = isAdmin ? admin[key] : routes[key];
     if (!fn) return send(res, 404, { error: "Not found" });
     if (isAdmin && !isOwner(req)) return send(res, 401, { error: "Sign in" });
-    await fn(req, res, url);
+    if (isAdmin && /^GET (analytics|overview)$/.test(key)) await visits.flush(); // the figures include the visits still waiting
+    await withPurge(isAdmin ? req.method === "POST" && !/^POST (push-|lead-|media)/.test(key) : key === "POST order", res, () => fn(req, res, url));
   } catch (e) {
     if (!e.status) console.error(e);
     send(res, e.status || 500, { error: e.status ? e.message : "Something went wrong" });
