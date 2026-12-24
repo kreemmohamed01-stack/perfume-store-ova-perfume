@@ -116,7 +116,9 @@ async function priceOrder(items, code) {
 }
 
 // ---------- visits: saved in batches, so visitors don't keep the database awake ----------
-// (recent ones can reach the dashboard up to 30 minutes late)
+// (the dashboard saves what is waiting before it reads; a batch can be sent twice, so pages already there are skipped)
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|uptimerobot|facebookexternalhit|whatsapp|curl|wget|python-|axios|node-fetch|go-http-client|scrapy|semrush|ahrefs/i;
+const cairoDay = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const visits = createQueue(async (rows) => {
   await ensure();
   const by = new Map(); // several page beacons of one visit become one row
@@ -128,7 +130,8 @@ const visits = createQueue(async (rows) => {
   await q(`insert into visits (sid, day, started, ended, pages, device, ref)
     select sid, day, started, ended, pages, device, ref
     from jsonb_to_recordset($1::jsonb) as t(sid text, day date, started timestamptz, ended timestamptz, pages jsonb, device text, ref text)
-    on conflict (sid, day) do update set ended = greatest(visits.ended, excluded.ended), pages = (visits.pages || excluded.pages)`, [JSON.stringify([...by.values()])]);
+    on conflict (sid, day) do update set ended = greatest(visits.ended, excluded.ended), started = least(visits.started, excluded.started),
+      pages = visits.pages || (select coalesce(jsonb_agg(e order by n), '[]'::jsonb) from jsonb_array_elements(excluded.pages) with ordinality x(e, n) where not visits.pages @> jsonb_build_array(e))`, [JSON.stringify([...by.values()])]);
 });
 
 // ---------- routes ----------
@@ -213,9 +216,11 @@ const routes = {
     const sid = clean(b.sid, 60);
     const pages = (Array.isArray(b.pages) ? b.pages : []).slice(0, 60).map((p) => ({ p: clean(p.p, 120), t: int(p.t) }));
     if (!sid || !pages.length) return send(res, 204, "");
-    const start = new Date(Math.min(...pages.map((p) => p.t || Date.now()))), end = new Date();
-    await visits.push({ sid, day: start.toISOString().slice(0, 10), started: start.toISOString(), ended: end.toISOString(), pages, device: clean(b.device, 10), ref: clean(b.ref, 120) });
-    send(res, 204, "");
+    if (BOT.test(req.headers["user-agent"] || "bot") || isOwner(req)) return send(res, 204, ""); // real shoppers only
+    const end = new Date(), t0 = Math.min(...pages.map((p) => p.t || Date.now()));
+    const start = new Date(t0 > end - 864e5 && t0 <= end ? t0 : end); // a phone with a wrong clock doesn't land on another day
+    const saved = await visits.push({ at: end.toISOString(), sid, day: cairoDay(start), started: start.toISOString(), ended: end.toISOString(), pages, device: clean(b.device, 10), ref: clean(b.ref, 120) });
+    send(res, 204, "", { "X-Stats": saved }); // waiting = in the cache, saved = in the database
   },
 
   "GET media": async (req, res, url) => {
@@ -326,7 +331,8 @@ const admin = {
   "GET alerts": async (req, res) => send(res, 200, { topic: await alertTopic(), devices: await q("select device, created, last_ok, last_error from push_subs order by created desc") }),
   "GET overview": async (req, res, url) => {
     const days = Math.max(1, Math.min(365, int(url.searchParams.get("days"), 30)));
-    const since = `now() - interval '${days} days'`;
+    const day0 = (n) => `((now() at time zone 'Africa/Cairo')::date - ${n})`, at0 = (n) => `(${day0(n)}::timestamp at time zone 'Africa/Cairo')`; // the shop's own days
+    const since = at0(days - 1);
     const [[o], [prev], byDay, byStatus, top, visits, [leads], [subs], recent, lowStock] = await Promise.all([
       q(`select count(*)::int as orders,
           count(*) filter (where status in ('confirmed','shipped','delivered'))::int as confirmed,
@@ -335,23 +341,23 @@ const admin = {
           coalesce(sum((totals->>'total')::int) filter (where status <> 'cancelled'),0)::int as booked,
           coalesce(sum((totals->>'total')::int) filter (where paid),0)::int as collected,
           count(distinct customer->>'phone')::int as customers
-        from orders where created > ${since}`),
+        from orders where created >= ${since}`),
       q(`select count(*)::int as orders, coalesce(sum((totals->>'total')::int) filter (where paid),0)::int as collected,
           coalesce(sum((totals->>'total')::int) filter (where status <> 'cancelled'),0)::int as booked
-        from orders where created > now() - interval '${days * 2} days' and created <= ${since}`),
+        from orders where created >= ${at0(days * 2 - 1)} and created < now() - interval '${days} days'`),
       q(`select to_char(d, 'YYYY-MM-DD') as day,
-          coalesce((select sum((totals->>'total')::int) from orders where created::date = d and status <> 'cancelled'),0)::int as booked,
-          coalesce((select sum((totals->>'total')::int) from orders where created::date = d and paid),0)::int as collected,
-          coalesce((select count(*) from orders where created::date = d),0)::int as orders,
+          coalesce((select sum((totals->>'total')::int) from orders where (created at time zone 'Africa/Cairo')::date = d and status <> 'cancelled'),0)::int as booked,
+          coalesce((select sum((totals->>'total')::int) from orders where (created at time zone 'Africa/Cairo')::date = d and paid),0)::int as collected,
+          coalesce((select count(*) from orders where (created at time zone 'Africa/Cairo')::date = d),0)::int as orders,
           coalesce((select count(*) from visits where day = d),0)::int as visitors
-        from generate_series((now() - interval '${days - 1} days')::date, now()::date, '1 day') d order by d`),
-      q(`select status, count(*)::int as n from orders where created > ${since} group by status`),
+        from generate_series(${day0(days - 1)}, ${day0(0)}, '1 day') d order by d`),
+      q(`select status, count(*)::int as n from orders where created >= ${since} group by status`),
       q(`select (i->>'id')::int as id, i->>'name' as name, sum((i->>'qty')::int)::int as qty, sum((i->>'qty')::int * (i->>'price')::int)::int as revenue
-        from orders, jsonb_array_elements(items) i where created > ${since} and status <> 'cancelled' group by 1,2 order by qty desc limit 6`),
+        from orders, jsonb_array_elements(items) i where created >= ${since} and status <> 'cancelled' group by 1,2 order by qty desc limit 6`),
       q(`select count(*)::int as visitors, coalesce(sum(jsonb_array_length(pages)),0)::int as views,
           count(*) filter (where jsonb_array_length(pages) = 1)::int as bounced
-        from visits where day > (now() - interval '${days} days')::date`),
-      q(`select count(*)::int as n, coalesce(sum(total),0)::int as value from leads where not converted and updated > ${since}`),
+        from visits where day >= ${day0(days - 1)}`),
+      q(`select count(*)::int as n, coalesce(sum(total),0)::int as value from leads where not converted and updated >= ${since}`),
       q(`select count(*)::int as n from subscribers`),
       q(`select id, created, status, paid, customer->>'name' as name, (totals->>'total')::int as total, jsonb_array_length(items) as lines from orders order by created desc limit 6`),
       q(`select p.id, p.name, s.ml, s.stock from sizes s join products p on p.id = s.product_id where s.active and p.active and s.stock <= 2 order by s.stock, p.name limit 8`),
@@ -549,7 +555,7 @@ const admin = {
   "GET subscribers": async (req, res) => send(res, 200, await q("select * from subscribers order by created desc limit 2000")),
   "GET analytics": async (req, res, url) => {
     const days = Math.max(1, Math.min(365, int(url.searchParams.get("days"), 30)));
-    const from = `(now() - interval '${days} days')::date`;
+    const from = `((now() at time zone 'Africa/Cairo')::date - ${days})`; // days after this one, in the shop's time
     const [byDay, pages, entries, exits, devices, refs, [tot]] = await Promise.all([
       q(`select to_char(day,'YYYY-MM-DD') as day, count(*)::int as visitors, sum(jsonb_array_length(pages))::int as views from visits where day > ${from} group by day order by day`),
       q(`select pg->>'p' as path, count(*)::int as views from visits, jsonb_array_elements(pages) pg where day > ${from} group by 1 order by 2 desc limit 15`),
@@ -560,7 +566,7 @@ const admin = {
       q(`select count(*)::int as visitors, coalesce(sum(jsonb_array_length(pages)),0)::int as views,
           count(*) filter (where jsonb_array_length(pages) = 1)::int as bounced,
           coalesce(avg(extract(epoch from ended - started)),0)::int as seconds,
-          (select count(distinct sid) from orders where created > ${from} and sid is not null)::int as buyers
+          (select count(distinct sid) from orders where created >= ((${from} + 1)::timestamp at time zone 'Africa/Cairo') and sid is not null)::int as buyers
         from visits where day > ${from}`),
     ]);
     send(res, 200, { days, byDay, pages, entries, exits, devices, refs, total: tot });
@@ -633,7 +639,7 @@ export default async function handler(req, res) {
     const fn = isAdmin ? admin[key] : routes[key];
     if (!fn) return send(res, 404, { error: "Not found" });
     if (isAdmin && !isOwner(req)) return send(res, 401, { error: "Sign in" });
-    if (isAdmin && /^GET (analytics|overview)$/.test(key)) await visits.flush(); // the figures include the visits still waiting
+    if (isAdmin && /^GET (analytics|overview)$/.test(key)) await visits.drain().catch((e) => console.error('waiting visits not saved:', e.message)); // the figures include the visits still waiting
     await withPurge(isAdmin ? req.method === "POST" && !/^POST (push-|lead-|media)/.test(key) : key === "POST order", res, () => fn(req, res, url));
   } catch (e) {
     if (!e.status) console.error(e);

@@ -121,6 +121,7 @@ function nav() {
 }
 let started = false;
 function start(name) {
+  try { localStorage.setItem("ova-owner", "1"); } catch {} // js/shop.js leaves this browser out of the visitor figures
   $("#meName").textContent = name;
   $("#app").hidden = false;
   $("#app").classList.add("is-in");

@@ -713,11 +713,12 @@ export function offerWords(root = document.body) {
 
 // ---------- visits: one tiny beacon as each page is left, merged into one visit on the server (no cookies) ----------
 (function track() {
-  if (!live || /\/dashboard/.test(location.pathname)) return;
+  if (!live || /\/dashboard/.test(location.pathname) || navigator.webdriver) return;
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
     let sid = localStorage.getItem("ova-sid");
     if (!sid || !sid.startsWith(today)) { sid = `${today}-${Math.random().toString(36).slice(2, 10)}`; localStorage.setItem("ova-sid", sid); }
+    if (localStorage.getItem("ova-owner")) return; // the owner's own browsing is not counted
     const pages = JSON.parse(sessionStorage.getItem("ova-pages") || "[]");
     pages.push({ p: location.pathname + location.search, t: Date.now() });
     sessionStorage.setItem("ova-pages", JSON.stringify(pages.slice(-60)));
