@@ -343,16 +343,27 @@ export const cart = (() => {
       try {
         const rows = await fetch(`/api/stock?ids=${[...new Set(state.lines.map((l) => l.id))].join(",")}`, { cache: "no-store" }).then((r) => r.json());
         for (const r of rows) { const z = byId[r.id]?.sizes?.find((x) => x.ml === r.ml); if (z) z.stock = r.active ? r.stock : 0; }
+        const gone = api.prune();
         paint();
+        if (gone.length) notice(`Removed from your bag, now sold out: ${gone.join(", ")}`);
       } catch { /* keep what we have */ }
     },
     say,
     totals,
+    // sold-out bottles leave the bag (too many of one still shows its red line to fix)
+    prune() {
+      const gone = state.lines.filter((l) => stockOf(byId[l.id], l.ml) === 0);
+      if (!gone.length) return [];
+      state.lines = state.lines.filter((l) => !gone.includes(l));
+      save();
+      return gone.map((l) => `${byId[l.id].name} ${l.ml} ml`);
+    },
     extras: () => ({ note: state.note, gift: state.gift, code: state.code }),
     clear() { state = { lines: [], note: "", gift: false, code: "" }; save(); paint(); },
     open() {
       if (drawer.open) return;
       drawer.showModal();
+      api.sync();
       document.documentElement.classList.add("is-locked");
       requestAnimationFrame(() => drawer.classList.add("is-open"));
     },
@@ -384,6 +395,13 @@ export const cart = (() => {
   };
   document.body.append(drawer); // modules run after the page is parsed
   paint();
+  // a returning visitor's bag: check it against today's stock, at most once every 5 minutes
+  queueMicrotask(() => {
+    let last = 0; try { last = Number(sessionStorage.getItem("ova-stock-at")) || 0; } catch { /* storage blocked */ }
+    if (!state.lines.length || Date.now() - last < 300000) return;
+    try { sessionStorage.setItem("ova-stock-at", String(Date.now())); } catch { /* storage blocked */ }
+    setTimeout(() => api.sync(), 2500);
+  });
   return api;
 })();
 
