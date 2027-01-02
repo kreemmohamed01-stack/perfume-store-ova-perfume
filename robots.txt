@@ -3,3 +3,4 @@ Disallow: /dashboard/
 Disallow: /api/
 Disallow: /order.html
 Disallow: /checkout.html
+Sitemap: https://ovaperfume.com/sitemap.xml

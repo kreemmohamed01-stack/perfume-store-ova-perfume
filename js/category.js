@@ -1,4 +1,4 @@
-import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, breathe, ordered, catOf, inCategory } from "./shop.js?v=99";
+import { $, $$, el, brands, products, brandOf, logo, card, chrome, motionKit, breathe, ordered, catOf, inCategory } from "./shop.js?v=100";
 
 // ?c=men | women | designer | east | all     or     ?b=<brand key>
 const query = new URLSearchParams(location.search);
@@ -19,7 +19,9 @@ const set = house
   : SETS[query.get("c")] ?? SETS.all;
 const list = ordered(products.filter(set.test), house ? `brand:${house.key}` : `cat:${SETS[query.get("c")] ? query.get("c") : "all"}`);
 
-document.title = `${set.title} | OVA`;
+document.title = `${set.title} perfumes in Egypt | OVA`;
+document.querySelector('meta[name="description"]').content = `${set.title}: ${set.line}. Original perfumes from OVA Egypt, cash on delivery to all governorates.`;
+document.head.append(Object.assign(document.createElement("link"), { rel: "canonical", href: "https://ovaperfume.com/category.html" + (house ? `?b=${house.key}` : SETS[query.get("c")] ? `?c=${encodeURIComponent(query.get("c"))}` : "") }));
 $(".cat-title h1").textContent = set.title;
 $(".cat-title p").textContent = set.line;
 $(".crumbs b").textContent = set.title;

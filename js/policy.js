@@ -1,4 +1,4 @@
-import { $, $$, chrome, motionKit, breathe } from "./shop.js?v=99";
+import { $, $$, chrome, motionKit, breathe } from "./shop.js?v=100";
 
 chrome({ isStuck: () => true });
 await breathe();

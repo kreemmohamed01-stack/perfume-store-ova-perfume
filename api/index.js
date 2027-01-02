@@ -137,6 +137,15 @@ const visits = createQueue(async (rows) => {
 // ---------- routes ----------
 const routes = {
   // public
+  "GET sitemap": async (req, res) => {
+    const { products } = await storeData();
+    const site = "https://ovaperfume.com/";
+    const paths = ["", ...["men", "women", "designer", "east", "all"].map((c) => `category.html?c=${c}`),
+      ...[...new Set(products.map((p) => p.brand))].map((b) => `category.html?b=${encodeURIComponent(b)}`),
+      ...products.map((p) => `product.html?id=${p.id}`), "shipping-delivery-policy.html", "return-refund-policy.html"];
+    cdnCache(res, { fallback: 86400 });
+    send(res, 200, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((u) => `<url><loc>${site}${u}</loc></url>`).join("\n")}\n</urlset>`, { "Content-Type": "application/xml; charset=utf-8" });
+  },
   "GET store": async (req, res) => { const data = await storeData(); cdnCache(res, { fallback: 600 }); send(res, 200, data); },
 
   "GET stock": async (req, res, url) => {

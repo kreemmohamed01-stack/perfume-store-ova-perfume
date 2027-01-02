@@ -1,4 +1,5 @@
-import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, breathe, offerLine, offerProgress, priceOf, sizeOf, stockOf, notice, mlChips } from "./shop.js?v=99";
+import { $, $$, el, products, brandOf, money, photo, card, rail, cart, chrome, motionKit, breathe, offerLine, offerProgress, priceOf, sizeOf, settings, stockOf, notice, mlChips } from "./shop.js?v=100";
+import { salePct, finalPrice } from "./pricing.js?v=3";
 
 const product = products.find((p) => p.id === Number(new URLSearchParams(location.search).get("id"))) ?? products[0];
 const house = brandOf[product.brand];
@@ -7,7 +8,19 @@ const py = product.pyramid;
 const list = (a) => (a || []).join(", ");
 const all = [...(py.top || []), ...(py.middle || []), ...(py.base || []), ...(py.all || [])];
 
-document.title = `${product.name} | ${house.title} | OVA`;
+document.title = `${product.name} by ${house.title} | OVA Perfume Egypt`;
+// what search engines read: this bottle's own address, words and price
+{
+  const url = `https://ovaperfume.com/product.html?id=${product.id}`;
+  const words = product.description || `${product.name} by ${house.title}: original perfume in Egypt from OVA. Cash on delivery to all governorates.`;
+  document.querySelector('meta[name="description"]').content = words.slice(0, 160);
+  document.head.append(Object.assign(document.createElement("link"), { rel: "canonical", href: url }));
+  const z = sizeOf(product);
+  const ld = { "@context": "https://schema.org", "@type": "Product", name: product.name, brand: { "@type": "Brand", name: house.title }, description: words,
+    image: new URL(photo(product), location.origin + "/").href, sku: String(product.id),
+    offers: { "@type": "Offer", url, priceCurrency: "EGP", price: finalPrice(z.price, salePct(product, z, settings.sale)), availability: `https://schema.org/${z.stock === 0 ? "OutOfStock" : "InStock"}` } };
+  document.head.append(Object.assign(document.createElement("script"), { type: "application/ld+json", textContent: JSON.stringify(ld) }));
+}
 for (const a of [$(".pdp__brand"), $(".pdp__crumb-brand")]) { a.href = `category.html?b=${house.key}`; a.textContent = house.title; }
 $(".pdp__crumbs b").textContent = product.name;
 $(".pdp__name").textContent = product.name;
@@ -99,7 +112,7 @@ else {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./notes3d.js?v=99").then(({ mountNotes }) => { mountNotes($(".notes3d"), layers); $(".notes3d").classList.add("is-3d"); }).catch(() => { /* no WebGL: the text list stays */ });
+    import("./notes3d.js?v=100").then(({ mountNotes }) => { mountNotes($(".notes3d"), layers); $(".notes3d").classList.add("is-3d"); }).catch(() => { /* no WebGL: the text list stays */ });
   }, { rootMargin: "600px 0px" });
   // only once the visitor starts moving through the page: a page that is just opened stays light
   const arm = () => { removeEventListener("scroll", arm); removeEventListener("pointerdown", arm); io.observe($(".notes3d")); };
